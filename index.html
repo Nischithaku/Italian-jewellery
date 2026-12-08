@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 <!DOCTYPE html>
 <html lang="en">
@@ -6,1322 +5,1120 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Aurelia Noor – Discover the art of Italian fine jewellery. Timeless designs, exceptional craftsmanship and exquisite elegance.">
+
+    <meta name="theme-color" content="#171613">
+
     <title>Aurelia Noor | Italian Fine Jewellery</title>
 
-    <meta name="description" content="Discover Aurelia Noor, an expression of Italian fine jewellery, timeless elegance and exceptional craftsmanship.">
-
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
-     <link rel="stylesheet" 
-     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="script.js" defer></script>
-    
 </head>
 
 <body>
 
-    <!-- ANNOUNCEMENT BAR -->
-    
+<!-- ================= PRELOADER ================= -->
 
-    <!-- HEADER -->
-    <header class="header" id="header">
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        
-<a href="#home" class="logo">
-    <span class="brand-name">
-        AURELIA
-        <span class="brand-diamond">
-            <i class="fa-solid fa-gem"></i>
-            <i class="fa-solid fa-sparkles brand-sparkle"></i>
-        </span>
-        NOOR
-    </span>
-
-    <span class="brand-subtitle">
-        ITALIAN FINE JEWELLERY
-    </span>
-</a>
-
-
-        <nav class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#collections">Collections</a>
-            <a href="#signature">Jewellery</a>
-            <a href="#story">Our Story</a>
-            <a href="#craftsmanship">Craftsmanship</a>
-            <a href="#exclusives">Exclusives</a>
-        </nav>
-
-        <div class="header-actions">
-            <button class="icon-btn" id="searchToggle" aria-label="Search">
-                <i class="fas fa-search"></i>
-            </button>
-
-            <button class="account-btn" id="accountButton">
-                <i class="far fa-user"></i>
-                <span id="accountLabel">Sign In</span>
-            </button>
-
-            <button class="icon-btn bag-button" id="bagToggle" aria-label="Shopping bag">
-                <i class="fas fa-shopping-bag"></i>
-                <span class="bag-count" id="bagCount">0</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- SEARCH PANEL -->
-    <div class="search-panel" id="searchPanel">
-        <input type="search" id="searchInput" placeholder="Search rings, necklaces, earrings...">
-        <button id="searchButton">Search</button>
-        <button class="close-search" id="closeSearch" aria-label="Close search">
-            <i class="fas fa-times"></i>
-        </button>
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <span class="preloader-diamond">✧</span>
+        <h2>AURELIA NOOR</h2>
+        <p>WHERE GOLD MEETS LIGHT</p>
     </div>
-
-    <main>
-
-        <!-- HERO VIDEO SECTION -->
-        <section class="hero" id="home">
-
-            <video
-    class="hero-video"
-    id="heroVideo"
-    autoplay
-    muted
-    loop
-    playsinline
-    webkit-playsinline
-    preload="metadata">
-
-    <source
-    src="https://res.cloudinary.com/dbfipvo5/video/upload/f_mp4,vc_h264,ac_none,q_auto,w_1280/v1796653960/4974440-uhd_4096_2160_25fps.mp4"
-    type="video/mp4">
-
-</video>
-            <div class="hero-overlay"></div>
-
-            <div class="hero-content reveal">
-
-    <span class="hero-eyebrow">
-        THE ART OF ITALIAN ELEGANCE
-    </span>
-
-    <h1 class="hero-title">
-        A world of <em>timeless beauty.</em>
-    </h1>
-
-    <p class="hero-description">
-        Jewellery shaped by artistry, inspired by light,
-        and created to become part of your story.
-    </p>
-
-    <a href="#collections" class="hero-button">
-        DISCOVER THE COLLECTION
-    </a>
-
 </div>
 
-            <div class="hero-bottom">
-                <span>EST. ITALY</span>
-                <span>EXCEPTIONAL BY NATURE</span>
-                <span>01 / 04</span>
-            </div>
-
-            <div class="scroll-indicator">
-                <span>SCROLL TO DISCOVER</span>
-                <div class="scroll-line"></div>
-            </div>
-
-        </section>
-
-        <!-- BRAND NAME AFTER VIDEO -->
-        <section class="brand-introduction">
-            <div class="intro-logo">
-                <i class="fas fa-gem intro-gem"></i>
-                <span>AURELIA NOOR</span>
-                <i class="fas fa-sparkles intro-sparkle"></i>
-            </div>
-
-            <p class="intro-tagline">Where Gold Meets Light.</p>
-
-            <div class="intro-divider"></div>
-
-            <p class="intro-description">
-                An expression of refined Italian artistry.
-                A celebration of light, elegance and individuality.
-            </p>
-        </section>
-
-        <!-- BRAND STORY -->
-        <section class="story-section section-padding" id="story">
-
-            <div class="story-image reveal">
-                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85"
-                     alt="Elegant gold jewellery">
-                <span class="image-caption">THE BEAUTY OF DETAIL</span>
-            </div>
-
-            <div class="story-content reveal">
-                <p class="section-eyebrow">OUR PHILOSOPHY</p>
-
-                <h2>Beauty is not<br>
-                    <em>created. It is revealed.</em>
-                </h2>
-
-                <p>
-                    At Aurelia Noor, we believe jewellery is more than
-                    an ornament. It is an expression of identity,
-                    emotion and timeless beauty.
-                </p>
-
-                <p>
-                    Inspired by the artistic spirit of Italy, our design
-                    philosophy brings together refined silhouettes,
-                    precious materials and thoughtful details.
-                </p>
-
-                <a href="#craftsmanship" class="text-link">
-                    DISCOVER OUR STORY <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-        </section>
-
-        <!-- COLLECTIONS -->
-        <section class="collections-section section-padding" id="collections">
-
-            <div class="section-heading reveal">
-                <p class="section-eyebrow">EXPLORE OUR WORLD</p>
-                <h2>Collections of <em>distinction</em></h2>
-                <p>Discover pieces that speak without words.</p>
-            </div>
-
-            <div class="collection-grid">
-
-                <a href="#signature" class="collection-item collection-large reveal">
-                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1100&q=85"
-                         alt="Luxury diamond ring">
-                    <div class="collection-overlay">
-                        <span>01 / COLLECTION</span>
-                        <h3>Rings</h3>
-                        <p>Discover the collection <i class="fas fa-arrow-right"></i></p>
-                    </div>
-                </a>
-
-                <a href="#signature" class="collection-item reveal">
-                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
-                         alt="Elegant gold necklace">
-                    <div class="collection-overlay">
-                        <span>02 / COLLECTION</span>
-                        <h3>Necklaces</h3>
-                        <p>Discover the collection <i class="fas fa-arrow-right"></i></p>
-                    </div>
-                </a>
-
-                <a href="#signature" class="collection-item reveal">
-                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
-                         alt="Fine jewellery earrings">
-                    <div class="collection-overlay">
-                        <span>03 / COLLECTION</span>
-                        <h3>Earrings</h3>
-                        <p>Discover the collection <i class="fas fa-arrow-right"></i></p>
-                    </div>
-                </a>
-
-                <a href="#signature" class="collection-item reveal">
-                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85"
-                         alt="Luxury bracelet">
-                    <div class="collection-overlay">
-                        <span>04 / COLLECTION</span>
-                        <h3>Bracelets</h3>
-                        <p>Discover the collection <i class="fas fa-arrow-right"></i></p>
-                    </div>
-                </a>
-
-            </div>
-        </section>
-
-        <!-- SIGNATURE JEWELLERY -->
-        <section class="signature-section section-padding" id="signature">
-
-            <div class="section-heading reveal">
-                <p class="section-eyebrow">CURATED FOR YOU</p>
-                <h2>Signature <em>pieces</em></h2>
-                <p>Distinctive designs. Enduring elegance.</p>
-            </div>
-
-            <div class="product-filters">
-                <button class="filter-btn active" data-filter="all">All Pieces</button>
-                <button class="filter-btn" data-filter="rings">Rings</button>
-                <button class="filter-btn" data-filter="necklaces">Necklaces</button>
-                <button class="filter-btn" data-filter="earrings">Earrings</button>
-                <button class="filter-btn" data-filter="bracelets">Bracelets</button>
-            </div>
-
-            <div class="product-grid" id="productGrid">
-
-                <article class="product-card reveal" data-category="rings"
-                         data-name="Luce Diamond Ring" data-price="125000">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85"
-                             alt="Luce Diamond Ring">
-                        <span class="product-label">BESTSELLER</span>
-                        <button class="quick-view" data-product="Luce Diamond Ring">QUICK VIEW</button>
-                        <button class="add-bag" aria-label="Add Luce Diamond Ring to bag">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                    <div class="product-info">
-                        <p>18K GOLD · DIAMOND</p>
-                        <h3>Luce Diamond Ring</h3>
-                        <span>₹1,25,000</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-category="necklaces"
-                         data-name="Soleil Pendant" data-price="89500">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85"
-                             alt="Soleil Pendant">
-                        <button class="quick-view" data-product="Soleil Pendant">QUICK VIEW</button>
-                        <button class="add-bag" aria-label="Add Soleil Pendant to bag">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                    <div class="product-info">
-                        <p>18K GOLD · GEMSTONE</p>
-                        <h3>Soleil Pendant</h3>
-                        <span>₹89,500</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-category="earrings"
-                         data-name="Étoile Earrings" data-price="112000">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85"
-                             alt="Etoile Earrings">
-                        <span class="product-label">NEW ARRIVAL</span>
-                        <button class="quick-view" data-product="Étoile Earrings">QUICK VIEW</button>
-                        <button class="add-bag" aria-label="Add Etoile Earrings to bag">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                    <div class="product-info">
-                        <p>18K GOLD · DIAMOND</p>
-                        <h3>Étoile Earrings</h3>
-                        <span>₹1,12,000</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-category="bracelets"
-                         data-name="Amara Bracelet" data-price="76500">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85"
-                             alt="Amara Bracelet">
-                        <button class="quick-view" data-product="Amara Bracelet">QUICK VIEW</button>
-                        <button class="add-bag" aria-label="Add Amara Bracelet to bag">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                    <div class="product-info">
-                        <p>18K GOLD · FINE DETAILING</p>
-                        <h3>Amara Bracelet</h3>
-                        <span>₹76,500</span>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- CRAFTSMANSHIP -->
-        <section class="craft-section" id="craftsmanship">
-
-            <div class="craft-image">
-                <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1600&q=85"
-                     alt="Jewellery craftsmanship">
-            </div>
-
-            <div class="craft-content reveal">
-                <p class="section-eyebrow">THE ART OF CREATION</p>
-                <h2>Crafted with<br><em>intention.</em></h2>
-
-                <p>
-                    Every detail matters. From the first sketch to the
-                    final polish, our design philosophy celebrates
-                    precision, balance and beauty.
-                </p>
-
-                <div class="craft-features">
-                    <div>
-                        <span>01</span>
-                        <p>Thoughtful Design</p>
-                    </div>
-                    <div>
-                        <span>02</span>
-                        <p>Selected Materials</p>
-                    </div>
-                    <div>
-                        <span>03</span>
-                        <p>Exceptional Detailing</p>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- EXCLUSIVE COLLECTION -->
-        <section class="exclusive-section">
-
-            <div class="exclusive-image">
-                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85"
-                     alt="Exclusive fine jewellery campaign">
-            </div>
-
-            <div class="exclusive-content reveal">
-                <p class="section-eyebrow">A LIMITED EXPRESSION</p>
-                <h2>The art of<br><em>being rare.</em></h2>
-                <p>
-                    A considered selection of exceptional pieces,
-                    designed for those who find beauty in individuality.
-                </p>
-                <a href="#signature" class="gold-button">
-                    EXPLORE EXCLUSIVE PIECES
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-        </section>
-
-        <!-- 3D GEMSTONE -->
-        <section class="gem-section" id="gemExperience">
-
-            <div class="gem-content reveal">
-                <p class="section-eyebrow">A STUDY IN LIGHT</p>
-                <h2>More than a<br><em>precious stone.</em></h2>
-                <p>
-                    Discover the beauty of form, reflection and
-                    brilliance through our interactive gemstone.
-                    Move your cursor to explore its details.
-                </p>
-            </div>
-
-            <div class="gem-canvas-wrap">
-                <canvas id="gemCanvas" aria-label="Interactive 3D gemstone"></canvas>
-                <span class="gem-caption">THE BEAUTY OF BRILLIANCE</span>
-            </div>
-
-        </section>
-
-        <!-- BESPOKE -->
-        <section class="bespoke-section section-padding" id="bespoke">
-
-            <div class="bespoke-image reveal">
-                <img src="https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=1100&q=85"
-                     alt="Personalised fine jewellery">
-            </div>
-
-            <div class="bespoke-content reveal">
-                <p class="section-eyebrow">MADE PERSONAL</p>
-                <h2>Your story.<br><em>Your creation.</em></h2>
-                <p>
-                    Some moments deserve something truly personal.
-                    Explore a bespoke experience shaped around your
-                    ideas, memories and individual style.
-                </p>
-                <a href="mailto:concierge@aurelianoor.example" class="text-link">
-                    BEGIN YOUR BESPOKE JOURNEY
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-        </section>
-
-        <!-- NEWSLETTER -->
-        <section class="newsletter-section">
-
-            <p class="section-eyebrow">THE AURELIA NOOR JOURNAL</p>
-            <h2>Enter our world of <em>elegance.</em></h2>
-            <p>Discover new collections, stories and private experiences.</p>
-
-            <form id="newsletterForm" class="newsletter-form">
-                <input type="email" id="newsletterEmail"
-                       placeholder="Your email address" required>
-                <button type="submit">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
-            </form>
-
-            <p class="newsletter-message" id="newsletterMessage"></p>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-
-        <div class="footer-top">
-
-            <div class="footer-brand">
-                <a href="#home" class="footer-logo">
-                    <i class="fas fa-gem"></i> AURELIA NOOR
-                    <i class="fas fa-sparkles"></i>
-                </a>
-                <p>Where Gold Meets Light.</p>
-                <p class="footer-note">
-                    An expression of timeless beauty and refined artistry.
-                </p>
-            </div>
-
-            <div class="footer-column">
-                <h4>EXPLORE</h4>
-                <a href="#collections">Collections</a>
-                <a href="#signature">Signature Pieces</a>
-                <a href="#craftsmanship">Craftsmanship</a>
-                <a href="#bespoke">Bespoke</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>THE HOUSE</h4>
-                <a href="#story">Our Story</a>
-                <a href="#gemExperience">Our Inspiration</a>
-                <a href="mailto:concierge@aurelianoor.example">Contact</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>CLIENT CARE</h4>
-                <a href="mailto:concierge@aurelianoor.example">Concierge</a>
-                <a href="mailto:concierge@aurelianoor.example">Shipping & Returns</a>
-                <a href="mailto:concierge@aurelianoor.example">Care Guide</a>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <span>© 2026 AURELIA NOOR. ALL RIGHTS RESERVED.</span>
-            <div class="social-links">
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            </div>
-            <span>DESIGNED WITH ELEGANCE</span>
-        </div>
-
-    </footer>
-
-    <!-- AUTHENTICATION MODAL -->
-    <div class="modal-backdrop" id="authModal">
-
-        <div class="auth-modal">
-
-            <button class="modal-close" id="closeAuth" aria-label="Close">
-                <i class="fas fa-times"></i>
+
+<!-- ================= ANNOUNCEMENT BAR ================= -->
+
+<div class="announcement-bar">
+    <p>THE ART OF ITALIAN FINE JEWELLERY</p>
+</div>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="main-header" id="mainHeader">
+
+    <div class="header-inner">
+
+        <!-- Mobile Menu -->
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="index.html" class="brand-logo">
+
+            <span class="logo-symbol">✧</span>
+
+            <span class="logo-text">
+                AURELIA <span>NOOR</span>
+                <small>ITALIAN FINE JEWELLERY</small>
+            </span>
+
+        </a>
+
+
+        <!-- Navigation -->
+        <nav class="main-nav" id="mainNav">
+
+            <a href="index.html" class="active">Home</a>
+
+            <a href="#collections">Collections</a>
+
+            <a href="#jewellery">Jewellery</a>
+
+            <a href="#our-story">Our Story</a>
+
+            <a href="#craftsmanship">Craftsmanship</a>
+
+            <a href="#exclusives">Exclusives</a>
+
+        </nav>
+
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <button class="header-icon search-toggle"
+                    id="searchToggle"
+                    aria-label="Search jewellery">
+                <i class="fa-solid fa-magnifying-glass"></i>
             </button>
 
-            <div class="auth-brand">
-                <i class="fas fa-gem"></i>
-                <span>AURELIA NOOR</span>
-                <i class="fas fa-sparkles"></i>
-            </div>
+            <a href="signin.html" class="header-account">
+                Sign In
+            </a>
 
-            <p class="auth-subtitle">A more personal world of fine jewellery.</p>
+            <a href="signup.html" class="header-account">
+                Sign Up
+            </a>
 
-            <div class="auth-tabs">
-                <button class="auth-tab active" data-auth="signin">SIGN IN</button>
-                <button class="auth-tab" data-auth="signup">CREATE ACCOUNT</button>
-            </div>
+            <a href="cart.html" class="header-icon bag-icon"
+               aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
 
-            <!-- SIGN IN FORM -->
-            <form id="signInForm" class="auth-form">
+        </div>
 
-                <h2>Welcome back</h2>
-                <p>Sign in to continue your experience.</p>
+    </div>
 
-                <label for="loginEmail">Email Address</label>
-                <input type="email" id="loginEmail" placeholder="Enter your email" required>
 
-                <label for="loginPassword">Password</label>
-                <div class="password-field">
-                    <input type="password" id="loginPassword"
-                           placeholder="Enter your password" required>
-                    <button type="button" class="password-toggle"
-                            data-target="loginPassword" aria-label="Show password">
-                        <i class="far fa-eye"></i>
-                    </button>
+    <!-- Search Panel -->
+    <div class="search-panel" id="searchPanel">
+
+        <form action="jewellery.html" method="GET">
+
+            <input type="search"
+                   name="search"
+                   placeholder="Search your favourite jewellery..."
+                   aria-label="Search jewellery">
+
+            <button type="submit" aria-label="Submit search">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero" id="home">
+
+    <!-- Cinematic Background Video -->
+
+    <video class="hero-video"
+           id="heroVideo"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="metadata"
+           poster="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2000&q=85">
+
+        <!-- Replace this with your existing Cloudinary MP4 URL -->
+        <source src="https://res.cloudinary.com/dbfipvo5/video/upload/f_mp4,vc_h264,ac_none,q_auto,w_1280/v1796653960/4974440-uhd_4096_2160_25fps.mp4"
+                type="video/mp4">
+
+        Your browser does not support HTML5 video.
+
+    </video>
+
+
+    <!-- Video Overlay -->
+    <div class="hero-overlay"></div>
+
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+
+        <span class="hero-eyebrow">
+            <span></span>
+            THE ART OF ITALIAN ELEGANCE
+            <span></span>
+        </span>
+
+        <h1 class="hero-title">
+           More than jewellery
+            <span>A Legacy.</span>
+        </h1>
+
+        <p class="hero-description">
+            “Where gold meets light. Discover exquisite Italian jewellery, crafted with passion and designed to become part of your legacy.”
+        </p>
+
+        <a href="#collections" class="hero-button">
+            EXPLORE THE COLLECTION
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+
+    <!-- Scroll Indicator -->
+    <a href="#brand-intro" class="scroll-indicator">
+
+        <span>SCROLL TO DISCOVER</span>
+
+        <i class="fa-solid fa-arrow-down"></i>
+
+    </a>
+
+</section>
+
+
+<!-- ================= BRAND INTRO ================= -->
+
+<section class="brand-intro section-padding" id="brand-intro">
+
+    <div class="intro-content reveal">
+
+        <span class="section-eyebrow">
+            THE WORLD OF AURELIA NOOR
+        </span>
+
+        <h2>
+            Aurelia Noor
+            <span>where gold meets light.</span>
+        </h2>
+
+        <div class="intro-divider"></div>
+
+        <p>
+            Inspired by the timeless beauty of Italy,
+            Aurelia Noor celebrates the art of fine jewellery
+            through exceptional design, exquisite details
+            and enduring elegance.
+        </p>
+
+        <p>
+            Every creation is more than an ornament.
+            It is a reflection of individuality, emotion
+            and the beauty of life's most precious moments.
+        </p>
+
+        <a href="#our-story" class="text-link">
+            DISCOVER OUR WORLD
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= COLLECTIONS ================= -->
+
+<section class="collections-section section-padding"
+         id="collections">
+
+    <div class="section-heading reveal">
+
+        <span class="section-eyebrow">
+            DISCOVER YOUR SIGNATURE
+        </span>
+
+        <h2>Collections <span>of Distinction</span></h2>
+
+        <p>
+            A celebration of individuality, artistry
+            and timeless Italian elegance.
+        </p>
+
+    </div>
+
+
+    <div class="collections-grid">
+
+        <!-- Rings -->
+        <a href="jewellery.html?category=rings"
+           class="collection-card reveal">
+
+            <div class="collection-image">
+                <img
+                    src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85"
+                    alt="Elegant fine jewellery rings"
+                    loading="lazy">
+
+                <span class="collection-number">01</span>
+
+                <div class="collection-overlay">
+                    <span>EXPLORE COLLECTION</span>
+                    <i class="fa-solid fa-arrow-right"></i>
                 </div>
+            </div>
 
-                <button type="button" class="forgot-password" id="forgotPassword">
-                    Forgot password?
+            <div class="collection-info">
+                <h3>Rings</h3>
+                <p>Symbols of everlasting elegance</p>
+            </div>
+
+        </a>
+
+
+        <!-- Necklaces -->
+        <a href="jewellery.html?category=necklaces"
+           class="collection-card reveal">
+
+            <div class="collection-image">
+                <img
+                    src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+                    alt="Luxury gold necklace"
+                    loading="lazy">
+
+                <span class="collection-number">02</span>
+
+                <div class="collection-overlay">
+                    <span>EXPLORE COLLECTION</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="collection-info">
+                <h3>Necklaces</h3>
+                <p>Elegance in every detail</p>
+            </div>
+
+        </a>
+
+
+        <!-- Earrings -->
+        <a href="jewellery.html?category=earrings"
+           class="collection-card reveal">
+
+            <div class="collection-image">
+                <img
+                    src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
+                    alt="Exquisite diamond earrings"
+                    loading="lazy">
+
+                <span class="collection-number">03</span>
+
+                <div class="collection-overlay">
+                    <span>EXPLORE COLLECTION</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="collection-info">
+                <h3>Earrings</h3>
+                <p>A delicate expression of grace</p>
+            </div>
+
+        </a>
+
+
+        <!-- Bracelets -->
+        <a href="jewellery.html?category=bracelets"
+           class="collection-card reveal">
+
+            <div class="collection-image">
+                <img
+                    src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85"
+                    alt="Fine gold bracelet"
+                    loading="lazy">
+
+                <span class="collection-number">04</span>
+
+                <div class="collection-overlay">
+                    <span>EXPLORE COLLECTION</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="collection-info">
+                <h3>Bracelets</h3>
+                <p>Beauty that moves with you</p>
+            </div>
+
+        </a>
+
+
+        <!-- Exclusive -->
+        <a href="exclusive.html"
+           class="collection-card exclusive-card reveal">
+
+            <div class="collection-image">
+                <img
+                    src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85"
+                    alt="Exclusive luxury jewellery"
+                    loading="lazy">
+
+                <span class="collection-number">05</span>
+
+                <div class="collection-overlay">
+                    <span>EXPLORE COLLECTION</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="collection-info">
+                <h3>Exclusives</h3>
+                <p>Rare creations. Extraordinary stories.</p>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SIGNATURE JEWELLERY ================= -->
+
+<section class="signature-section section-padding"
+         id="jewellery">
+
+    <div class="section-heading reveal">
+
+        <span class="section-eyebrow">
+            CURATED FOR YOU
+        </span>
+
+        <h2>The Signature <span>Collection</span></h2>
+
+        <p>
+            Discover distinctive creations that
+            embody the spirit of Aurelia Noor.
+        </p>
+
+    </div>
+
+
+    <div class="products-grid">
+
+        <!-- Product 1 -->
+        <article class="product-card reveal">
+
+            <a href="product-details.html?id=solenne-ring"
+               class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85"
+                    alt="Solenne diamond ring"
+                    loading="lazy">
+
+                <span class="product-tag">SIGNATURE</span>
+
+                <button class="wishlist-button"
+                        type="button"
+                        aria-label="Add Solenne Ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
                 </button>
 
-                <button type="submit" class="auth-submit">SIGN IN</button>
+            </a>
 
-                <p class="auth-message" id="loginMessage"></p>
+            <div class="product-details">
 
-                <p class="auth-switch">
-                    New to Aurelia Noor?
-                    <button type="button" data-switch="signup">Create an account</button>
-                </p>
+                <span class="product-category">FINE RINGS</span>
 
-            </form>
+                <h3>Solenne Ring</h3>
 
-            <!-- SIGN UP FORM -->
-            <form id="signUpForm" class="auth-form hidden">
+                <p>Timeless brilliance in every facet.</p>
 
-                <h2>Create your account</h2>
-                <p>Begin your personal Aurelia Noor experience.</p>
+                <a href="product-details.html?id=solenne-ring"
+                   class="product-link">
+                    DISCOVER PIECE
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
 
-                <label for="signupName">Full Name</label>
-                <input type="text" id="signupName"
-                       placeholder="Enter your full name" required minlength="2">
-
-                <label for="signupEmail">Email Address</label>
-                <input type="email" id="signupEmail"
-                       placeholder="Enter your email" required>
-
-                <label for="signupPassword">Create Password</label>
-                <div class="password-field">
-                    <input type="password" id="signupPassword"
-                           placeholder="Minimum 8 characters" required minlength="8">
-                    <button type="button" class="password-toggle"
-                            data-target="signupPassword" aria-label="Show password">
-                        <i class="far fa-eye"></i>
-                    </button>
-                </div>
-
-                <label for="confirmPassword">Confirm Password</label>
-                <div class="password-field">
-                    <input type="password" id="confirmPassword"
-                           placeholder="Confirm your password" required>
-                    <button type="button" class="password-toggle"
-                            data-target="confirmPassword" aria-label="Show password">
-                        <i class="far fa-eye"></i>
-                    </button>
-                </div>
-
-                <label class="terms-label">
-                    <input type="checkbox" id="acceptTerms" required>
-                    <span>I agree to the terms and privacy policy.</span>
-                </label>
-
-                <button type="submit" class="auth-submit">CREATE ACCOUNT</button>
-
-                <p class="auth-message" id="signupMessage"></p>
-
-                <p class="auth-switch">
-                    Already have an account?
-                    <button type="button" data-switch="signin">Sign in</button>
-                </p>
-
-            </form>
-
-        </div>
-    </div>
-
-    <!-- PRODUCT QUICK VIEW -->
-    <div class="modal-backdrop" id="productModal">
-        <div class="product-modal">
-            <button class="modal-close" id="closeProduct" aria-label="Close">
-                <i class="fas fa-times"></i>
-            </button>
-            <p class="section-eyebrow">AURELIA NOOR COLLECTION</p>
-            <h2 id="quickProductName">Product Name</h2>
-            <p id="quickProductPrice"></p>
-            <p>Designed with considered details and an appreciation for timeless elegance.</p>
-            <button class="gold-button" id="quickAddButton">ADD TO BAG</button>
-        </div>
-    </div>
-
-    <!-- SHOPPING BAG DRAWER -->
-    <div class="drawer-overlay" id="drawerOverlay"></div>
-
-    <aside class="bag-drawer" id="bagDrawer">
-        <div class="drawer-header">
-            <h2>Your Shopping Bag</h2>
-            <button id="closeBag" aria-label="Close shopping bag">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-
-        <div class="bag-items" id="bagItems">
-            <p class="empty-bag">Your bag is currently empty.</p>
-        </div>
-
-        <div class="bag-footer">
-            <div class="bag-total">
-                <span>Subtotal</span>
-                <strong id="bagTotal">₹0</strong>
             </div>
-            <p>Taxes and delivery are calculated at checkout.</p>
-            <button id="checkoutButton" class="gold-button">PROCEED TO ENQUIRY</button>
+
+        </article>
+
+
+        <!-- Product 2 -->
+        <article class="product-card reveal">
+
+            <a href="product-details.html?id=lumiere-earrings"
+               class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
+                    alt="Lumiere fine earrings"
+                    loading="lazy">
+
+                <span class="product-tag">BESTSELLER</span>
+
+                <button class="wishlist-button"
+                        type="button"
+                        aria-label="Add Lumiere Earrings to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </a>
+
+            <div class="product-details">
+
+                <span class="product-category">FINE EARRINGS</span>
+
+                <h3>Lumière Earrings</h3>
+
+                <p>Subtle radiance, unforgettable beauty.</p>
+
+                <a href="product-details.html?id=lumiere-earrings"
+                   class="product-link">
+                    DISCOVER PIECE
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Product 3 -->
+        <article class="product-card reveal">
+
+            <a href="product-details.html?id=amara-necklace"
+               class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+                    alt="Amara fine gold necklace"
+                    loading="lazy">
+
+                <span class="product-tag">EXCLUSIVE</span>
+
+                <button class="wishlist-button"
+                        type="button"
+                        aria-label="Add Amara Necklace to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </a>
+
+            <div class="product-details">
+
+                <span class="product-category">FINE NECKLACES</span>
+
+                <h3>Amara Necklace</h3>
+
+                <p>An exquisite expression of femininity.</p>
+
+                <a href="product-details.html?id=amara-necklace"
+                   class="product-link">
+                    DISCOVER PIECE
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Product 4 -->
+        <article class="product-card reveal">
+
+            <a href="product-details.html?id=serena-bracelet"
+               class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85"
+                    alt="Serena luxury bracelet"
+                    loading="lazy">
+
+                <span class="product-tag">NEW ARRIVAL</span>
+
+                <button class="wishlist-button"
+                        type="button"
+                        aria-label="Add Serena Bracelet to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </a>
+
+            <div class="product-details">
+
+                <span class="product-category">FINE BRACELETS</span>
+
+                <h3>Serena Bracelet</h3>
+
+                <p>Graceful craftsmanship, lasting elegance.</p>
+
+                <a href="product-details.html?id=serena-bracelet"
+                   class="product-link">
+                    DISCOVER PIECE
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <div class="section-action reveal">
+
+        <a href="jewellery.html" class="outline-button">
+            VIEW ALL JEWELLERY
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BRAND STORY ================= -->
+
+<section class="story-section section-padding" id="our-story">
+
+    <div class="story-image reveal">
+
+        <img
+            src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85"
+            alt="Italian inspired fine jewellery craftsmanship"
+            loading="lazy">
+
+        <div class="story-image-caption">
+            THE ART OF TIMELESS BEAUTY
         </div>
-    </aside>
+
+    </div>
+
+
+    <div class="story-content reveal">
+
+        <span class="section-eyebrow">
+            OUR PHILOSOPHY
+        </span>
+
+        <h2>
+            Beauty is not
+            <span>created to follow time.</span>
+            It is created to transcend it.
+        </h2>
+
+        <p>
+            At Aurelia Noor, jewellery is an expression
+            of art, emotion and identity.
+        </p>
+
+        <p>
+            Inspired by the richness of Italian design,
+            our philosophy brings together refined aesthetics,
+            delicate details and a passion for timeless beauty.
+        </p>
+
+        <a href="about.html" class="text-link">
+            EXPLORE OUR STORY
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CRAFTSMANSHIP ================= -->
+
+<section class="craftsmanship-section section-padding"
+         id="craftsmanship">
+
+    <div class="craftsmanship-heading reveal">
+
+        <span class="section-eyebrow">
+            BEHIND EVERY MASTERPIECE
+        </span>
+
+        <h2>
+            The Art of
+            <span>Craftsmanship</span>
+        </h2>
+
+        <p>
+            True luxury lives in the details.
+            Every element reflects our dedication
+            to beauty, precision and artistry.
+        </p>
+
+    </div>
+
+
+    <div class="craftsmanship-grid">
+
+        <div class="craft-item reveal">
+
+            <span class="craft-number">01</span>
+
+            <div class="craft-icon">
+                <i class="fa-regular fa-gem"></i>
+            </div>
+
+            <h3>Exceptional Stones</h3>
+
+            <p>
+                Carefully selected gemstones chosen
+                for their beauty, brilliance and character.
+            </p>
+
+        </div>
+
+
+        <div class="craft-item reveal">
+
+            <span class="craft-number">02</span>
+
+            <div class="craft-icon">
+                <i class="fa-solid fa-hammer"></i>
+            </div>
+
+            <h3>Artisan Precision</h3>
+
+            <p>
+                Inspired by Italian artistry,
+                where every detail receives thoughtful attention.
+            </p>
+
+        </div>
+
+
+        <div class="craft-item reveal">
+
+            <span class="craft-number">03</span>
+
+            <div class="craft-icon">
+                <i class="fa-solid fa-certificate"></i>
+            </div>
+
+            <h3>Enduring Quality</h3>
+
+            <p>
+                A commitment to refined design
+                and enduring elegance in every creation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EXCLUSIVE COLLECTION ================= -->
+
+<section class="exclusive-section" id="exclusives">
+
+    <div class="exclusive-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=2000&q=85"
+            alt="Exclusive fine jewellery collection"
+            loading="lazy">
+
+    </div>
+
+    <div class="exclusive-overlay"></div>
+
+    <div class="exclusive-content reveal">
+
+        <span class="section-eyebrow">
+            BEYOND THE ORDINARY
+        </span>
+
+        <h2>
+            The Art of
+            <span>Exclusivity</span>
+        </h2>
+
+        <p>
+            Discover rare expressions of elegance.
+            A collection created for those who appreciate
+            the extraordinary.
+        </p>
+
+        <a href="exclusive.html" class="hero-button">
+            DISCOVER EXCLUSIVES
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= 3D GEMSTONE EXPERIENCE ================= -->
+
+<section class="gemstone-section section-padding"
+         id="gemstone">
+
+    <div class="gemstone-content reveal">
+
+        <span class="section-eyebrow">
+            BEAUTY IN EVERY DIMENSION
+        </span>
+
+        <h2>
+            A closer look at
+            <span>brilliance.</span>
+        </h2>
+
+        <p>
+            Explore the fascinating beauty of a gemstone.
+            Every facet captures light, depth and artistry
+            in a unique expression of elegance.
+        </p>
+
+        <a href="jewellery.html" class="text-link">
+            EXPLORE OUR JEWELLERY
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <!-- Three.js Rendering Area -->
+    <div class="gemstone-visual reveal">
+
+        <div class="gemstone-glow"></div>
+
+        <canvas id="gemstoneCanvas"
+                aria-label="Interactive 3D gemstone experience">
+        </canvas>
+
+        <span class="gemstone-caption">
+            THE BEAUTY OF EVERY FACET
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PERSONALISATION ================= -->
+
+<section class="personalisation-section section-padding"
+         id="personalisation">
+
+    <div class="personalisation-image reveal">
+
+        <img
+            src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=85"
+            alt="Personalised fine jewellery"
+            loading="lazy">
+
+    </div>
+
+
+    <div class="personalisation-content reveal">
+
+        <span class="section-eyebrow">
+            MADE MEANINGFUL
+        </span>
+
+        <h2>
+            Your Story.
+            <span>Your Signature.</span>
+        </h2>
+
+        <p>
+            Some moments deserve something extraordinary.
+            Discover the art of personalised jewellery
+            designed to reflect your individuality.
+        </p>
+
+        <a href="personalisation.html" class="outline-button">
+            DISCOVER PERSONALISATION
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BRAND EXPERIENCE ================= -->
+
+<section class="experience-section section-padding">
+
+    <div class="section-heading reveal">
+
+        <span class="section-eyebrow">
+            THE AURELIA NOOR EXPERIENCE
+        </span>
+
+        <h2>Luxury Beyond <span>Jewellery</span></h2>
+
+        <p>
+            Every detail of your experience deserves
+            the same care as every creation.
+        </p>
+
+    </div>
+
+
+    <div class="experience-grid">
+
+        <div class="experience-item reveal">
+
+            <i class="fa-solid fa-gift"></i>
+
+            <h3>Signature Packaging</h3>
+
+            <p>
+                An elegant presentation for every
+                precious creation.
+            </p>
+
+        </div>
+
+
+        <div class="experience-item reveal">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <h3>Quality Assurance</h3>
+
+            <p>
+                Attention to detail and care
+                at every stage.
+            </p>
+
+        </div>
+
+
+        <div class="experience-item reveal">
+
+            <i class="fa-regular fa-heart"></i>
+
+            <h3>Personal Service</h3>
+
+            <p>
+                Thoughtful assistance to help you
+                find something meaningful.
+            </p>
+
+        </div>
+
+
+        <div class="experience-item reveal">
+
+            <i class="fa-solid fa-box-open"></i>
+
+            <h3>Careful Delivery</h3>
+
+            <p>
+                Your jewellery presented with
+                care and attention.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEWSLETTER ================= -->
+
+<section class="newsletter-section">
+
+    <div class="newsletter-content reveal">
+
+        <span class="section-eyebrow">
+            A WORLD OF ELEGANCE
+        </span>
+
+        <h2>
+            Stay close to
+            <span>the extraordinary.</span>
+        </h2>
+
+        <p>
+            Be the first to discover new collections,
+            exclusive creations and stories from
+            the world of Aurelia Noor.
+        </p>
+
+
+        <form class="newsletter-form" id="newsletterForm">
+
+            <input type="email"
+                   id="newsletterEmail"
+                   placeholder="Enter your email address"
+                   required
+                   aria-label="Email address">
+
+            <button type="submit">
+                SUBSCRIBE
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <p class="newsletter-message"
+           id="newsletterMessage"
+           aria-live="polite"></p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="main-footer">
+
+    <div class="footer-main">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+
+            <a href="index.html" class="brand-logo footer-logo">
+
+                <span class="logo-symbol">✧</span>
+
+                <span class="logo-text">
+                    AURELIA <span>NOOR</span>
+                    <small>ITALIAN FINE JEWELLERY</small>
+                </span>
+
+            </a>
+
+            <p>
+                Where gold meets light.
+                An expression of timeless beauty,
+                elegance and artistry.
+            </p>
+
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="Pinterest">
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Explore -->
+        <div class="footer-column">
+
+            <h3>EXPLORE</h3>
+
+            <a href="index.html">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#jewellery">Jewellery</a>
+            <a href="#our-story">Our Story</a>
+            <a href="#craftsmanship">Craftsmanship</a>
+            <a href="exclusive.html">Exclusives</a>
+
+        </div>
+
+
+        <!-- Customer Care -->
+        <div class="footer-column">
+
+            <h3>CUSTOMER CARE</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="shipping.html">Shipping Information</a>
+            <a href="returns.html">Returns & Exchanges</a>
+            <a href="care-guide.html">Jewellery Care</a>
+            <a href="faq.html">Frequently Asked Questions</a>
+
+        </div>
+
+
+        <!-- Account -->
+        <div class="footer-column">
+
+            <h3>YOUR ACCOUNT</h3>
+
+            <a href="signin.html">Sign In</a>
+            <a href="signup.html">Create Account</a>
+            <a href="cart.html">Shopping Bag</a>
+            <a href="my-account.html">My Account</a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 AURELIA NOOR. ALL RIGHTS RESERVED.
+        </p>
+
+        <p>
+            CRAFTED WITH ELEGANCE.
+        </p>
+
+        <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= BACK TO TOP ================= -->
+
+<button class="back-to-top"
+        id="backToTop"
+        aria-label="Back to top">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script src="script.js"></script>
 
 </body>
 </html>
-=======
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Aurelia Noor | Italian Fine Jewellery</title>
-
-    <meta name="description" content="Discover Aurelia Noor, an expression of Italian fine jewellery, timeless elegance and exceptional craftsmanship.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-     <link rel="stylesheet" 
-     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="script.js" defer></script>
-    
-</head>
-
-<body>
-
-    <!-- ANNOUNCEMENT BAR -->
-    
-
-    <!-- HEADER -->
-    <header class="header" id="header">
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        
-<a href="#home" class="logo">
-    <span class="brand-name">
-        AURELIA
-        <span class="brand-diamond">
-            <i class="fa-solid fa-gem"></i>
-            <i class="fa-solid fa-sparkles brand-sparkle"></i>
-        </span>
-        NOOR
-    </span>
-
-    <span class="brand-subtitle">
-        ITALIAN FINE JEWELLERY
-    </span>
-</a>
-
-
-        <nav class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#collections">Collections</a>
-            <a href="#signature">Jewellery</a>
-            <a href="#story">Our Story</a>
-            <a href="#craftsmanship">Craftsmanship</a>
-            <a href="#exclusives">Exclusives</a>
-        </nav>
-
-        <div class="header-actions">
-            <button class="icon-btn" id="searchToggle" aria-label="Search">
-                <i class="fas fa-search"></i>
-            </button>
-
-            <button class="account-btn" id="accountButton">
-                <i class="far fa-user"></i>
-                <span id="accountLabel">Sign In</span>
-            </button>
-
-            <button class="icon-btn bag-button" id="bagToggle" aria-label="Shopping bag">
-                <i class="fas fa-shopping-bag"></i>
-                <span class="bag-count" id="bagCount">0</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- SEARCH PANEL -->
-    <div class="search-panel" id="searchPanel">
-        <input type="search" id="searchInput" placeholder="Search rings, necklaces, earrings...">
-        <button id="searchButton">Search</button>
-        <button class="close-search" id="closeSearch" aria-label="Close search">
-            <i class="fas fa-times"></i>
-        </button>
-    </div>
-
-    <main>
-
-        <!-- HERO VIDEO SECTION -->
-        <section class="hero" id="home">
-
-            <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-                   poster="assets/images/hero-poster.jpg">
-                <source src="https://res.cloudinary.com/dbfipvo5/video/upload/v1796653960/4974440-uhd_4096_2160_25fps.mp4" type="video/mp4">
-            </video>
-
-            <div class="hero-overlay"></div>
-
-            <div class="hero-content reveal">
-
-    <span class="hero-eyebrow">
-        THE ART OF ITALIAN ELEGANCE
-    </span>
-
-    <h1 class="hero-title">
-        A world of <em>timeless beauty.</em>
-    </h1>
-
-    <p class="hero-description">
-        Jewellery shaped by artistry, inspired by light,
-        and created to become part of your story.
-    </p>
-
-    <a href="#collections" class="hero-button">
-        DISCOVER THE COLLECTION
-    </a>
-
-</div>
-
-            <div class="hero-bottom">
-                <span>EST. ITALY</span>
-                <span>EXCEPTIONAL BY NATURE</span>
-                <span>01 / 04</span>
-            </div>
-
-            <div class="scroll-indicator">
-                <span>SCROLL TO DISCOVER</span>
-                <div class="scroll-line"></div>
-            </div>
-
-        </section>
-
-        <!-- BRAND NAME AFTER VIDEO -->
-        <section class="brand-introduction">
-            <div class="intro-logo">
-                <i class="fas fa-gem intro-gem"></i>
-                <span>AURELIA NOOR</span>
-                <i class="fas fa-sparkles intro-sparkle"></i>
-            </div>
-
-            <p class="intro-tagline">Where Gold Meets Light.</p>
-
-            <div class="intro-divider"></div>
-
-            <p class="intro-description">
-                An expression of refined Italian artistry.
-                A celebration of light, elegance and individuality.
-            </p>
-        </section>
-
-        <!-- BRAND STORY -->
-        <section class="story-section section-padding" id="story">
-
-            <div class="story-image reveal">
-                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85"
-                     alt="Elegant gold jewellery">
-                <span class="image-caption">THE BEAUTY OF DETAIL</span>
-            </div>
-
-            <div class="story-content reveal">
-                <p class="section-eyebrow">OUR PHILOSOPHY</p>
-
-                <h2>Beauty is not<br>
-                    <em>created. It is revealed.</em>
-                </h2>
-
-                <p>
-                    At Aurelia Noor, we believe jewellery is more than
-                    an ornament. It is an expression of identity,
-                    emotion and timeless beauty.
-                </p>
-
-                <p>
-                    Inspired by the artistic spirit of Italy, our design
-                    philosophy brings together refined silhouettes,
-                    precious materials and thoughtful details.
-                </p>
-
-                <a href="#craftsmanship" class="text-link">
-                    DISCOVER OUR STORY <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-        </section>
-
-        <!-- COLLECTIONS -->
-        <section class="collections-section section-padding" id="collections">
-
-            <div class="section-heading reveal">
-                <p class="section-eyebrow">EXPLORE OUR WORLD</p>
-                <h2>Collections of <em>distinction</em></h2>
-                <p>Discover pieces that speak without words.</p>
-            </div>
-
-            <div class="collection-grid">
-
-                <a href="#signature" class="collection-item collection-large reveal">
-                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1100&q=85"
-                         alt="Luxury diamond ring">
-                    <div class="collection-overlay">
-                        <span>01 / COLLECTION</span>
-                        <h3>Rings</h3>
-                        <p>Discover the collection <i class="fas fa-arrow-right"></i></p>
-                    </div>
-                </a>
-
-                <a href="#signature" class="collection-item reveal">
-                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
-                         alt="Elegant gold necklace">
-                    <div class="collection-overlay">
-                        <span>02 / COLLECTION</span>
-                        <h3>Necklaces</h3>
-                        <p>Discover the collection <i class="fas fa-arrow-right"></i></p>
-                    </div>
-                </a>
-
-                <a href="#signature" class="collection-item reveal">
-                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
-                         alt="Fine jewellery earrings">
-                    <div class="collection-overlay">
-                        <span>03 / COLLECTION</span>
-                        <h3>Earrings</h3>
-                        <p>Discover the collection <i class="fas fa-arrow-right"></i></p>
-                    </div>
-                </a>
-
-                <a href="#signature" class="collection-item reveal">
-                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85"
-                         alt="Luxury bracelet">
-                    <div class="collection-overlay">
-                        <span>04 / COLLECTION</span>
-                        <h3>Bracelets</h3>
-                        <p>Discover the collection <i class="fas fa-arrow-right"></i></p>
-                    </div>
-                </a>
-
-            </div>
-        </section>
-
-        <!-- SIGNATURE JEWELLERY -->
-        <section class="signature-section section-padding" id="signature">
-
-            <div class="section-heading reveal">
-                <p class="section-eyebrow">CURATED FOR YOU</p>
-                <h2>Signature <em>pieces</em></h2>
-                <p>Distinctive designs. Enduring elegance.</p>
-            </div>
-
-            <div class="product-filters">
-                <button class="filter-btn active" data-filter="all">All Pieces</button>
-                <button class="filter-btn" data-filter="rings">Rings</button>
-                <button class="filter-btn" data-filter="necklaces">Necklaces</button>
-                <button class="filter-btn" data-filter="earrings">Earrings</button>
-                <button class="filter-btn" data-filter="bracelets">Bracelets</button>
-            </div>
-
-            <div class="product-grid" id="productGrid">
-
-                <article class="product-card reveal" data-category="rings"
-                         data-name="Luce Diamond Ring" data-price="125000">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85"
-                             alt="Luce Diamond Ring">
-                        <span class="product-label">BESTSELLER</span>
-                        <button class="quick-view" data-product="Luce Diamond Ring">QUICK VIEW</button>
-                        <button class="add-bag" aria-label="Add Luce Diamond Ring to bag">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                    <div class="product-info">
-                        <p>18K GOLD · DIAMOND</p>
-                        <h3>Luce Diamond Ring</h3>
-                        <span>₹1,25,000</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-category="necklaces"
-                         data-name="Soleil Pendant" data-price="89500">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85"
-                             alt="Soleil Pendant">
-                        <button class="quick-view" data-product="Soleil Pendant">QUICK VIEW</button>
-                        <button class="add-bag" aria-label="Add Soleil Pendant to bag">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                    <div class="product-info">
-                        <p>18K GOLD · GEMSTONE</p>
-                        <h3>Soleil Pendant</h3>
-                        <span>₹89,500</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-category="earrings"
-                         data-name="Étoile Earrings" data-price="112000">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85"
-                             alt="Etoile Earrings">
-                        <span class="product-label">NEW ARRIVAL</span>
-                        <button class="quick-view" data-product="Étoile Earrings">QUICK VIEW</button>
-                        <button class="add-bag" aria-label="Add Etoile Earrings to bag">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                    <div class="product-info">
-                        <p>18K GOLD · DIAMOND</p>
-                        <h3>Étoile Earrings</h3>
-                        <span>₹1,12,000</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-category="bracelets"
-                         data-name="Amara Bracelet" data-price="76500">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85"
-                             alt="Amara Bracelet">
-                        <button class="quick-view" data-product="Amara Bracelet">QUICK VIEW</button>
-                        <button class="add-bag" aria-label="Add Amara Bracelet to bag">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                    <div class="product-info">
-                        <p>18K GOLD · FINE DETAILING</p>
-                        <h3>Amara Bracelet</h3>
-                        <span>₹76,500</span>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- CRAFTSMANSHIP -->
-        <section class="craft-section" id="craftsmanship">
-
-            <div class="craft-image">
-                <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1600&q=85"
-                     alt="Jewellery craftsmanship">
-            </div>
-
-            <div class="craft-content reveal">
-                <p class="section-eyebrow">THE ART OF CREATION</p>
-                <h2>Crafted with<br><em>intention.</em></h2>
-
-                <p>
-                    Every detail matters. From the first sketch to the
-                    final polish, our design philosophy celebrates
-                    precision, balance and beauty.
-                </p>
-
-                <div class="craft-features">
-                    <div>
-                        <span>01</span>
-                        <p>Thoughtful Design</p>
-                    </div>
-                    <div>
-                        <span>02</span>
-                        <p>Selected Materials</p>
-                    </div>
-                    <div>
-                        <span>03</span>
-                        <p>Exceptional Detailing</p>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- EXCLUSIVE COLLECTION -->
-        <section class="exclusive-section">
-
-            <div class="exclusive-image">
-                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85"
-                     alt="Exclusive fine jewellery campaign">
-            </div>
-
-            <div class="exclusive-content reveal">
-                <p class="section-eyebrow">A LIMITED EXPRESSION</p>
-                <h2>The art of<br><em>being rare.</em></h2>
-                <p>
-                    A considered selection of exceptional pieces,
-                    designed for those who find beauty in individuality.
-                </p>
-                <a href="#signature" class="gold-button">
-                    EXPLORE EXCLUSIVE PIECES
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-        </section>
-
-        <!-- 3D GEMSTONE -->
-        <section class="gem-section" id="gemExperience">
-
-            <div class="gem-content reveal">
-                <p class="section-eyebrow">A STUDY IN LIGHT</p>
-                <h2>More than a<br><em>precious stone.</em></h2>
-                <p>
-                    Discover the beauty of form, reflection and
-                    brilliance through our interactive gemstone.
-                    Move your cursor to explore its details.
-                </p>
-            </div>
-
-            <div class="gem-canvas-wrap">
-                <canvas id="gemCanvas" aria-label="Interactive 3D gemstone"></canvas>
-                <span class="gem-caption">THE BEAUTY OF BRILLIANCE</span>
-            </div>
-
-        </section>
-
-        <!-- BESPOKE -->
-        <section class="bespoke-section section-padding" id="bespoke">
-
-            <div class="bespoke-image reveal">
-                <img src="https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=1100&q=85"
-                     alt="Personalised fine jewellery">
-            </div>
-
-            <div class="bespoke-content reveal">
-                <p class="section-eyebrow">MADE PERSONAL</p>
-                <h2>Your story.<br><em>Your creation.</em></h2>
-                <p>
-                    Some moments deserve something truly personal.
-                    Explore a bespoke experience shaped around your
-                    ideas, memories and individual style.
-                </p>
-                <a href="mailto:concierge@aurelianoor.example" class="text-link">
-                    BEGIN YOUR BESPOKE JOURNEY
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-        </section>
-
-        <!-- NEWSLETTER -->
-        <section class="newsletter-section">
-
-            <p class="section-eyebrow">THE AURELIA NOOR JOURNAL</p>
-            <h2>Enter our world of <em>elegance.</em></h2>
-            <p>Discover new collections, stories and private experiences.</p>
-
-            <form id="newsletterForm" class="newsletter-form">
-                <input type="email" id="newsletterEmail"
-                       placeholder="Your email address" required>
-                <button type="submit">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
-            </form>
-
-            <p class="newsletter-message" id="newsletterMessage"></p>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-
-        <div class="footer-top">
-
-            <div class="footer-brand">
-                <a href="#home" class="footer-logo">
-                    <i class="fas fa-gem"></i> AURELIA NOOR
-                    <i class="fas fa-sparkles"></i>
-                </a>
-                <p>Where Gold Meets Light.</p>
-                <p class="footer-note">
-                    An expression of timeless beauty and refined artistry.
-                </p>
-            </div>
-
-            <div class="footer-column">
-                <h4>EXPLORE</h4>
-                <a href="#collections">Collections</a>
-                <a href="#signature">Signature Pieces</a>
-                <a href="#craftsmanship">Craftsmanship</a>
-                <a href="#bespoke">Bespoke</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>THE HOUSE</h4>
-                <a href="#story">Our Story</a>
-                <a href="#gemExperience">Our Inspiration</a>
-                <a href="mailto:concierge@aurelianoor.example">Contact</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>CLIENT CARE</h4>
-                <a href="mailto:concierge@aurelianoor.example">Concierge</a>
-                <a href="mailto:concierge@aurelianoor.example">Shipping & Returns</a>
-                <a href="mailto:concierge@aurelianoor.example">Care Guide</a>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <span>© 2026 AURELIA NOOR. ALL RIGHTS RESERVED.</span>
-            <div class="social-links">
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            </div>
-            <span>DESIGNED WITH ELEGANCE</span>
-        </div>
-
-    </footer>
-
-    <!-- AUTHENTICATION MODAL -->
-    <div class="modal-backdrop" id="authModal">
-
-        <div class="auth-modal">
-
-            <button class="modal-close" id="closeAuth" aria-label="Close">
-                <i class="fas fa-times"></i>
-            </button>
-
-            <div class="auth-brand">
-                <i class="fas fa-gem"></i>
-                <span>AURELIA NOOR</span>
-                <i class="fas fa-sparkles"></i>
-            </div>
-
-            <p class="auth-subtitle">A more personal world of fine jewellery.</p>
-
-            <div class="auth-tabs">
-                <button class="auth-tab active" data-auth="signin">SIGN IN</button>
-                <button class="auth-tab" data-auth="signup">CREATE ACCOUNT</button>
-            </div>
-
-            <!-- SIGN IN FORM -->
-            <form id="signInForm" class="auth-form">
-
-                <h2>Welcome back</h2>
-                <p>Sign in to continue your experience.</p>
-
-                <label for="loginEmail">Email Address</label>
-                <input type="email" id="loginEmail" placeholder="Enter your email" required>
-
-                <label for="loginPassword">Password</label>
-                <div class="password-field">
-                    <input type="password" id="loginPassword"
-                           placeholder="Enter your password" required>
-                    <button type="button" class="password-toggle"
-                            data-target="loginPassword" aria-label="Show password">
-                        <i class="far fa-eye"></i>
-                    </button>
-                </div>
-
-                <button type="button" class="forgot-password" id="forgotPassword">
-                    Forgot password?
-                </button>
-
-                <button type="submit" class="auth-submit">SIGN IN</button>
-
-                <p class="auth-message" id="loginMessage"></p>
-
-                <p class="auth-switch">
-                    New to Aurelia Noor?
-                    <button type="button" data-switch="signup">Create an account</button>
-                </p>
-
-            </form>
-
-            <!-- SIGN UP FORM -->
-            <form id="signUpForm" class="auth-form hidden">
-
-                <h2>Create your account</h2>
-                <p>Begin your personal Aurelia Noor experience.</p>
-
-                <label for="signupName">Full Name</label>
-                <input type="text" id="signupName"
-                       placeholder="Enter your full name" required minlength="2">
-
-                <label for="signupEmail">Email Address</label>
-                <input type="email" id="signupEmail"
-                       placeholder="Enter your email" required>
-
-                <label for="signupPassword">Create Password</label>
-                <div class="password-field">
-                    <input type="password" id="signupPassword"
-                           placeholder="Minimum 8 characters" required minlength="8">
-                    <button type="button" class="password-toggle"
-                            data-target="signupPassword" aria-label="Show password">
-                        <i class="far fa-eye"></i>
-                    </button>
-                </div>
-
-                <label for="confirmPassword">Confirm Password</label>
-                <div class="password-field">
-                    <input type="password" id="confirmPassword"
-                           placeholder="Confirm your password" required>
-                    <button type="button" class="password-toggle"
-                            data-target="confirmPassword" aria-label="Show password">
-                        <i class="far fa-eye"></i>
-                    </button>
-                </div>
-
-                <label class="terms-label">
-                    <input type="checkbox" id="acceptTerms" required>
-                    <span>I agree to the terms and privacy policy.</span>
-                </label>
-
-                <button type="submit" class="auth-submit">CREATE ACCOUNT</button>
-
-                <p class="auth-message" id="signupMessage"></p>
-
-                <p class="auth-switch">
-                    Already have an account?
-                    <button type="button" data-switch="signin">Sign in</button>
-                </p>
-
-            </form>
-
-        </div>
-    </div>
-
-    <!-- PRODUCT QUICK VIEW -->
-    <div class="modal-backdrop" id="productModal">
-        <div class="product-modal">
-            <button class="modal-close" id="closeProduct" aria-label="Close">
-                <i class="fas fa-times"></i>
-            </button>
-            <p class="section-eyebrow">AURELIA NOOR COLLECTION</p>
-            <h2 id="quickProductName">Product Name</h2>
-            <p id="quickProductPrice"></p>
-            <p>Designed with considered details and an appreciation for timeless elegance.</p>
-            <button class="gold-button" id="quickAddButton">ADD TO BAG</button>
-        </div>
-    </div>
-
-    <!-- SHOPPING BAG DRAWER -->
-    <div class="drawer-overlay" id="drawerOverlay"></div>
-
-    <aside class="bag-drawer" id="bagDrawer">
-        <div class="drawer-header">
-            <h2>Your Shopping Bag</h2>
-            <button id="closeBag" aria-label="Close shopping bag">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-
-        <div class="bag-items" id="bagItems">
-            <p class="empty-bag">Your bag is currently empty.</p>
-        </div>
-
-        <div class="bag-footer">
-            <div class="bag-total">
-                <span>Subtotal</span>
-                <strong id="bagTotal">₹0</strong>
-            </div>
-            <p>Taxes and delivery are calculated at checkout.</p>
-            <button id="checkoutButton" class="gold-button">PROCEED TO ENQUIRY</button>
-        </div>
-    </aside>
-
-</body>
-</html>
->>>>>>> 604e3d57b73afe885e3c6ddb5281a8b28628d97c
