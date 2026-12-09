@@ -1,0 +1,1784 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Story | Aurelia Noor</title>
+
+    <meta name="description" content="Discover the story behind Aurelia Noor, an expression of Italian-inspired artistry, timeless elegance and exceptional jewellery craftsmanship.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="style.css">
+
+
+    <style>
+
+        /* ==========================================
+           OUR STORY PAGE
+        ========================================== */
+
+        :root {
+            --story-black: #171613;
+            --story-dark: #100f0d;
+            --story-ivory: #f8f5ef;
+            --story-cream: #eee8dd;
+            --story-gold: #b99a62;
+            --story-light-gold: #d6bd8b;
+            --story-text: #625d54;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--story-ivory);
+            color: var(--story-black);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+
+        .story-hero {
+
+            min-height: 650px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    rgba(16, 15, 13, 0.42),
+                    rgba(16, 15, 13, 0.65)
+                ),
+                url("https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center;
+
+            color: var(--story-ivory);
+
+        }
+
+        .story-hero-content {
+
+            max-width: 850px;
+            padding: 40px 20px;
+
+            position: relative;
+            z-index: 2;
+
+        }
+
+        .story-label {
+
+            font-size: 10px;
+            letter-spacing: 5px;
+
+            color: var(--story-light-gold);
+
+        }
+
+        .story-hero h1 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(55px, 8vw, 100px);
+
+            font-weight: 400;
+            line-height: 1.05;
+
+            margin: 28px 0;
+
+        }
+
+        .story-hero h1 span {
+
+            font-style: italic;
+            color: var(--story-light-gold);
+
+        }
+
+        .story-hero p {
+
+            max-width: 600px;
+            margin: auto;
+
+            font-size: 14px;
+            line-height: 2;
+
+            color: #e2ddd4;
+            font-weight: 300;
+
+        }
+
+        .story-line {
+
+            width: 65px;
+            height: 1px;
+
+            background: var(--story-gold);
+
+            margin: 30px auto;
+
+        }
+
+
+        /* ==========================================
+           INTRODUCTION
+        ========================================== */
+
+        .story-intro {
+
+            padding: 120px 8%;
+
+            text-align: center;
+
+        }
+
+        .story-eyebrow {
+
+            font-size: 10px;
+            letter-spacing: 4px;
+
+            color: var(--story-gold);
+
+        }
+
+        .story-intro h2 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(38px, 5vw, 62px);
+
+            font-weight: 400;
+
+            line-height: 1.2;
+
+            margin: 25px auto;
+
+            max-width: 850px;
+
+        }
+
+        .story-intro p {
+
+            max-width: 700px;
+
+            margin: auto;
+
+            font-size: 14px;
+            line-height: 2.1;
+
+            color: var(--story-text);
+
+        }
+
+
+        /* ==========================================
+           BRAND ORIGIN
+        ========================================== */
+
+        .story-origin {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            min-height: 650px;
+
+            background: var(--story-cream);
+
+        }
+
+        .origin-image {
+
+            min-height: 650px;
+            overflow: hidden;
+
+        }
+
+        .origin-image img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform 1s ease;
+
+        }
+
+        .origin-image:hover img {
+
+            transform: scale(1.04);
+
+        }
+
+        .origin-content {
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            padding: 90px 12%;
+
+        }
+
+        .origin-content h2 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(40px, 5vw, 62px);
+
+            font-weight: 400;
+
+            line-height: 1.1;
+
+            margin: 25px 0;
+
+        }
+
+        .origin-content p {
+
+            color: var(--story-text);
+
+            font-size: 13px;
+
+            line-height: 2.1;
+
+            margin-bottom: 18px;
+
+        }
+
+        .origin-signature {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: 25px;
+
+            font-style: italic;
+
+            color: var(--story-gold);
+
+            margin-top: 20px;
+
+        }
+
+
+        /* ==========================================
+           ITALIAN INSPIRATION
+        ========================================== */
+
+        .italian-inspiration {
+
+            padding: 110px 8%;
+
+            background: var(--story-dark);
+
+            color: var(--story-ivory);
+
+            text-align: center;
+
+        }
+
+        .italian-inspiration h2 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(40px, 6vw, 70px);
+
+            font-weight: 400;
+
+            margin: 25px auto;
+
+            max-width: 850px;
+
+            line-height: 1.15;
+
+        }
+
+        .italian-inspiration h2 span {
+
+            color: var(--story-light-gold);
+
+            font-style: italic;
+
+        }
+
+        .italian-inspiration p {
+
+            max-width: 650px;
+
+            margin: auto;
+
+            color: #bdb6aa;
+
+            font-size: 13px;
+
+            line-height: 2.1;
+
+        }
+
+
+        /* ==========================================
+           THREE BRAND VALUES
+        ========================================== */
+
+        .story-values {
+
+            padding: 110px 8%;
+
+        }
+
+        .values-heading {
+
+            text-align: center;
+
+            margin-bottom: 65px;
+
+        }
+
+        .values-heading h2 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            margin-top: 20px;
+
+        }
+
+        .values-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 45px;
+
+        }
+
+        .value-card {
+
+            text-align: center;
+
+            padding: 35px 25px;
+
+            border-top: 1px solid #d7c7a8;
+
+        }
+
+        .value-icon {
+
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 25px;
+
+            border: 1px solid var(--story-gold);
+
+            border-radius: 50%;
+
+            color: var(--story-gold);
+
+            font-size: 22px;
+
+        }
+
+        .value-card h3 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: 30px;
+
+            font-weight: 500;
+
+            margin-bottom: 15px;
+
+        }
+
+        .value-card p {
+
+            font-size: 12px;
+
+            line-height: 2;
+
+            color: var(--story-text);
+
+        }
+
+
+        /* ==========================================
+           DESIGN PHILOSOPHY
+        ========================================== */
+
+        .design-section {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            background: #e9e1d5;
+
+        }
+
+        .design-content {
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            padding: 100px 12%;
+
+        }
+
+        .design-content h2 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(40px, 5vw, 65px);
+
+            font-weight: 400;
+
+            line-height: 1.1;
+
+            margin: 25px 0;
+
+        }
+
+        .design-content p {
+
+            color: var(--story-text);
+
+            font-size: 13px;
+
+            line-height: 2.1;
+
+            margin-bottom: 20px;
+
+        }
+
+        .design-image {
+
+            min-height: 620px;
+
+            overflow: hidden;
+
+        }
+
+        .design-image img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform 1s ease;
+
+        }
+
+        .design-image:hover img {
+
+            transform: scale(1.04);
+
+        }
+
+        .design-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: var(--story-black);
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            border-bottom: 1px solid var(--story-gold);
+
+            padding-bottom: 9px;
+
+            width: fit-content;
+
+            margin-top: 15px;
+
+            transition: 0.3s;
+
+        }
+
+        .design-link:hover {
+
+            color: var(--story-gold);
+
+        }
+
+
+        /* ==========================================
+           FINAL QUOTE
+        ========================================== */
+
+        .story-quote {
+
+            padding: 120px 8%;
+
+            text-align: center;
+
+            background: var(--story-ivory);
+
+        }
+
+        .story-quote i {
+
+            color: var(--story-gold);
+
+            font-size: 25px;
+
+            margin-bottom: 25px;
+
+        }
+
+        .story-quote h2 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(36px, 5vw, 60px);
+
+            font-weight: 400;
+
+            max-width: 900px;
+
+            margin: auto;
+
+            line-height: 1.25;
+
+        }
+
+        .story-quote h2 span {
+
+            font-style: italic;
+
+            color: var(--story-gold);
+
+        }
+
+
+        /* ==========================================
+           CTA
+        ========================================== */
+
+        .story-cta {
+
+            min-height: 440px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 80px 8%;
+
+            color: var(--story-ivory);
+
+            background:
+
+                linear-gradient(
+                    rgba(16, 15, 13, 0.55),
+                    rgba(16, 15, 13, 0.75)
+                ),
+
+                url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+
+            background-position: center;
+
+        }
+
+        .story-cta h2 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(42px, 6vw, 70px);
+
+            font-weight: 400;
+
+            margin: 20px 0;
+
+        }
+
+        .story-cta p {
+
+            color: #d0c9be;
+
+            font-size: 13px;
+
+            line-height: 2;
+
+            max-width: 550px;
+
+            margin: auto;
+
+        }
+
+        .story-cta a {
+
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 15px 32px;
+
+            border: 1px solid var(--story-gold);
+
+            color: var(--story-light-gold);
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            transition: 0.3s;
+
+        }
+
+        .story-cta a:hover {
+
+            background: var(--story-gold);
+
+            color: var(--story-black);
+
+        }
+
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        .story-footer {
+
+            background: var(--story-dark);
+
+            color: var(--story-ivory);
+
+            padding: 75px 8% 25px;
+
+        }
+
+        .footer-top {
+
+            display: grid;
+
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+
+            gap: 40px;
+
+            padding-bottom: 55px;
+
+        }
+
+        .footer-brand h2 {
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: 34px;
+
+            font-weight: 500;
+
+            letter-spacing: 3px;
+
+        }
+
+        .footer-brand span {
+
+            color: var(--story-gold);
+
+            font-size: 9px;
+
+            letter-spacing: 4px;
+
+        }
+
+        .footer-brand p {
+
+            color: #aaa49a;
+
+            font-size: 12px;
+
+            line-height: 2;
+
+            max-width: 260px;
+
+            margin-top: 20px;
+
+        }
+
+        .footer-column h4 {
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            font-weight: 500;
+
+            margin-bottom: 23px;
+
+            color: var(--story-light-gold);
+
+        }
+
+        .footer-column a {
+
+            display: block;
+
+            color: #aaa49a;
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+
+            transition: 0.3s;
+
+        }
+
+        .footer-column a:hover {
+
+            color: var(--story-light-gold);
+
+        }
+
+        .footer-bottom {
+
+            border-top: 1px solid rgba(255,255,255,0.12);
+
+            padding-top: 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            color: #8c877e;
+
+            font-size: 10px;
+
+        }
+
+        .footer-socials {
+
+            display: flex;
+
+            gap: 20px;
+
+        }
+
+        .footer-socials a {
+
+            color: #aaa49a;
+
+            transition: 0.3s;
+
+        }
+
+        .footer-socials a:hover {
+
+            color: var(--story-gold);
+
+        }
+
+
+        /* ==========================================
+           SCROLL REVEAL
+        ========================================== */
+
+        .reveal {
+
+            opacity: 0;
+
+            transform: translateY(35px);
+
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+
+        }
+
+        .reveal.visible {
+
+            opacity: 1;
+
+            transform: translateY(0);
+
+        }
+
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            .story-origin,
+            .design-section {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .origin-image {
+
+                min-height: 480px;
+
+            }
+
+            .design-image {
+
+                min-height: 480px;
+
+            }
+
+            .origin-content,
+            .design-content {
+
+                padding: 75px 9%;
+
+            }
+
+            .values-grid {
+
+                grid-template-columns: 1fr 1fr;
+
+            }
+
+            .footer-top {
+
+                grid-template-columns: repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .story-hero {
+
+                min-height: 500px;
+
+            }
+
+            .story-intro {
+
+                padding: 80px 7%;
+
+            }
+
+            .origin-image,
+            .design-image {
+
+                min-height: 360px;
+
+            }
+
+            .origin-content,
+            .design-content {
+
+                padding: 65px 7%;
+
+            }
+
+            .italian-inspiration {
+
+                padding: 80px 7%;
+
+            }
+
+            .story-values {
+
+                padding: 80px 7%;
+
+            }
+
+            .values-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 20px;
+
+            }
+
+            .value-card {
+
+                padding: 30px 15px;
+
+            }
+
+            .story-quote {
+
+                padding: 85px 7%;
+
+            }
+
+            .story-cta {
+
+                min-height: 400px;
+
+            }
+
+            .footer-top {
+
+                grid-template-columns: 1fr 1fr;
+
+                gap: 35px 20px;
+
+            }
+
+            .footer-brand {
+
+                grid-column: 1 / -1;
+
+            }
+
+            .footer-bottom {
+
+                flex-direction: column;
+
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+
+            .footer-top {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .footer-brand {
+
+                grid-column: auto;
+
+            }
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .reveal {
+
+                opacity: 1;
+
+                transform: none;
+
+                transition: none;
+
+            }
+
+            .origin-image img,
+            .design-image img {
+
+                transition: none;
+
+            }
+
+        }
+        /* ==========================================
+   OUR STORY - NAVBAR FIX
+========================================== */
+
+.header {
+    width: 100%;
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    list-style: none;
+    white-space: nowrap;
+}
+
+.nav-links a {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.nav-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #171613;
+        gap: 22px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                AURELIA NOOR
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="collections.html">Collections</a>
+                </li>
+
+                <li>
+                    <a href="jewellery.html">Jewellery</a>
+                </li>
+
+                <li>
+                    <a href="our-story.html" class="active">Our Story</a>
+                </li>
+
+                <li>
+                    <a href="craftsmanship.html">Craftsmanship</a>
+                </li>
+
+                <li>
+                    <a href="exclusives.html">Exclusives</a>
+                </li>
+
+            </ul>
+
+
+            <div class="nav-icons">
+
+                <a href="signin.html" aria-label="Sign in">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+                <a href="cart.html" aria-label="Shopping bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </a>
+
+            </div>
+
+
+            <button class="menu-toggle" aria-label="Open navigation menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         HERO
+    ========================================== -->
+
+    <section class="story-hero">
+
+        <div class="story-hero-content">
+
+            <span class="story-label">
+                THE STORY OF AURELIA NOOR
+            </span>
+
+            <h1>
+                Born From <span>Beauty.</span><br>
+                Defined By Elegance.
+            </h1>
+
+            <div class="story-line"></div>
+
+            <p>
+                Every remarkable creation begins with a vision.
+                Ours is inspired by the timeless beauty of Italy,
+                the brilliance of precious materials and the
+                art of creating something truly unforgettable.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         INTRODUCTION
+    ========================================== -->
+
+    <section class="story-intro reveal">
+
+        <span class="story-eyebrow">
+            OUR PHILOSOPHY
+        </span>
+
+        <h2>
+            A Story Told Through
+            Every Detail.
+        </h2>
+
+        <p>
+            Aurelia Noor represents a world where artistry meets
+            emotion. We believe jewellery should be more than
+            an accessory. It should express individuality,
+            preserve memories and become a timeless part
+            of the person who wears it.
+        </p>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         BRAND ORIGIN
+    ========================================== -->
+
+    <section class="story-origin">
+
+        <div class="origin-image reveal">
+
+            <img
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85"
+                alt="Elegant editorial fashion inspiration"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <div class="origin-content reveal">
+
+            <span class="story-eyebrow">
+                OUR INSPIRATION
+            </span>
+
+            <h2>
+                Inspired By
+                The Italian Way Of Life.
+            </h2>
+
+            <p>
+                Italy has long been celebrated for its extraordinary
+                relationship with art, architecture, fashion and
+                design. Its timeless aesthetic inspires the world
+                of Aurelia Noor.
+            </p>
+
+            <p>
+                From the warm tones of Mediterranean landscapes
+                to the refined beauty of Italian architecture,
+                we draw inspiration from a culture that understands
+                the importance of beauty in every detail.
+            </p>
+
+            <p>
+                This inspiration guides our design philosophy:
+                creating jewellery that feels contemporary,
+                meaningful and enduring.
+            </p>
+
+            <div class="origin-signature">
+                The Art Of Living Beautifully.
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         ITALIAN INSPIRATION
+    ========================================== -->
+
+    <section class="italian-inspiration reveal">
+
+        <span class="story-eyebrow">
+            THE ITALIAN INFLUENCE
+        </span>
+
+        <h2>
+            La Dolce Vita.<br>
+            The Beauty Of <span>Living Elegantly.</span>
+        </h2>
+
+        <p>
+            Inspired by the effortless sophistication of Italian
+            living, Aurelia Noor celebrates balance, proportion,
+            craftsmanship and the quiet confidence of timeless
+            design. Every piece reflects a belief that true
+            elegance never needs to be loud.
+        </p>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         BRAND VALUES
+    ========================================== -->
+
+    <section class="story-values">
+
+        <div class="values-heading reveal">
+
+            <span class="story-eyebrow">
+                WHAT DEFINES US
+            </span>
+
+            <h2>
+                The Values We Treasure
+            </h2>
+
+        </div>
+
+
+        <div class="values-grid">
+
+
+            <!-- VALUE 01 -->
+
+            <article class="value-card reveal">
+
+                <div class="value-icon">
+
+                    <i class="fa-regular fa-gem"></i>
+
+                </div>
+
+                <h3>
+                    Timeless Elegance
+                </h3>
+
+                <p>
+                    We create designs that move beyond passing
+                    trends, celebrating beauty that remains
+                    relevant through generations.
+                </p>
+
+            </article>
+
+
+            <!-- VALUE 02 -->
+
+            <article class="value-card reveal">
+
+                <div class="value-icon">
+
+                    <i class="fa-solid fa-hand-sparkles"></i>
+
+                </div>
+
+                <h3>
+                    Artistry
+                </h3>
+
+                <p>
+                    Every design reflects an appreciation for
+                    detail, thoughtful proportions and the
+                    beauty of exceptional jewellery-making.
+                </p>
+
+            </article>
+
+
+            <!-- VALUE 03 -->
+
+            <article class="value-card reveal">
+
+                <div class="value-icon">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </div>
+
+                <h3>
+                    Meaningful Luxury
+                </h3>
+
+                <p>
+                    Jewellery becomes extraordinary when it
+                    carries a personal story. We celebrate
+                    creations made to hold lasting memories.
+                </p>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         DESIGN PHILOSOPHY
+    ========================================== -->
+
+    <section class="design-section">
+
+
+        <div class="design-content reveal">
+
+            <span class="story-eyebrow">
+                OUR DESIGN PHILOSOPHY
+            </span>
+
+            <h2>
+                Where Imagination
+                Becomes Art.
+            </h2>
+
+            <p>
+                Our design philosophy begins with a simple
+                belief: exceptional jewellery is created
+                through the perfect balance of creativity
+                and precision.
+            </p>
+
+            <p>
+                Each silhouette, curve and detail is considered
+                with care. We celebrate refined forms, luminous
+                materials and designs that allow individuality
+                to shine.
+            </p>
+
+            <p>
+                The result is a collection of creations that
+                feel distinctive yet timeless, expressive
+                yet effortlessly elegant.
+            </p>
+
+            <a href="collections.html" class="design-link">
+
+                DISCOVER OUR COLLECTIONS
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <div class="design-image reveal">
+
+            <img
+                src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85"
+                alt="Fine jewellery and elegant gold details"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         BRAND QUOTE
+    ========================================== -->
+
+    <section class="story-quote reveal">
+
+        <i class="fa-solid fa-quote-left"></i>
+
+        <h2>
+            "True beauty is not simply seen.
+            It is <span>felt, remembered</span>
+            and treasured forever."
+        </h2>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         CALL TO ACTION
+    ========================================== -->
+
+    <section class="story-cta">
+
+        <div class="reveal">
+
+            <span class="story-eyebrow">
+                DISCOVER THE WORLD OF AURELIA NOOR
+            </span>
+
+            <h2>
+                Your Story. Our Creations.
+            </h2>
+
+            <p>
+                Explore jewellery designed to celebrate
+                life's most meaningful moments and the
+                beauty of your individual expression.
+            </p>
+
+            <a href="jewellery.html">
+                EXPLORE JEWELLERY
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="story-footer">
+
+        <div class="footer-top">
+
+
+            <div class="footer-brand">
+
+                <h2>
+                    AURELIA NOOR
+                </h2>
+
+                <span>
+                    WHERE GOLD MEETS LIGHT
+                </span>
+
+                <p>
+                    Inspired by Italian artistry.
+                    Created for those who appreciate
+                    timeless elegance.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>EXPLORE</h4>
+
+                <a href="index.html">Home</a>
+
+                <a href="collections.html">Collections</a>
+
+                <a href="jewellery.html">Jewellery</a>
+
+                <a href="exclusives.html">Exclusives</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>OUR WORLD</h4>
+
+                <a href="our-story.html">Our Story</a>
+
+                <a href="craftsmanship.html">Craftsmanship</a>
+
+                <a href="personalisation.html">Personalisation</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>CLIENT SERVICES</h4>
+
+                <a href="signin.html">My Account</a>
+
+                <a href="cart.html">Shopping Bag</a>
+
+                <a href="mailto:care@aurelianoor.com">Contact Us</a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 AURELIA NOOR. ALL RIGHTS RESERVED.
+            </p>
+
+
+            <div class="footer-socials">
+
+                <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                >
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+
+                <a
+                    href="https://www.pinterest.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Pinterest"
+                >
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+
+
+                <a
+                    href="https://www.facebook.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                >
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        // ==========================================
+        // MOBILE NAVIGATION
+        // ==========================================
+
+        const menuToggle =
+            document.querySelector(".menu-toggle");
+
+        const navLinks =
+            document.querySelector(".nav-links");
+
+
+        if (menuToggle && navLinks) {
+
+            menuToggle.addEventListener("click", function () {
+
+                navLinks.classList.toggle("active");
+
+                const isOpen =
+                    navLinks.classList.contains("active");
+
+                menuToggle.innerHTML = isOpen
+                    ? '<i class="fa-solid fa-xmark"></i>'
+                    : '<i class="fa-solid fa-bars"></i>';
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+            });
+
+
+            navLinks.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    navLinks.classList.remove("active");
+
+                    menuToggle.innerHTML =
+                        '<i class="fa-solid fa-bars"></i>';
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                });
+
+            });
+
+        }
+
+
+
+        // ==========================================
+        // SCROLL REVEAL ANIMATION
+        // ==========================================
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver(
+
+                (entries, observerInstance) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+
+                            observerInstance.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.12
+                }
+
+            );
+
+
+            revealElements.forEach(element => {
+
+                observer.observe(element);
+
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+
+                element.classList.add("visible");
+
+            });
+
+        }
+        /* ==========================================
+   OUR STORY - NAVBAR FIX
+========================================== */
+
+
+
+    </script>
+
+
+</body>
+
+</html>

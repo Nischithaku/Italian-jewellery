@@ -1,0 +1,1124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Collections | Aurelia Noor</title>
+
+    <meta name="description" content="Discover the exquisite jewellery collections of Aurelia Noor, where Italian craftsmanship meets timeless elegance.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ==========================================
+           COLLECTIONS PAGE
+        ========================================== */
+
+        :root {
+            --c-black: #171613;
+            --c-dark: #100f0d;
+            --c-ivory: #f8f5ef;
+            --c-cream: #eee8dd;
+            --c-gold: #b99a62;
+            --c-light-gold: #d6bd8b;
+            --c-text: #4c4841;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--c-ivory);
+            color: var(--c-black);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ==========================================
+           COLLECTION HERO
+        ========================================== */
+
+        .collections-hero {
+            min-height: 570px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    rgba(16, 15, 13, 0.42),
+                    rgba(16, 15, 13, 0.62)
+                ),
+                url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center 48%;
+
+            color: var(--c-ivory);
+        }
+
+        .collections-hero-content {
+            max-width: 850px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .collections-eyebrow {
+            color: var(--c-light-gold);
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .collections-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 8vw, 100px);
+            font-weight: 400;
+            line-height: 1;
+            margin: 25px 0;
+        }
+
+        .collections-hero p {
+            max-width: 570px;
+            margin: auto;
+            color: #e2ddd4;
+            font-size: 14px;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .hero-divider {
+            width: 65px;
+            height: 1px;
+            background: var(--c-gold);
+            margin: 30px auto;
+        }
+
+        .hero-scroll {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--c-light-gold);
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        /* ==========================================
+           INTRODUCTION
+        ========================================== */
+
+        .collections-intro {
+            padding: 110px 8%;
+            text-align: center;
+        }
+
+        .section-eyebrow {
+            color: var(--c-gold);
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .collections-intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: 400;
+            margin: 20px 0;
+        }
+
+        .collections-intro p {
+            max-width: 650px;
+            margin: auto;
+            color: var(--c-text);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* ==========================================
+           COLLECTION GRID
+        ========================================== */
+
+        .collection-section {
+            padding: 20px 8% 110px;
+        }
+
+        .collection-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .collection-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 400;
+        }
+
+        .collection-heading p {
+            color: #777067;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 55px 35px;
+        }
+
+        .collection-card {
+            min-width: 0;
+        }
+
+        .collection-image {
+            height: 540px;
+            overflow: hidden;
+            position: relative;
+            background: var(--c-cream);
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.9s ease;
+        }
+
+        .collection-card:hover .collection-image img {
+            transform: scale(1.07);
+        }
+
+        .collection-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                transparent 50%,
+                rgba(0, 0, 0, 0.45)
+            );
+            opacity: 0.8;
+            transition: 0.4s;
+        }
+
+        .collection-card:hover .collection-overlay {
+            opacity: 1;
+        }
+
+        .collection-number {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .collection-image-label {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+        }
+
+        .collection-image-label span {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: var(--c-light-gold);
+            text-transform: uppercase;
+        }
+
+        .collection-image-label h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 400;
+            margin-top: 8px;
+        }
+
+        .collection-info {
+            padding: 24px 5px 0;
+        }
+
+        .collection-info p {
+            color: var(--c-text);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 470px;
+        }
+
+        .collection-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            color: var(--c-black);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding-bottom: 7px;
+            border-bottom: 1px solid var(--c-gold);
+            transition: 0.3s;
+        }
+
+        .collection-link i {
+            color: var(--c-gold);
+            transition: transform 0.3s;
+        }
+
+        .collection-link:hover {
+            color: var(--c-gold);
+        }
+
+        .collection-link:hover i {
+            transform: translateX(6px);
+        }
+
+        /* ==========================================
+           BRAND STATEMENT
+        ========================================== */
+
+        .collection-statement {
+            background: var(--c-black);
+            color: var(--c-ivory);
+            padding: 110px 8%;
+            text-align: center;
+        }
+
+        .statement-label {
+            color: var(--c-light-gold);
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .collection-statement h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 65px);
+            font-weight: 400;
+            line-height: 1.2;
+            max-width: 850px;
+            margin: 25px auto;
+        }
+
+        .collection-statement p {
+            color: #c4bdb0;
+            font-size: 13px;
+            line-height: 2;
+            max-width: 580px;
+            margin: auto;
+        }
+
+        .statement-button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 15px 30px;
+            border: 1px solid var(--c-gold);
+            color: var(--c-light-gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .statement-button:hover {
+            background: var(--c-gold);
+            color: var(--c-black);
+        }
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        .collections-footer {
+            background: #100f0d;
+            color: var(--c-ivory);
+            padding: 75px 8% 25px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 55px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 500;
+            letter-spacing: 3px;
+        }
+
+        .footer-brand span {
+            color: var(--c-gold);
+            font-size: 9px;
+            letter-spacing: 4px;
+        }
+
+        .footer-brand p {
+            color: #aaa49a;
+            font-size: 12px;
+            line-height: 2;
+            max-width: 260px;
+            margin-top: 20px;
+        }
+
+        .footer-column h4 {
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin-bottom: 23px;
+            color: var(--c-light-gold);
+        }
+
+        .footer-column a {
+            display: block;
+            color: #aaa49a;
+            font-size: 12px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--c-light-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: #8c877e;
+            font-size: 10px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-socials a {
+            color: #aaa49a;
+            transition: 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: var(--c-gold);
+        }
+
+        /* ==========================================
+           SCROLL REVEAL
+        ========================================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            .collection-image {
+                height: 430px;
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .collections-hero {
+                min-height: 480px;
+            }
+
+            .collections-intro {
+                padding: 75px 7%;
+            }
+
+            .collection-section {
+                padding: 20px 6% 75px;
+            }
+
+            .collection-heading {
+                display: block;
+            }
+
+            .collection-heading h2 {
+                font-size: 35px;
+            }
+
+            .collection-heading p {
+                margin-top: 10px;
+            }
+
+            .collection-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .collection-image {
+                height: 430px;
+            }
+
+            .collection-image-label h3 {
+                font-size: 31px;
+            }
+
+            .collection-statement {
+                padding: 80px 7%;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px 20px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .collection-image {
+                height: 350px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .collection-image img {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                AURELIA NOOR
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="collections.html" class="active">Collections</a>
+                </li>
+
+                <li>
+                    <a href="jewellery.html">Jewellery</a>
+                </li>
+
+                <li>
+                    <a href="index.html#story">Our Story</a>
+                </li>
+
+                <li>
+                    <a href="index.html#craftsmanship">Craftsmanship</a>
+                </li>
+
+                <li>
+                    <a href="exclusives.html">Exclusives</a>
+                </li>
+
+            </ul>
+
+            <div class="nav-icons">
+
+                <a href="signin.html" aria-label="Sign in">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+                <a href="cart.html" aria-label="Shopping bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </a>
+
+            </div>
+
+            <button class="menu-toggle" aria-label="Open navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==========================================
+         HERO SECTION
+    ========================================== -->
+
+    <section class="collections-hero">
+
+        <div class="collections-hero-content">
+
+            <span class="collections-eyebrow">
+                THE WORLD OF AURELIA NOOR
+            </span>
+
+            <h1>
+                Collections<br>
+                Beyond Time
+            </h1>
+
+            <div class="hero-divider"></div>
+
+            <p>
+                A celebration of Italian artistry, extraordinary
+                materials and timeless beauty. Discover collections
+                created to become part of your story.
+            </p>
+
+            <a href="#collections" class="hero-scroll">
+                DISCOVER OUR COLLECTIONS
+                <br><br>
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         INTRODUCTION
+    ========================================== -->
+
+    <section class="collections-intro reveal">
+
+        <span class="section-eyebrow">
+            A WORLD OF ELEGANCE
+        </span>
+
+        <h2>
+            Jewellery With A Soul
+        </h2>
+
+        <p>
+            Every Aurelia Noor collection tells a different story.
+            Inspired by the beauty of Italy and brought to life
+            through exceptional craftsmanship, each creation
+            reflects a unique expression of elegance.
+        </p>
+
+    </section>
+
+
+    <!-- ==========================================
+         COLLECTION GRID
+    ========================================== -->
+
+    <section class="collection-section" id="collections">
+
+        <div class="collection-heading reveal">
+
+            <div>
+                <span class="section-eyebrow">
+                    DISCOVER THE COLLECTIONS
+                </span>
+
+                <h2>
+                    Find Your Signature
+                </h2>
+            </div>
+
+            <p>
+                FOUR EXPRESSIONS OF TIMELESS BEAUTY
+            </p>
+
+        </div>
+
+
+        <div class="collection-grid">
+
+            <!-- COLLECTION 01 -->
+
+            <article class="collection-card reveal">
+
+                <a href="jewellery.html" class="collection-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1100&q=85"
+                        alt="Elegant diamond and gold rings"
+                        loading="lazy"
+                    >
+
+                    <div class="collection-overlay"></div>
+
+                    <span class="collection-number">
+                        01
+                    </span>
+
+                    <div class="collection-image-label">
+
+                        <span>
+                            THE ART OF FOREVER
+                        </span>
+
+                        <h3>
+                            The Ring Collection
+                        </h3>
+
+                    </div>
+
+                </a>
+
+                <div class="collection-info">
+
+                    <p>
+                        Symbols of everlasting connection, crafted
+                        in precious gold and adorned with exquisite
+                        stones.
+                    </p>
+
+                    <a href="jewellery.html" class="collection-link">
+                        EXPLORE RINGS
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- COLLECTION 02 -->
+
+            <article class="collection-card reveal">
+
+                <a href="jewellery.html" class="collection-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1100&q=85"
+                        alt="Luxury gold necklace collection"
+                        loading="lazy"
+                    >
+
+                    <div class="collection-overlay"></div>
+
+                    <span class="collection-number">
+                        02
+                    </span>
+
+                    <div class="collection-image-label">
+
+                        <span>
+                            ELEGANCE IN EVERY DETAIL
+                        </span>
+
+                        <h3>
+                            The Necklace Collection
+                        </h3>
+
+                    </div>
+
+                </a>
+
+                <div class="collection-info">
+
+                    <p>
+                        Graceful silhouettes and delicate details
+                        designed to bring effortless sophistication
+                        to every occasion.
+                    </p>
+
+                    <a href="jewellery.html" class="collection-link">
+                        EXPLORE NECKLACES
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- COLLECTION 03 -->
+
+            <article class="collection-card reveal">
+
+                <a href="jewellery.html" class="collection-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1100&q=85"
+                        alt="Elegant luxury gemstone earrings"
+                        loading="lazy"
+                    >
+
+                    <div class="collection-overlay"></div>
+
+                    <span class="collection-number">
+                        03
+                    </span>
+
+                    <div class="collection-image-label">
+
+                        <span>
+                            A TOUCH OF BRILLIANCE
+                        </span>
+
+                        <h3>
+                            The Earring Collection
+                        </h3>
+
+                    </div>
+
+                </a>
+
+                <div class="collection-info">
+
+                    <p>
+                        Sculptural forms, delicate gemstones and
+                        luminous finishes that celebrate individual
+                        expression.
+                    </p>
+
+                    <a href="jewellery.html" class="collection-link">
+                        EXPLORE EARRINGS
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- COLLECTION 04 -->
+
+            <article class="collection-card reveal">
+
+                <a href="jewellery.html" class="collection-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1100&q=85"
+                        alt="Premium gold bracelets and bangles"
+                        loading="lazy"
+                    >
+
+                    <div class="collection-overlay"></div>
+
+                    <span class="collection-number">
+                        04
+                    </span>
+
+                    <div class="collection-image-label">
+
+                        <span>
+                            BEAUTY THAT ENDURES
+                        </span>
+
+                        <h3>
+                            The Bracelet Collection
+                        </h3>
+
+                    </div>
+
+                </a>
+
+                <div class="collection-info">
+
+                    <p>
+                        Refined bracelets and timeless silhouettes
+                        that add a distinctive finishing touch
+                        to your personal style.
+                    </p>
+
+                    <a href="jewellery.html" class="collection-link">
+                        EXPLORE BRACELETS
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         BRAND STATEMENT
+    ========================================== -->
+
+    <section class="collection-statement reveal">
+
+        <span class="statement-label">
+            THE AURELIA NOOR PHILOSOPHY
+        </span>
+
+        <h2>
+            Not Simply Jewellery.
+            A Legacy Of Light.
+        </h2>
+
+        <p>
+            We believe true luxury lives in the details.
+            From the first sketch to the final polish,
+            every creation is an expression of artistry,
+            passion and enduring elegance.
+        </p>
+
+        <a href="craftsmanship.html" class="statement-button">
+            DISCOVER OUR CRAFTSMANSHIP
+        </a>
+
+    </section>
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="collections-footer">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+
+                <h2>
+                    AURELIA NOOR
+                </h2>
+
+                <span>
+                    WHERE GOLD MEETS LIGHT
+                </span>
+
+                <p>
+                    Inspired by Italian artistry.
+                    Created for those who appreciate
+                    timeless elegance.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>EXPLORE</h4>
+
+                <a href="index.html">Home</a>
+                <a href="collections.html">Collections</a>
+                <a href="jewellery.html">Jewellery</a>
+                <a href="exclusives.html">Exclusives</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>OUR WORLD</h4>
+
+                <a href="index.html#story">Our Story</a>
+                <a href="craftsmanship.html">Craftsmanship</a>
+                <a href="personalisation.html">Personalisation</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>CLIENT SERVICES</h4>
+
+                <a href="signin.html">My Account</a>
+                <a href="cart.html">Shopping Bag</a>
+                <a href="mailto:care@aurelianoor.com">Contact Us</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 AURELIA NOOR. ALL RIGHTS RESERVED.
+            </p>
+
+            <div class="footer-socials">
+
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        // ==========================================
+        // MOBILE NAVIGATION
+        // ==========================================
+
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        if (menuToggle && navLinks) {
+
+            menuToggle.addEventListener("click", function () {
+
+                navLinks.classList.toggle("active");
+
+                const isOpen = navLinks.classList.contains("active");
+
+                menuToggle.innerHTML = isOpen
+                    ? '<i class="fa-solid fa-xmark"></i>'
+                    : '<i class="fa-solid fa-bars"></i>';
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+            });
+
+            navLinks.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    navLinks.classList.remove("active");
+
+                    menuToggle.innerHTML =
+                        '<i class="fa-solid fa-bars"></i>';
+
+                    menuToggle.setAttribute("aria-expanded", "false");
+
+                });
+
+            });
+
+        }
+
+
+        // ==========================================
+        // SCROLL REVEAL ANIMATION
+        // ==========================================
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver(
+                (entries, observerInstance) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+
+                            observerInstance.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+                element.classList.add("visible");
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

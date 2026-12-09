@@ -75,15 +75,15 @@
 
             <a href="index.html" class="active">Home</a>
 
-            <a href="#collections">Collections</a>
+            <a href="collections.html">Collections</a>
 
-            <a href="#jewellery">Jewellery</a>
+            <a href="jewellery.html">Jewellery</a>
 
-            <a href="#our-story">Our Story</a>
+            <a href="our-story.html">Our Story</a>
 
-            <a href="#craftsmanship">Craftsmanship</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
 
-            <a href="#exclusives">Exclusives</a>
+            <a href="exclusives.html">Exclusives</a>
 
         </nav>
 
@@ -777,50 +777,68 @@
 
 <!-- ================= 3D GEMSTONE EXPERIENCE ================= -->
 
-<section class="gemstone-section section-padding"
-         id="gemstone">
 
-    <div class="gemstone-content reveal">
+<!-- ================= 3D ENGAGEMENT RING SHOWCASE ================= -->
 
-        <span class="section-eyebrow">
-            BEAUTY IN EVERY DIMENSION
+<section class="luxury-3d-showcase" id="gemstone">
+
+    <div class="showcase-content">
+
+        <span class="showcase-label">
+            THE ART OF FINE JEWELLERY
         </span>
 
         <h2>
-            A closer look at
-            <span>brilliance.</span>
+            More than a ring.
+            <br>
+            <span>A timeless promise.</span>
         </h2>
 
         <p>
-            Explore the fascinating beauty of a gemstone.
-            Every facet captures light, depth and artistry
-            in a unique expression of elegance.
+            Discover the beauty of fine craftsmanship.
+            Explore our engagement ring in three dimensions,
+            where timeless gold meets the brilliance of a diamond.
         </p>
 
-        <a href="jewellery.html" class="text-link">
-            EXPLORE OUR JEWELLERY
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
+        <div class="showcase-controls">
+
+            <button id="rotateToggle" type="button">
+                Pause Rotation
+            </button>
+
+            <button id="showcaseZoomIn"
+                    type="button"
+                    aria-label="Zoom in">
+                +
+            </button>
+
+            <button id="showcaseZoomOut"
+                    type="button"
+                    aria-label="Zoom out">
+                −
+            </button>
+
+        </div>
+
+        <span class="drag-hint">
+            DRAG TO EXPLORE • 360° EXPERIENCE
+        </span>
 
     </div>
 
 
-    <!-- Three.js Rendering Area -->
-    <div class="gemstone-visual reveal">
+    <!-- 3D ENGAGEMENT RING -->
 
-        <div class="gemstone-glow"></div>
+    <div class="jewellery-3d-container">
 
-        <canvas id="gemstoneCanvas"
-                aria-label="Interactive 3D gemstone experience">
+        <canvas id="jewellery3D"
+                aria-label="Interactive 3D gold engagement ring">
         </canvas>
-
-        <span class="gemstone-caption">
-            THE BEAUTY OF EVERY FACET
-        </span>
 
     </div>
 
 </section>
+
 
 
 <!-- ================= PERSONALISATION ================= -->
@@ -1120,6 +1138,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script src="script.js"></script>
+<script src="jewellery-3d.js"></script>
 
 </body>
 </html>
