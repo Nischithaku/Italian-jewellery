@@ -548,6 +548,59 @@ input {
     animation: scrollDown 1.5s infinite;
 }
 
+/* ================= COLLECTION PAGE HERO ================= */
+
+.collection-hero {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            rgba(15, 13, 10, 0.45),
+            rgba(15, 13, 10, 0.55)
+        ),
+        url("https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.collection-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 70px 20px;
+}
+
+.collection-hero .eyebrow {
+    display: block;
+    color: #d6bd8b;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.collection-hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(55px, 8vw, 90px);
+    font-weight: 400;
+    color: #ffffff;
+}
+
+.collection-hero p {
+    margin-top: 20px;
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
 @keyframes scrollDown {
     0%, 100% {
         transform: translateY(0);
@@ -2338,4 +2391,7 @@ input {
     .nav-links.active {
         display: flex;
     }
+}
+#jewelleryGrid {
+    scroll-margin-top: 100px;
 }

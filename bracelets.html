@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bracelets Collection | Aurelia Noor</title>
+
+    <meta name="description" content="Discover exquisite Italian fine jewellery at Aurelia Noor. Explore elegant bracelets inspired by timeless Italian craftsmanship.">
+
+    <link rel="stylesheet" href="style.css">
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --j-black: #171613;
+            --j-deep: #100f0d;
+            --j-ivory: #f8f5ef;
+            --j-cream: #eee8dd;
+            --j-gold: #b99a62;
+            --j-light-gold: #d6bd8b;
+            --j-text: #4c4841;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--j-ivory);
+            color: var(--j-black);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        /* HEADER */
+
+        .jewellery-header {
+            background: var(--j-ivory);
+            border-bottom: 1px solid rgba(185,154,98,.25);
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .jewellery-logo {
+            color: var(--j-black);
+            text-decoration: none;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            white-space: nowrap;
+        }
+
+        .jewellery-logo span {
+            color: var(--j-gold);
+        }
+
+        .jewellery-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .jewellery-nav a,
+        .jewellery-header-icons a {
+            color: var(--j-black);
+            text-decoration: none;
+        }
+
+        .jewellery-nav a {
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .jewellery-nav a:hover,
+        .jewellery-nav a.active {
+            color: var(--j-gold);
+        }
+
+        .jewellery-header-icons {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        /* HERO */
+
+        .collection-hero {
+            min-height: 370px;
+            background:
+                linear-gradient(rgba(16,15,13,.58),rgba(16,15,13,.58)),
+                url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=85")
+                center 48% / cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        .collection-hero .eyebrow {
+            color: var(--j-light-gold);
+            letter-spacing: 5px;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .collection-hero h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(45px,7vw,78px);
+            font-weight: 400;
+            margin: 18px 0 10px;
+        }
+
+        .collection-hero p {
+            font-size: 13px;
+            color: #eee8dd;
+            letter-spacing: 1px;
+        }
+
+        /* INTRODUCTION */
+
+        .collection-intro {
+            text-align: center;
+            padding: 75px 20px 35px;
+        }
+
+        .collection-intro span {
+            color: var(--j-gold);
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .collection-intro h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(34px,5vw,53px);
+            font-weight: 400;
+            margin: 12px 0;
+        }
+
+        .collection-intro p {
+            max-width: 620px;
+            margin: auto;
+            color: #777168;
+            line-height: 1.9;
+            font-size: 13px;
+        }
+
+        /* TOOLBAR */
+
+        .collection-toolbar {
+            max-width: 1400px;
+            margin: auto;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .collection-count {
+            color: #81796d;
+            font-size: 12px;
+        }
+
+        .sort-select {
+            background: transparent;
+            border: 1px solid #d5c9b5;
+            padding: 10px 15px;
+            color: var(--j-black);
+            font: 12px "DM Sans", sans-serif;
+        }
+
+        /* PRODUCT GRID */
+
+        .jewellery-grid {
+            max-width: 1500px;
+            padding: 20px 7% 90px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 35px 22px;
+        }
+
+        .jewellery-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-image-box {
+            position: relative;
+            height: 340px;
+            overflow: hidden;
+            background: #e9e3d9;
+        }
+
+        .product-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .8s;
+        }
+
+        .jewellery-card:hover .product-image-box img {
+            transform: scale(1.06);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--j-ivory);
+            color: var(--j-black);
+            padding: 7px 12px;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(248,245,239,.95);
+            color: var(--j-black);
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .wishlist-btn.liked {
+            color: #a43f45;
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            border: 0;
+            background: rgba(23,22,19,.92);
+            color: white;
+            padding: 15px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transform: translateY(100%);
+            transition: .3s;
+        }
+
+        .jewellery-card:hover .quick-view {
+            transform: translateY(0);
+        }
+
+        .product-info {
+            padding: 17px 2px;
+        }
+
+        .product-category {
+            color: var(--j-gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .product-info h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 25px;
+            font-weight: 500;
+            margin: 7px 0;
+        }
+
+        .product-price {
+            color: #5d584f;
+            font-size: 13px;
+        }
+
+        .add-bag-btn {
+            margin-top: 13px;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--j-gold);
+            color: var(--j-black);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+        }
+
+        .add-bag-btn:hover {
+            background: var(--j-black);
+            color: white;
+            border-color: var(--j-black);
+        }
+
+        /* TOAST */
+
+        .jewellery-toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 2000;
+            background: var(--j-black);
+            color: white;
+            padding: 15px 23px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: .3s;
+        }
+
+        .jewellery-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FOOTER */
+
+        .jewellery-footer {
+            background: var(--j-deep);
+            color: var(--j-ivory);
+            padding: 45px 7%;
+            text-align: center;
+        }
+
+        .jewellery-footer h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 30px;
+            font-weight: 400;
+            letter-spacing: 3px;
+        }
+
+        .jewellery-footer p {
+            font-size: 11px;
+            color: #b8b0a4;
+            letter-spacing: 1px;
+            margin-top: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1000px) {
+            .jewellery-nav {
+                gap: 13px;
+            }
+
+            .jewellery-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:700px) {
+            .jewellery-header {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+            }
+
+            .jewellery-logo {
+                font-size: 25px;
+            }
+
+            .jewellery-nav {
+                width: 100%;
+                order: 3;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .jewellery-nav a {
+                font-size: 10px;
+            }
+
+            .collection-hero {
+                min-height: 300px;
+            }
+
+            .jewellery-grid {
+                gap: 25px 13px;
+                padding: 15px 4% 60px;
+            }
+
+            .product-image-box {
+                height: 240px;
+            }
+
+            .quick-view {
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width:440px) {
+            .jewellery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .product-image-box {
+                height: 190px;
+            }
+
+            .product-info h3 {
+                font-size: 20px;
+            }
+
+            .collection-intro {
+                padding-top: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body data-collection="bracelets">
+
+    <!-- HEADER -->
+
+    <header class="jewellery-header">
+
+        <a href="index.html" class="jewellery-logo">
+            AURELIA <span>NOOR</span>
+        </a>
+
+        <nav class="jewellery-nav">
+            <a href="index.html">Home</a>
+            <a href="index.html#collections">Collections</a>
+            <a href="jewellery.html" class="active">Jewellery</a>
+            <a href="index.html#story">Our Story</a>
+            <a href="index.html#craftsmanship">Craftsmanship</a>
+            <a href="index.html#exclusives">Exclusives</a>
+        </nav>
+
+        <div class="jewellery-header-icons">
+            <a href="signin.html" aria-label="Sign in">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="cart.html" aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="bagCount">0</span>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- COLLECTION HERO -->
+
+    <section class="collection-hero">
+        <div>
+            <span class="eyebrow">The Aurelia Noor Collection</span>
+            <h1>Bracelets of Timeless Elegance</h1>
+            <p>Discover exquisite bracelets inspired by Italian artistry and elegance.</p>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="collection-intro">
+        <span>Discover Our World</span>
+        <h2>Elegance Around Every Wrist.</h2>
+        <p>
+            Discover our exclusive collection of fine bracelets,
+            where delicate gold details, graceful designs and
+            exceptional craftsmanship come together to celebrate
+            timeless Italian elegance.
+        </p>
+    </section>
+
+    <!-- 3D SHOWCASE -->
+
+    <section class="luxury-3d-showcase">
+
+        <div class="showcase-content">
+            <span class="showcase-label">THE ART OF ITALIAN CRAFTSMANSHIP</span>
+
+            <h2>Beauty Beyond <br>Imagination</h2>
+
+            <p>
+                Discover the brilliance of exceptional jewellery,
+                where timeless elegance meets modern artistry.
+            </p>
+
+            <div class="showcase-controls">
+                <button id="rotateToggle">Pause Rotation</button>
+                <button id="showcaseZoomIn">+</button>
+                <button id="showcaseZoomOut">−</button>
+            </div>
+
+            <span class="drag-hint">DRAG TO EXPLORE 360°</span>
+        </div>
+
+        <div class="jewellery-3d-container">
+            <canvas id="jewellery3D"></canvas>
+        </div>
+
+    </section>
+
+    <!-- TOOLBAR -->
+
+    <div class="collection-toolbar">
+
+        <span class="collection-count" id="productCount">
+            Showing 6 creations
+        </span>
+
+        <select class="sort-select" id="sortProducts">
+            <option value="default">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+        </select>
+
+    </div>
+
+    <!-- PRODUCT GRID -->
+
+    <main class="jewellery-grid" id="jewelleryGrid">
+
+        <!-- PRODUCT 1 -->
+
+        <article class="jewellery-card"
+            data-category="bracelets"
+            data-name="Serena Gold Bracelet"
+            data-price="19800"
+            data-description="A beautifully refined gold bracelet with a graceful silhouette and polished finish. Designed to complement everyday elegance and special occasions."
+            data-images='["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85"]'>
+
+            <div class="product-image-box">
+
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85"
+                    alt="Serena Gold Bracelet" loading="lazy">
+
+                <span class="product-tag">Bestseller</span>
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <button class="quick-view" type="button">VIEW PRODUCT</button>
+
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">Gold Bracelets</span>
+                <h3>Serena Gold Bracelet</h3>
+                <div class="product-price">₹19,800</div>
+                <button class="add-bag-btn" type="button">ADD TO BAG</button>
+            </div>
+
+        </article>
+
+        <!-- PRODUCT 2 -->
+
+        <article class="jewellery-card"
+            data-category="bracelets"
+            data-name="Amara Diamond Bracelet"
+            data-price="28500"
+            data-description="An elegant diamond-inspired bracelet featuring a delicate design and brilliant details. A sophisticated creation for memorable occasions."
+            data-images='["https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"]'>
+
+            <div class="product-image-box">
+
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Amara Diamond Bracelet" loading="lazy">
+
+                <span class="product-tag">Exclusive</span>
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <button class="quick-view" type="button">VIEW PRODUCT</button>
+
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">Diamond Bracelets</span>
+                <h3>Amara Diamond Bracelet</h3>
+                <div class="product-price">₹28,500</div>
+                <button class="add-bag-btn" type="button">ADD TO BAG</button>
+            </div>
+
+        </article>
+
+        <!-- PRODUCT 3 -->
+
+        <article class="jewellery-card"
+            data-category="bracelets"
+            data-name="Valentina Charm Bracelet"
+            data-price="21900"
+            data-description="A graceful charm bracelet inspired by Italian design. Its delicate detailing creates a beautiful finishing touch for your personal style."
+            data-images='["https://images.unsplash.com/photo-1721103428054-6bcf4f655594?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"]'>
+
+            <div class="product-image-box">
+
+                <img src="https://images.unsplash.com/photo-1721103428054-6bcf4f655594?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Valentina Charm Bracelet" loading="lazy">
+
+                <span class="product-tag">New Arrival</span>
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <button class="quick-view" type="button">VIEW PRODUCT</button>
+
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">Charm Bracelets</span>
+                <h3>Valentina Charm Bracelet</h3>
+                <div class="product-price">₹21,900</div>
+                <button class="add-bag-btn" type="button">ADD TO BAG</button>
+            </div>
+
+        </article>
+
+        <!-- PRODUCT 4 -->
+
+        <article class="jewellery-card"
+            data-category="bracelets"
+            data-name="Lumière Gold Bangle"
+            data-price="32500"
+            data-description="A contemporary gold bangle featuring a refined silhouette and elegant finish. A timeless statement piece inspired by understated luxury."
+            data-images='["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"]'>
+
+            <div class="product-image-box">
+
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Lumière Gold Bangle" loading="lazy">
+
+                <span class="product-tag">Signature</span>
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <button class="quick-view" type="button">VIEW PRODUCT</button>
+
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">Gold Bangles</span>
+                <h3>Lumière Gold Bangle</h3>
+                <div class="product-price">₹32,500</div>
+                <button class="add-bag-btn" type="button">ADD TO BAG</button>
+            </div>
+
+        </article>
+
+        <!-- PRODUCT 5 -->
+
+        <article class="jewellery-card"
+            data-category="bracelets"
+            data-name="Isabella Pearl Bracelet"
+            data-price="24500"
+            data-description="Inspired by the timeless beauty of pearls, this delicate bracelet combines classic elegance with a sophisticated contemporary design."
+            data-images='["https://images.unsplash.com/photo-1727859350557-3e4bd9bf1827?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"]'>
+
+            <div class="product-image-box">
+
+                <img src="https://images.unsplash.com/photo-1727859350557-3e4bd9bf1827?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Isabella Pearl Bracelet" loading="lazy">
+
+                <span class="product-tag">Limited Edition</span>
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <button class="quick-view" type="button">VIEW PRODUCT</button>
+
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">Pearl Bracelets</span>
+                <h3>Isabella Pearl Bracelet</h3>
+                <div class="product-price">₹24,500</div>
+                <button class="add-bag-btn" type="button">ADD TO BAG</button>
+            </div>
+
+        </article>
+
+        <!-- PRODUCT 6 -->
+
+        <article class="jewellery-card"
+            data-category="bracelets"
+            data-name="Aurelia Tennis Bracelet"
+            data-price="38900"
+            data-description="A sophisticated tennis bracelet inspired by timeless Italian elegance. Its brilliant-inspired details and graceful silhouette make it a statement of refined beauty."
+            data-images='["https://images.unsplash.com/photo-1639065643006-e217c4fee12e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"]'>
+
+            <div class="product-image-box">
+
+                <img src="https://images.unsplash.com/photo-1639065643006-e217c4fee12e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Aurelia Tennis Bracelet" loading="lazy">
+
+                <span class="product-tag">Premium</span>
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <button class="quick-view" type="button">VIEW PRODUCT</button>
+
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">Tennis Bracelets</span>
+                <h3>Aurelia Tennis Bracelet</h3>
+                <div class="product-price">₹38,900</div>
+                <button class="add-bag-btn" type="button">ADD TO BAG</button>
+            </div>
+
+        </article>
+
+    </main>
+
+    <!-- NOTIFICATION -->
+
+    <div class="jewellery-toast" id="jewelleryToast" role="status" aria-live="polite"></div>
+
+    <!-- FOOTER -->
+
+    <footer class="jewellery-footer">
+
+        <h2>AURELIA NOOR</h2>
+
+        <p>THE ART OF ITALIAN FINE JEWELLERY</p>
+
+        <p>© 2026 Aurelia Noor. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="jewellery-3d.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const cards = [...document.querySelectorAll(".jewellery-card")];
+
+            const grid = document.getElementById("jewelleryGrid");
+
+            const sortSelect = document.getElementById("sortProducts");
+
+            const count = document.getElementById("productCount");
+
+            const toast = document.getElementById("jewelleryToast");
+
+
+            // NOTIFICATION
+
+            function showToast(message) {
+
+                toast.textContent = message;
+
+                toast.classList.add("show");
+
+                setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 2500);
+
+            }
+
+
+            // PRODUCT COUNT
+
+            function updateCount() {
+
+                const visible = cards.filter(card =>
+                    card.style.display !== "none"
+                ).length;
+
+                count.textContent = `Showing ${visible} creations`;
+
+            }
+
+
+            // SHOW ONLY BRACELETS
+
+            cards.forEach(card => {
+
+                card.style.display =
+                    card.dataset.category === document.body.dataset.collection
+                        ? ""
+                        : "none";
+
+            });
+
+            updateCount();
+
+
+            // SORT PRODUCTS
+
+            sortSelect.addEventListener("change", function () {
+
+                const sorted = [...cards];
+
+                if (this.value === "low") {
+                    sorted.sort((a, b) =>
+                        Number(a.dataset.price) - Number(b.dataset.price)
+                    );
+                }
+
+                if (this.value === "high") {
+                    sorted.sort((a, b) =>
+                        Number(b.dataset.price) - Number(a.dataset.price)
+                    );
+                }
+
+                if (this.value === "name") {
+                    sorted.sort((a, b) =>
+                        a.dataset.name.localeCompare(b.dataset.name)
+                    );
+                }
+
+                sorted.forEach(card => grid.appendChild(card));
+
+            });
+
+
+            // UPDATE BAG COUNT
+
+            function updateBagCount() {
+
+                let cart = [];
+
+                try {
+                    cart = JSON.parse(
+                        localStorage.getItem("aureliaCart")
+                    ) || [];
+                } catch (error) {
+                    cart = [];
+                }
+
+                const total = cart.reduce((sum, item) =>
+                    sum + (Number(item.quantity) || 0), 0
+                );
+
+                document.getElementById("bagCount").textContent = total;
+
+            }
+
+
+            // ADD TO BAG
+
+            function addToBag(card) {
+
+                let cart = [];
+
+                try {
+                    cart = JSON.parse(
+                        localStorage.getItem("aureliaCart")
+                    ) || [];
+                } catch (error) {
+                    cart = [];
+                }
+
+                const name = card.dataset.name;
+
+                const existing = cart.find(item =>
+                    item.name === name
+                );
+
+                if (existing) {
+
+                    existing.quantity =
+                        (Number(existing.quantity) || 0) + 1;
+
+                } else {
+
+                    cart.push({
+
+                        name: name,
+
+                        price: Number(card.dataset.price),
+
+                        image: card.querySelector(".product-image-box img").src,
+
+                        quantity: 1
+
+                    });
+
+                }
+
+                localStorage.setItem(
+                    "aureliaCart",
+                    JSON.stringify(cart)
+                );
+
+                updateBagCount();
+
+                showToast(name + " added to your bag");
+
+            }
+
+
+            // PRODUCT DETAILS PAGE
+
+            cards.forEach(card => {
+
+                const imageBox =
+                    card.querySelector(".product-image-box");
+
+                function openProductPage() {
+
+                    let images = [];
+
+                    try {
+                        images = JSON.parse(card.dataset.images || "[]");
+                    } catch (error) {
+                        console.error("Invalid product images:", error);
+                    }
+
+                    const listingImage =
+                        card.querySelector(".product-image-box img");
+
+                    if (listingImage && listingImage.src) {
+
+                        images = [
+                            listingImage.src,
+                            ...images.filter(image => image !== listingImage.src)
+                        ];
+
+                    }
+
+                    const name =
+                        encodeURIComponent(card.dataset.name);
+
+                    const imageData =
+                        encodeURIComponent(JSON.stringify(images));
+
+                    const product = {
+    name: card.dataset.name,
+    price: card.dataset.price,
+    description: card.dataset.description,
+    category: card.dataset.category,
+    images: images
+};
+
+sessionStorage.setItem("selectedProduct", JSON.stringify(product));
+
+window.location.href = "product-details.html";
+
+                }
+
+
+                imageBox.addEventListener("click", function (event) {
+
+                    if (event.target.closest(".wishlist-btn")) {
+                        return;
+                    }
+
+                    openProductPage();
+
+                });
+
+
+                card.querySelector(".quick-view")
+                    .addEventListener("click", function (event) {
+
+                        event.stopPropagation();
+
+                        openProductPage();
+
+                    });
+
+
+                // ADD TO BAG BUTTON
+
+                card.querySelector(".add-bag-btn")
+                    .addEventListener("click", function (event) {
+
+                        event.stopPropagation();
+
+                        addToBag(card);
+
+                    });
+
+            });
+
+
+            // WISHLIST
+
+            document.querySelectorAll(".wishlist-btn")
+                .forEach(button => {
+
+                    button.addEventListener("click", function (event) {
+
+                        event.stopPropagation();
+
+                        const card = this.closest(".jewellery-card");
+
+                        const name = card.dataset.name;
+
+                        let wishlist = [];
+
+                        try {
+                            wishlist = JSON.parse(
+                                localStorage.getItem("aureliaWishlist")
+                            ) || [];
+                        } catch (error) {
+                            wishlist = [];
+                        }
+
+                        const index = wishlist.indexOf(name);
+
+                        if (index === -1) {
+
+                            wishlist.push(name);
+
+                            this.classList.add("liked");
+
+                            this.innerHTML =
+                                '<i class="fa-solid fa-heart"></i>';
+
+                            showToast("Added to your wishlist");
+
+                        } else {
+
+                            wishlist.splice(index, 1);
+
+                            this.classList.remove("liked");
+
+                            this.innerHTML =
+                                '<i class="fa-regular fa-heart"></i>';
+
+                            showToast("Removed from your wishlist");
+
+                        }
+
+                        localStorage.setItem(
+                            "aureliaWishlist",
+                            JSON.stringify(wishlist)
+                        );
+
+                    });
+
+                });
+
+
+            // RESTORE SAVED WISHLIST
+
+            let savedWishlist = [];
+
+            try {
+                savedWishlist = JSON.parse(
+                    localStorage.getItem("aureliaWishlist")
+                ) || [];
+            } catch (error) {
+                savedWishlist = [];
+            }
+
+            cards.forEach(card => {
+
+                if (savedWishlist.includes(card.dataset.name)) {
+
+                    const button =
+                        card.querySelector(".wishlist-btn");
+
+                    button.classList.add("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-solid fa-heart"></i>';
+
+                }
+
+            });
+
+
+            updateBagCount();
+
+        });
+
+    </script>
+
+</body>
+</html>
