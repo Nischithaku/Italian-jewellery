@@ -30,7 +30,66 @@ if (canvas && window.THREE) {
 
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.3;
+    renderer.toneMappingExposure = 1.1;
+
+// ==========================================
+// REALISTIC JEWELLERY STUDIO ENVIRONMENT
+// ==========================================
+
+const envCanvas = document.createElement("canvas");
+
+envCanvas.width = 1024;
+envCanvas.height = 512;
+
+const envCtx = envCanvas.getContext("2d");
+
+// Dark luxury studio background
+const envGradient = envCtx.createLinearGradient(
+    0, 0, 0, 512
+);
+
+envGradient.addColorStop(0, "#77716a");
+envGradient.addColorStop(0.35, "#29231b");
+envGradient.addColorStop(0.7, "#100e0b");
+envGradient.addColorStop(1, "#5b5142");
+
+envCtx.fillStyle = envGradient;
+envCtx.fillRect(0, 0, 1024, 512);
+
+// Soft studio light panels
+function addStudioLight(x, y, width, height, opacity) {
+
+    const gradient = envCtx.createRadialGradient(
+        x + width / 2,
+        y + height / 2,
+        5,
+        x + width / 2,
+        y + height / 2,
+        width
+    );
+
+    gradient.addColorStop(0, `rgba(255,245,220,${opacity})`);
+    gradient.addColorStop(1, "rgba(255,245,220,0)");
+
+    envCtx.fillStyle = gradient;
+    envCtx.fillRect(x, y, width, height);
+}
+
+addStudioLight(100, 50, 250, 300, 0.9);
+addStudioLight(650, 40, 230, 300, 0.8);
+addStudioLight(400, 180, 200, 200, 0.45);
+addStudioLight(800, 300, 180, 150, 0.5);
+
+// Create environment texture
+const studioEnvMap = new THREE.CanvasTexture(envCanvas);
+
+studioEnvMap.mapping = THREE.EquirectangularReflectionMapping;
+
+studioEnvMap.needsUpdate = true;
+
+// Apply environment reflections
+
+
 
     // ==========================================
     // 2. MAIN JEWELLERY GROUP
@@ -42,6 +101,7 @@ if (canvas && window.THREE) {
     // ==========================================
     // 3. CREATE A FACETED DIAMOND
     // ==========================================
+
 
 
 function createDiamond() {
@@ -61,8 +121,9 @@ function createDiamond() {
     const culetY = -0.68;
 
     const white = [0.78, 0.86, 1.0];
-const blue = [0.35, 0.58, 0.90];
-const pale = [0.58, 0.73, 0.95];
+    const blue = [0.35, 0.58, 0.90];
+    const pale = [0.58, 0.73, 0.95];
+
     function addTriangle(a, b, c, color) {
 
         [a, b, c].forEach(point => {
@@ -164,6 +225,8 @@ const pale = [0.58, 0.73, 0.95];
 
     }
 
+    // Geometry attributes
+
     geometry.setAttribute(
         "position",
         new THREE.Float32BufferAttribute(positions, 3)
@@ -176,25 +239,33 @@ const pale = [0.58, 0.73, 0.95];
 
     geometry.computeVertexNormals();
 
+    // Diamond material
+
     const material = new THREE.MeshPhysicalMaterial({
 
-    color: 0xffffff,
-    vertexColors: true,
+        color: 0xffffff,
 
-    metalness: 0,
-    roughness: 0.20,
+        vertexColors: true,
 
-    clearcoat: 1,
-    clearcoatRoughness: 0.08,
+        metalness: 0,
 
-    flatShading: true,
-    side: THREE.DoubleSide
+        roughness: 0.20,
 
-});
+        clearcoat: 1,
+
+        clearcoatRoughness: 0.08,
+
+        flatShading: true,
+
+        side: THREE.DoubleSide
+
+    });
 
     return new THREE.Mesh(geometry, material);
 
 }
+
+
 
     const diamond = createDiamond();
 
@@ -213,19 +284,25 @@ const pale = [0.58, 0.73, 0.95];
         120
     );
 
-    const goldMaterial = new THREE.MeshPhysicalMaterial({
+    
 
-        color: 0xd4af63,
+const goldMaterial = new THREE.MeshPhysicalMaterial({
 
-        metalness: 0.92,
+    color: 0xe5bd70,
 
-        roughness: 0.16,
+    metalness: 1.0,
 
-        clearcoat: 1,
+    roughness: 0.20,
 
-        clearcoatRoughness: 0.12
+    clearcoat: 1.0,
 
-    });
+    clearcoatRoughness: 0.08,
+
+    envMapIntensity: 1.0
+
+});
+
+
 
     const ring = new THREE.Mesh(
         ringGeometry,
@@ -247,16 +324,23 @@ ring.position.y = -1.0;
     // 5. FOUR GOLD DIAMOND PRONGS
     // ==========================================
 
-    const prongMaterial =
-        new THREE.MeshStandardMaterial({
+        
+const prongMaterial = new THREE.MeshPhysicalMaterial({
 
-            color: 0xe2bd75,
+    color: 0xe8c77e,
 
-            metalness: 0.95,
+    metalness: 1.0,
 
-            roughness: 0.16
+    roughness: 0.10,
 
-        });
+    clearcoat: 1.0,
+
+    clearcoatRoughness: 0.04,
+
+    envMapIntensity: 2.0
+
+});
+
 
    const prongPositions = [
     [-0.42, 0.42],
@@ -311,7 +395,7 @@ ring.position.y = -1.0;
 
     const ambient = new THREE.AmbientLight(
         0xffffff,
-        1.0
+        0.55
     );
 
     scene.add(ambient);
