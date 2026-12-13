@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Wishlist | Aurelia Noor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8f5ef;
+    color: #28241f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ANNOUNCEMENT */
+
+.wishlist-announcement {
+    background: #191714;
+    color: #e5d2ae;
+    text-align: center;
+    padding: 11px;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* HEADER */
+
+.wishlist-header {
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e4ddd1;
+}
+
+.wishlist-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+}
+
+.wishlist-header-links {
+    display: flex;
+    gap: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* HERO */
+
+.wishlist-hero {
+    min-height: 390px;
+    background:
+    linear-gradient(rgba(25,22,18,.45),rgba(25,22,18,.55)),
+    url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85')
+    center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+}
+
+.wishlist-hero-content span {
+    color: #e4c99d;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.wishlist-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 65px;
+    font-weight: 400;
+    margin: 18px 0;
+}
+
+.wishlist-hero p {
+    font-size: 11px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* MAIN */
+
+.wishlist-container {
+    max-width: 1300px;
+    margin: 75px auto;
+    padding: 0 40px;
+}
+
+.wishlist-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.wishlist-heading span {
+    color: #a48658;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.wishlist-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.wishlist-heading p {
+    font-size: 11px;
+    color: #81796e;
+}
+
+.wishlist-count {
+    text-align: right;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8c806f;
+    margin-bottom: 20px;
+}
+
+/* PRODUCT GRID */
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* PRODUCT CARD */
+
+.wishlist-card {
+    background: #fff;
+    border: 1px solid #eee7dc;
+    transition: .4s;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.07);
+}
+
+.wishlist-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.5;
+    overflow: hidden;
+    background: #eee8df;
+}
+
+.wishlist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.wishlist-card:hover .wishlist-image img {
+    transform: scale(1.06);
+}
+
+.wishlist-remove {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.95);
+    color: #9c5c50;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.wishlist-details {
+    padding: 23px 20px;
+}
+
+.wishlist-category {
+    color: #a48658;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.wishlist-details h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.wishlist-price {
+    font-size: 12px;
+    color: #6d6254;
+    margin-bottom: 20px;
+}
+
+.wishlist-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-to-bag {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #25221e;
+    background: #25221e;
+    color: white;
+    font-size: 9px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-to-bag:hover {
+    background: #a48658;
+    border-color: #a48658;
+}
+
+.view-product {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border: 1px solid #d8cdbd;
+    font-size: 9px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.view-product:hover {
+    border-color: #a48658;
+    color: #a48658;
+}
+
+/* EMPTY WISHLIST */
+
+.empty-wishlist {
+    display: none;
+    text-align: center;
+    padding: 75px 20px;
+    background: #f0ebe2;
+}
+
+.empty-icon {
+    font-size: 55px;
+    color: #a48658;
+    margin-bottom: 20px;
+}
+
+.empty-wishlist h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.empty-wishlist p {
+    font-size: 11px;
+    color: #81796e;
+    line-height: 2;
+}
+
+.continue-shopping {
+    display: inline-block;
+    margin-top: 25px;
+    background: #25221e;
+    color: white;
+    padding: 16px 32px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* MESSAGE */
+
+.wishlist-message {
+    display: none;
+    padding: 15px;
+    margin: 20px 0;
+    background: #eee9df;
+    color: #62543c;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.wishlist-footer {
+    background: #191714;
+    color: #aaa195;
+    padding: 40px 15px;
+    text-align: center;
+    margin-top: 70px;
+}
+
+.wishlist-footer p {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+
+    .wishlist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 550px) {
+
+    .wishlist-header {
+        height: 70px;
+        padding: 0 4%;
+    }
+
+    .wishlist-logo {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .wishlist-header-links {
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    .wishlist-hero {
+        min-height: 300px;
+    }
+
+    .wishlist-hero h1 {
+        font-size: 45px;
+    }
+
+    .wishlist-container {
+        padding: 0 18px;
+        margin: 45px auto;
+    }
+
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .wishlist-heading h2 {
+        font-size: 35px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="wishlist-announcement">
+AURELIA NOOR — THE ART OF TIMELESS ELEGANCE
+</div>
+
+<!-- HEADER -->
+
+<header class="wishlist-header">
+
+    <a href="index.html" class="wishlist-logo">
+        AURELIA NOOR
+    </a>
+
+    <div class="wishlist-header-links">
+        <a href="index.html">HOME</a>
+        <a href="jewellery.html">COLLECTION</a>
+        <a href="cart.html">BAG</a>
+    </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="wishlist-hero">
+
+    <div class="wishlist-hero-content">
+
+        <span>A COLLECTION OF YOUR FAVOURITES</span>
+
+        <h1>My Wishlist</h1>
+
+        <p>
+            The pieces you love, collected in one place.
+            Your personal selection of timeless elegance.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- WISHLIST MAIN -->
+
+<main class="wishlist-container">
+
+    <div class="wishlist-heading">
+
+        <span>YOUR PERSONAL COLLECTION</span>
+
+        <h2>Saved With Love</h2>
+
+        <p>
+            Keep the jewellery pieces that inspire you close.
+        </p>
+
+    </div>
+
+    <div class="wishlist-count" id="wishlistCount">
+        0 SAVED PIECES
+    </div>
+
+    <div class="wishlist-message" id="wishlistMessage"
+         role="status" aria-live="polite"></div>
+
+    <div class="wishlist-grid" id="wishlistGrid"></div>
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-wishlist" id="emptyWishlist">
+
+        <div class="empty-icon">♡</div>
+
+        <h2>Your Wishlist Awaits</h2>
+
+        <p>
+            You haven't saved any jewellery pieces yet.<br>
+            Explore our collections and discover something
+            that speaks to you.
+        </p>
+
+        <a href="jewellery.html" class="continue-shopping">
+            DISCOVER JEWELLERY
+        </a>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="wishlist-footer">
+
+    <p>
+        © 2026 AURELIA NOOR. ALL RIGHTS RESERVED.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =====================================
+   AURELIA NOOR WISHLIST FUNCTIONALITY
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const wishlistGrid =
+        document.getElementById("wishlistGrid");
+
+    const wishlistCount =
+        document.getElementById("wishlistCount");
+
+    const emptyWishlist =
+        document.getElementById("emptyWishlist");
+
+    const message =
+        document.getElementById("wishlistMessage");
+
+
+    /* LOAD WISHLIST */
+
+    function getWishlist() {
+
+        try {
+
+            const data =
+                JSON.parse(localStorage.getItem("aureliaWishlist"));
+
+            return Array.isArray(data) ? data : [];
+
+        } catch(error) {
+
+            return [];
+
+        }
+
+    }
+
+
+    /* SAVE WISHLIST */
+
+    function saveWishlist(items) {
+
+        try {
+
+            localStorage.setItem(
+                "aureliaWishlist",
+                JSON.stringify(items)
+            );
+
+            return true;
+
+        } catch(error) {
+
+            showMessage("Unable to save wishlist. Please try again.");
+
+            return false;
+
+        }
+
+    }
+
+
+    /* SHOW MESSAGE */
+
+    function showMessage(text) {
+
+        message.textContent = text;
+        message.style.display = "block";
+
+    }
+
+
+    /* FORMAT PRICE */
+
+    function formatPrice(price) {
+
+        if (typeof price === "number") {
+            return "₹" + price.toLocaleString("en-IN");
+        }
+
+        return price || "Price available on product page";
+
+    }
+
+
+    /* RENDER WISHLIST */
+
+    function renderWishlist() {
+
+        const items = getWishlist();
+
+        wishlistGrid.innerHTML = "";
+
+        wishlistCount.textContent =
+            items.length + (items.length === 1 ?
+            " SAVED PIECE" : " SAVED PIECES");
+
+        if (items.length === 0) {
+
+            wishlistGrid.style.display = "none";
+            emptyWishlist.style.display = "block";
+
+            return;
+
+        }
+
+        wishlistGrid.style.display = "grid";
+        emptyWishlist.style.display = "none";
+
+        items.forEach(function(item, index) {
+
+            const card = document.createElement("article");
+
+            card.className = "wishlist-card";
+
+            const imageBox = document.createElement("div");
+            imageBox.className = "wishlist-image";
+
+            const image = document.createElement("img");
+
+            image.src = item.image || item.imageUrl || "";
+            image.alt = item.name || item.title || "Jewellery";
+
+            image.onerror = function() {
+                this.style.display = "none";
+            };
+
+            imageBox.appendChild(image);
+
+            const removeButton = document.createElement("button");
+
+            removeButton.className = "wishlist-remove";
+            removeButton.type = "button";
+            removeButton.textContent = "×";
+            removeButton.setAttribute("aria-label", "Remove from wishlist");
+
+            removeButton.addEventListener("click", function() {
+
+                removeItem(index);
+
+            });
+
+            imageBox.appendChild(removeButton);
+
+            const details = document.createElement("div");
+
+            details.className = "wishlist-details";
+
+            const category = document.createElement("span");
+
+            category.className = "wishlist-category";
+            category.textContent = item.category || "AURELIA NOOR";
+
+            const title = document.createElement("h3");
+
+            title.textContent =
+                item.name || item.title || "Jewellery Creation";
+
+            const price = document.createElement("p");
+
+            price.className = "wishlist-price";
+            price.textContent = formatPrice(item.price);
+
+            const actions = document.createElement("div");
+
+            actions.className = "wishlist-actions";
+
+            const addButton = document.createElement("button");
+
+            addButton.className = "add-to-bag";
+            addButton.type = "button";
+            addButton.textContent = "ADD TO SHOPPING BAG";
+
+            addButton.addEventListener("click", function() {
+
+                addToBag(item, index);
+
+            });
+
+            const viewLink = document.createElement("a");
+
+            viewLink.className = "view-product";
+            viewLink.textContent = "VIEW PRODUCT";
+
+            const productLink = item.link || item.url || "jewellery.html";
+
+            viewLink.href = productLink;
+
+            actions.appendChild(addButton);
+            actions.appendChild(viewLink);
+
+            details.appendChild(category);
+            details.appendChild(title);
+            details.appendChild(price);
+            details.appendChild(actions);
+
+            card.appendChild(imageBox);
+            card.appendChild(details);
+
+            wishlistGrid.appendChild(card);
+
+        });
+
+    }
+
+
+    /* REMOVE ITEM */
+
+    function removeItem(index) {
+
+        const items = getWishlist();
+
+        items.splice(index, 1);
+
+        if (saveWishlist(items)) {
+
+            message.style.display = "none";
+
+            renderWishlist();
+
+        }
+
+    }
+
+
+    /* ADD TO SHOPPING BAG */
+
+    function addToBag(item, index) {
+
+        let cart = [];
+
+        try {
+
+            cart = JSON.parse(
+                localStorage.getItem("aureliaCart")
+            ) || [];
+
+            if (!Array.isArray(cart)) {
+                cart = [];
+            }
+
+        } catch(error) {
+
+            showMessage("Unable to access your shopping bag.");
+
+            return;
+
+        }
+
+        const product = {
+
+            id: item.id || item.productId || item.name || item.title,
+
+            name: item.name || item.title || "Jewellery Creation",
+
+            price: item.price || 0,
+
+            image: item.image || item.imageUrl || "",
+
+            quantity: 1
+
+        };
+
+        const existing = cart.find(function(cartItem) {
+
+            return String(cartItem.id) === String(product.id);
+
+        });
+
+        if (existing) {
+
+            existing.quantity =
+                (Number(existing.quantity) || 1) + 1;
+
+        } else {
+
+            cart.push(product);
+
+        }
+
+        try {
+
+            localStorage.setItem(
+                "aureliaCart",
+                JSON.stringify(cart)
+            );
+
+        } catch(error) {
+
+            showMessage("Unable to add this item to your shopping bag.");
+
+            return;
+
+        }
+
+        const items = getWishlist();
+
+        items.splice(index, 1);
+
+        if (!saveWishlist(items)) {
+            return;
+        }
+
+        showMessage(
+            "Your jewellery piece has been added to your shopping bag."
+        );
+
+        renderWishlist();
+
+    }
+
+
+    /* INITIALIZE */
+
+    renderWishlist();
+
+});
+
+</script>
+
+</body>
+</html>

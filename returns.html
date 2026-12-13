@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Returns & Exchanges | Aurelia Noor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #b69a65;
+    --dark: #171512;
+    --cream: #f8f6f1;
+    --text: #514c43;
+    --light-gold: #e7ddca;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #fff;
+    color: var(--dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* SIDEBAR */
+
+.luxury-sidebar {
+    width: 235px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #171512;
+    color: white;
+    padding: 38px 25px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #d7bd8b;
+    margin-bottom: 65px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+}
+
+.sidebar-nav a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d5d0c5;
+    transition: .3s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: #d7bd8b;
+    padding-left: 7px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #454038;
+    padding-top: 25px;
+}
+
+.sidebar-bottom a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 235px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 440px;
+    background:
+    linear-gradient(rgba(20,17,13,.55), rgba(20,17,13,.55)),
+    url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+}
+
+.hero-content {
+    max-width: 700px;
+    animation: fadeUp 1.2s ease;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #e2c994;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 76px);
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 1px;
+    color: #eee8dd;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 90px 30px 75px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 400;
+    margin-bottom: 22px;
+}
+
+.intro p {
+    font-size: 12px;
+    line-height: 2.2;
+    color: var(--text);
+}
+
+/* POLICY CARDS */
+
+.policy-section {
+    background: var(--cream);
+    padding: 80px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 400;
+    margin-top: 13px;
+}
+
+.policy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.policy-card {
+    background: white;
+    padding: 38px 28px;
+    min-height: 240px;
+    border: 1px solid #eee8dc;
+    transition: .4s;
+}
+
+.policy-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.07);
+}
+
+.policy-icon {
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 23px;
+}
+
+.policy-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.policy-card p {
+    font-size: 11px;
+    color: var(--text);
+    line-height: 2;
+}
+
+/* RETURN PROCESS */
+
+.process-section {
+    padding: 90px 7%;
+    text-align: center;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.process-card {
+    padding: 20px;
+}
+
+.process-number {
+    width: 55px;
+    height: 55px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+}
+
+.process-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    margin-bottom: 13px;
+}
+
+.process-card p {
+    font-size: 11px;
+    line-height: 2;
+    color: var(--text);
+}
+
+/* EXCHANGE BANNER */
+
+.exchange-banner {
+    background: #1b1915;
+    color: white;
+    padding: 85px 30px;
+    text-align: center;
+}
+
+.exchange-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 47px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.exchange-banner p {
+    max-width: 650px;
+    margin: auto;
+    color: #d0c8b9;
+    font-size: 11px;
+    line-height: 2.2;
+}
+
+/* FORM */
+
+.request-section {
+    padding: 90px 25px;
+    background: var(--cream);
+}
+
+.request-container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 50px;
+    border: 1px solid #eee8dc;
+}
+
+.request-container h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.request-container .subtitle {
+    text-align: center;
+    color: var(--text);
+    font-size: 11px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd6ca;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 17px;
+    background: #1b1915;
+    color: white;
+    border: none;
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: var(--gold);
+}
+
+/* FAQ */
+
+.faq-section {
+    padding: 90px 8%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.faq-list {
+    margin-top: 40px;
+}
+
+.faq-item {
+    border-bottom: 1px solid #e8e1d5;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 23px 0;
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.faq-question span {
+    color: var(--gold);
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 0 22px;
+    color: var(--text);
+    font-size: 11px;
+    line-height: 2;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: #f3f0e9;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.contact-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.contact-section p {
+    font-size: 11px;
+    color: var(--text);
+    line-height: 2;
+}
+
+.contact-section a {
+    display: inline-block;
+    margin-top: 22px;
+    color: #927344;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #171512;
+    color: #d5d0c5;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+footer h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #d7bd8b;
+    letter-spacing: 3px;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+footer p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+    color: #aaa397;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .policy-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .luxury-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .policy-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .request-container {
+        padding: 30px 20px;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="luxury-sidebar">
+
+    <div class="logo">AURELIA NOOR</div>
+
+    <nav class="sidebar-nav">
+        <a href="index.html">Home</a>
+        <a href="jewellery.html">Jewellery</a>
+        <a href="exclusive.html">Exclusive</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html" class="active">Returns</a>
+        <a href="account.html">My Account</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="cart.html">♡ Shopping Bag</a>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">AURELIA NOOR • CLIENT CARE</div>
+        <h1>Returns & Exchanges</h1>
+        <p>
+            Your satisfaction is part of our craftsmanship.
+            Discover our return and exchange assistance.
+        </p>
+    </div>
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+    <h2>A Thoughtful Experience, Always</h2>
+    <p>
+        At Aurelia Noor, every creation is prepared with exceptional
+        attention to detail. We want every piece of jewellery to become
+        a treasured part of your collection. If your purchase is not
+        quite right, our client care team is here to guide you through
+        the return or exchange process.
+    </p>
+</section>
+
+<!-- POLICIES -->
+
+<section class="policy-section">
+
+    <div class="section-heading">
+        <span>OUR COMMITMENT</span>
+        <h2>Return & Exchange Guidelines</h2>
+    </div>
+
+    <div class="policy-grid">
+
+        <div class="policy-card">
+            <div class="policy-icon">◇</div>
+            <h3>Return Eligibility</h3>
+            <p>
+                Return requests must be made within the return period
+                stated in your order confirmation. Items should be
+                unused and returned with their original packaging,
+                certificates and accessories.
+            </p>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-icon">✧</div>
+            <h3>Easy Exchanges</h3>
+            <p>
+                Eligible pieces may be exchanged subject to product
+                availability and inspection. Our team will help you
+                understand the available alternatives.
+            </p>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-icon">♡</div>
+            <h3>Refund Process</h3>
+            <p>
+                Approved refunds will be processed through the
+                applicable payment or refund method. Processing
+                times may vary depending on your payment provider.
+            </p>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-icon">✦</div>
+            <h3>Original Packaging</h3>
+            <p>
+                Please retain the original Aurelia Noor jewellery box,
+                protective materials, authenticity documents and
+                any accessories supplied with your purchase.
+            </p>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-icon">◇</div>
+            <h3>Product Inspection</h3>
+            <p>
+                Returned jewellery will be inspected by our team
+                before a return or exchange request is approved.
+                Items showing signs of use or damage may not qualify.
+            </p>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-icon">❖</div>
+            <h3>Special Creations</h3>
+            <p>
+                Custom-made, personalised and specially commissioned
+                pieces may not be eligible for return or exchange,
+                except where required by applicable law.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process-section">
+
+    <div class="section-heading">
+        <span>HOW IT WORKS</span>
+        <h2>A Seamless Return Journey</h2>
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>Submit a Request</h3>
+            <p>
+                Complete the return request form with your
+                order details and reason for return.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>Receive Guidance</h3>
+            <p>
+                Our client care team will contact you with
+                the next steps and return instructions.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>Product Inspection</h3>
+            <p>
+                Once received, your jewellery will undergo
+                an inspection according to our policy.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">04</div>
+            <h3>Resolution</h3>
+            <p>
+                After approval, your eligible exchange or
+                refund will be arranged.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXCHANGE BANNER -->
+
+<section class="exchange-banner">
+    <h2>Find the Piece That Feels Right</h2>
+    <p>
+        Whether you wish to explore another design or need assistance
+        with your purchase, Aurelia Noor is committed to making your
+        experience as graceful as the jewellery itself.
+    </p>
+</section>
+
+<!-- REQUEST FORM -->
+
+<section class="request-section">
+
+    <div class="request-container">
+
+        <h2>Return Request</h2>
+
+        <p class="subtitle">
+            Share your order details below. Our client care team
+            will review your request and contact you.
+        </p>
+
+        <form id="returnForm">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="customerName"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="customerEmail"
+                       placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label>Order Number</label>
+                <input type="text" id="orderNumber"
+                       placeholder="Enter your order number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Request Type</label>
+                <select id="requestType" required>
+                    <option value="">Select request type</option>
+                    <option value="Return">Return</option>
+                    <option value="Exchange">Exchange</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Reason for Request</label>
+                <select id="returnReason" required>
+                    <option value="">Select a reason</option>
+                    <option>Product not as expected</option>
+                    <option>Wrong item received</option>
+                    <option>Damaged product received</option>
+                    <option>Size or fit issue</option>
+                    <option>Want a different design</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Additional Details</label>
+                <textarea id="additionalDetails"
+                    placeholder="Tell us more about your request..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                SUBMIT REQUEST
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq-section">
+
+    <div class="section-heading">
+        <span>CLIENT ASSISTANCE</span>
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list">
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How can I request a return?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                Complete the return request form on this page.
+                Our client care team will contact you with the
+                next steps and applicable return instructions.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I exchange my jewellery?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                Eligible items may be exchanged subject to
+                inspection, availability and the applicable
+                exchange conditions.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                When will I receive my refund?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                Refunds are initiated after the returned item
+                has been received, inspected and approved.
+                The time taken for the amount to appear depends
+                on your payment provider.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Can personalised jewellery be returned?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                Personalised and custom-made jewellery may be
+                excluded from returns, except where applicable
+                law requires otherwise.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                What should I include in the return package?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                Include the jewellery in its original packaging
+                along with the certificates, documents and
+                accessories supplied with your purchase.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section">
+    <h2>We Are Here for You</h2>
+
+    <p>
+        Need assistance with a return or exchange?
+        Our client care team is ready to help.
+    </p>
+
+    <a href="mailto:support@aurelianoor.com">
+        CONTACT CLIENT CARE
+    </a>
+</section>
+
+<footer>
+    <h3>AURELIA NOOR</h3>
+    <p>TIMELESS ELEGANCE • ITALIAN CRAFTSMANSHIP</p>
+    <p>© 2026 AURELIA NOOR. ALL RIGHTS RESERVED.</p>
+</footer>
+
+</main>
+
+<script>
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const item = button.parentElement;
+        const isActive = item.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach(faq => {
+            faq.classList.remove("active");
+            faq.querySelector("span").textContent = "+";
+        });
+
+        if (!isActive) {
+            item.classList.add("active");
+            button.querySelector("span").textContent = "−";
+        }
+
+    });
+
+});
+
+/* RETURN REQUEST FORM */
+
+document.getElementById("returnForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const request = {
+        name: document.getElementById("customerName").value.trim(),
+        email: document.getElementById("customerEmail").value.trim(),
+        orderNumber: document.getElementById("orderNumber").value.trim(),
+        requestType: document.getElementById("requestType").value,
+        reason: document.getElementById("returnReason").value,
+        details: document.getElementById("additionalDetails").value.trim()
+    };
+
+    let requests = JSON.parse(localStorage.getItem("aureliaReturnRequests") || "[]");
+
+    requests.push({
+        ...request,
+        requestDate: new Date().toISOString(),
+        status: "Submitted"
+    });
+
+    localStorage.setItem("aureliaReturnRequests", JSON.stringify(requests));
+
+    alert("Your request has been recorded in this browser. Please contact client care to arrange the return.");
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>

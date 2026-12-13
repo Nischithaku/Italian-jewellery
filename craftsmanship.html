@@ -1,0 +1,1261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Craftsmanship | Aurelia Noor</title>
+
+    <meta name="description"
+        content="Discover the Italian artistry, exceptional materials and meticulous craftsmanship behind Aurelia Noor fine jewellery.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #29251f;
+            background: #f8f6f1;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* ANNOUNCEMENT BAR */
+
+        .craft-announcement {
+            background: #171613;
+            color: #e7d6b5;
+            text-align: center;
+            padding: 10px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* HEADER */
+
+        .craft-header {
+            height: 85px;
+            background: #f8f6f1;
+            border-bottom: 1px solid #e7e0d4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .craft-menu-button {
+            background: none;
+            border: none;
+            font-size: 21px;
+            cursor: pointer;
+            color: #29251f;
+        }
+
+        .craft-logo {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            letter-spacing: 4px;
+            color: #28231d;
+        }
+
+        .craft-logo span {
+            color: #b39460;
+        }
+
+        .craft-logo small {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 8px;
+            letter-spacing: 3px;
+            margin-top: 3px;
+        }
+
+        .craft-header-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .craft-header-links a:hover {
+            color: #a48654;
+        }
+
+        /* VERTICAL NAVIGATION */
+
+        .craft-navigation {
+            position: fixed;
+            top: 85px;
+            left: -290px;
+            width: 270px;
+            height: calc(100vh - 85px);
+            background: #f1ede4;
+            z-index: 999;
+            padding: 35px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border-right: 1px solid #d9cdb9;
+            transition: left 0.4s ease;
+            overflow-y: auto;
+        }
+
+        .craft-navigation.active {
+            left: 0;
+        }
+
+        .craft-navigation p {
+            color: #a48654;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .craft-navigation a {
+            padding: 16px 0;
+            border-bottom: 1px solid #ded6c8;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            transition: 0.3s;
+        }
+
+        .craft-navigation a:hover {
+            color: #a48654;
+            padding-left: 8px;
+        }
+
+        .craft-overlay {
+            display: none;
+            position: fixed;
+            inset: 85px 0 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 998;
+        }
+
+        .craft-overlay.active {
+            display: block;
+        }
+
+        /* COMMON STYLES */
+
+        .craft-eyebrow {
+            color: #a48654;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .craft-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 1.08;
+            font-weight: 400;
+            color: #29251f;
+        }
+
+        .craft-description {
+            color: #777067;
+            font-size: 13px;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .craft-button {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 15px 28px;
+            background: #29251f;
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .craft-button:hover {
+            background: #a48654;
+        }
+
+        /* HERO SECTION */
+
+        .craft-hero {
+            min-height: 670px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+            color: white;
+            background:
+                linear-gradient(rgba(18,16,13,0.48), rgba(18,16,13,0.48)),
+                url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2000&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .craft-hero-content {
+            max-width: 850px;
+        }
+
+        .craft-hero .craft-eyebrow {
+            color: #e2c99f;
+        }
+
+        .craft-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 8vw, 105px);
+            line-height: 1;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .craft-hero p {
+            max-width: 570px;
+            margin: auto;
+            font-size: 13px;
+            line-height: 2;
+            color: #eee9df;
+        }
+
+        .craft-hero .craft-button {
+            background: transparent;
+            border: 1px solid #e1c99e;
+            color: white;
+        }
+
+        .craft-hero .craft-button:hover {
+            background: #e1c99e;
+            color: #29251f;
+        }
+
+        /* INTRODUCTION */
+
+        .craft-intro {
+            padding: 115px 10%;
+            text-align: center;
+            background: #f8f6f1;
+        }
+
+        .craft-intro-inner {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .craft-intro .craft-description {
+            max-width: 680px;
+            margin: 28px auto 0;
+        }
+
+        /* ITALIAN ARTISTRY */
+
+        .craft-artistry {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 620px;
+            background: #eee9df;
+        }
+
+        .craft-artistry-image {
+            min-height: 550px;
+            background: url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85") center/cover;
+        }
+
+        .craft-artistry-content {
+            padding: 90px 12%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .craft-artistry-content .craft-description {
+            margin-top: 25px;
+        }
+
+        /* PROCESS */
+
+        .craft-process {
+            padding: 115px 8%;
+            background: #f8f6f1;
+            text-align: center;
+        }
+
+        .craft-process-intro {
+            max-width: 650px;
+            margin: 0 auto 65px;
+        }
+
+        .craft-process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            text-align: left;
+        }
+
+        .craft-process-card img {
+            height: 310px;
+            margin-bottom: 25px;
+        }
+
+        .craft-process-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .craft-process-card p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #777067;
+        }
+
+        .craft-number {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #a48654;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* MATERIALS */
+
+        .craft-materials {
+            padding: 110px 8%;
+            background: #e9e2d5;
+            text-align: center;
+        }
+
+        .craft-materials-intro {
+            max-width: 650px;
+            margin: auto auto 55px;
+        }
+
+        .craft-materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .craft-material-card {
+            background: #f8f6f1;
+            padding-bottom: 30px;
+        }
+
+        .craft-material-card img {
+            height: 300px;
+        }
+
+        .craft-material-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 500;
+            margin: 25px 10px 10px;
+        }
+
+        .craft-material-card p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #777067;
+            padding: 0 25px;
+        }
+
+        /* ATTENTION TO DETAIL */
+
+        .craft-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+            padding: 115px 10%;
+            background: #f8f6f1;
+        }
+
+        .craft-detail-image img {
+            height: 550px;
+        }
+
+        .craft-detail-content .craft-description {
+            margin-top: 25px;
+        }
+
+        .craft-detail-points {
+            margin-top: 30px;
+        }
+
+        .craft-detail-points div {
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd5c8;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .craft-detail-points i {
+            color: #a48654;
+            margin-right: 12px;
+        }
+
+        /* OUR VALUES */
+
+        .craft-values {
+            background: #29251f;
+            color: white;
+            padding: 110px 8%;
+            text-align: center;
+        }
+
+        .craft-values .craft-heading {
+            color: white;
+        }
+
+        .craft-values .craft-description {
+            color: #c9c1b5;
+        }
+
+        .craft-values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-top: 65px;
+        }
+
+        .craft-value-item i {
+            color: #c6a875;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .craft-value-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .craft-value-item p {
+            color: #c9c1b5;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* FINAL CTA */
+
+        .craft-cta {
+            padding: 120px 20px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(25,22,17,0.55), rgba(25,22,17,0.55)),
+                url("https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1800&q=85") center/cover;
+            color: white;
+        }
+
+        .craft-cta .craft-heading {
+            color: white;
+        }
+
+        .craft-cta .craft-eyebrow {
+            color: #e2c99f;
+        }
+
+        .craft-cta p {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #eee9df;
+        }
+
+        .craft-cta .craft-button {
+            background: transparent;
+            border: 1px solid #e2c99f;
+        }
+
+        .craft-cta .craft-button:hover {
+            background: #e2c99f;
+            color: #29251f;
+        }
+
+        /* FOOTER */
+
+        .craft-footer {
+            background: #171613;
+            color: #eee9df;
+            padding: 65px 8% 25px;
+        }
+
+        .craft-footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 45px;
+            padding-bottom: 50px;
+        }
+
+        .craft-footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .craft-footer-brand span {
+            color: #c6a875;
+        }
+
+        .craft-footer p {
+            color: #aaa398;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .craft-footer h4 {
+            color: #c6a875;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .craft-footer a {
+            display: block;
+            color: #c9c1b5;
+            font-size: 11px;
+            margin-bottom: 14px;
+            transition: 0.3s;
+        }
+
+        .craft-footer a:hover {
+            color: #c6a875;
+        }
+
+        .craft-footer-bottom {
+            border-top: 1px solid #39352e;
+            padding-top: 22px;
+            text-align: center;
+            color: #aaa398;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+            .craft-artistry,
+            .craft-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .craft-artistry-image {
+                min-height: 400px;
+            }
+
+            .craft-process-grid,
+            .craft-materials-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .craft-values-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .craft-footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .craft-header {
+                height: 72px;
+                padding: 0 18px;
+            }
+
+            .craft-logo {
+                font-size: 21px;
+                letter-spacing: 2px;
+            }
+
+            .craft-logo small {
+                font-size: 7px;
+            }
+
+            .craft-header-links {
+                gap: 12px;
+                font-size: 9px;
+            }
+
+            .craft-header-links a:first-child {
+                display: none;
+            }
+
+            .craft-navigation {
+                top: 72px;
+                height: calc(100vh - 72px);
+            }
+
+            .craft-overlay {
+                inset: 72px 0 0;
+            }
+
+            .craft-hero {
+                min-height: 570px;
+            }
+
+            .craft-intro,
+            .craft-process,
+            .craft-materials,
+            .craft-values {
+                padding: 75px 7%;
+            }
+
+            .craft-artistry-content {
+                padding: 65px 8%;
+            }
+
+            .craft-process-grid,
+            .craft-materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .craft-process-card img,
+            .craft-material-card img {
+                height: 280px;
+            }
+
+            .craft-detail {
+                padding: 75px 7%;
+                gap: 35px;
+            }
+
+            .craft-detail-image img {
+                height: 380px;
+            }
+
+            .craft-footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="craft-announcement">
+        The Art of Italian Fine Jewellery
+    </div>
+
+    <!-- HEADER -->
+
+    <header class="craft-header">
+
+        <button class="craft-menu-button"
+                id="craftMenuButton"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.html" class="craft-logo">
+            AURELIA <span>NOOR</span>
+            <small>ITALIAN FINE JEWELLERY</small>
+        </a>
+
+        <div class="craft-header-links">
+            <a href="signin.html">Sign In</a>
+            <a href="cart.html">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- VERTICAL NAVIGATION -->
+
+    <nav class="craft-navigation" id="craftNavigation">
+
+        <p>EXPLORE AURELIA NOOR</p>
+
+        <a href="index.html">Home</a>
+        <a href="jewellery.html">Jewellery</a>
+        <a href="rings.html">Rings</a>
+        <a href="necklaces.html">Necklaces</a>
+        <a href="earrings.html">Earrings</a>
+        <a href="bracelets.html">Bracelets</a>
+        <a href="exclusive.html">Exclusive</a>
+        <a href="craftsmanship.html">Craftsmanship</a>
+
+    </nav>
+
+    <div class="craft-overlay" id="craftOverlay"></div>
+
+    <main>
+
+        <!-- SECTION 1: HERO -->
+
+        <section class="craft-hero">
+
+            <div class="craft-hero-content">
+
+                <div class="craft-eyebrow">
+                    The Art Behind Every Creation
+                </div>
+
+                <h1>Crafted With<br>Italian Soul</h1>
+
+                <p>
+                    Where timeless Italian artistry meets exceptional
+                    craftsmanship. Every Aurelia Noor creation is a
+                    celebration of beauty, precision and individuality.
+                </p>
+
+                <a href="#craft-introduction" class="craft-button">
+                    Discover Our Craft
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2: INTRODUCTION -->
+
+        <section class="craft-intro" id="craft-introduction">
+
+            <div class="craft-intro-inner">
+
+                <div class="craft-eyebrow">
+                    Our Philosophy
+                </div>
+
+                <h2 class="craft-heading">
+                    More Than Jewellery.<br>
+                    A Work of Art.
+                </h2>
+
+                <p class="craft-description">
+                    At Aurelia Noor, craftsmanship is not simply a process.
+                    It is a philosophy rooted in passion, patience and
+                    dedication. Inspired by the artistic heritage of Italy,
+                    we believe that every piece of fine jewellery should
+                    carry a story of its own.
+                    <br><br>
+                    From the first design sketch to the final polished
+                    detail, each creation reflects our commitment to
+                    timeless elegance and extraordinary quality.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 3: ITALIAN ARTISTRY -->
+
+        <section class="craft-artistry">
+
+            <div class="craft-artistry-image"></div>
+
+            <div class="craft-artistry-content">
+
+                <div class="craft-eyebrow">
+                    Inspired by Italy
+                </div>
+
+                <h2 class="craft-heading">
+                    The Beauty of<br>Italian Artistry
+                </h2>
+
+                <p class="craft-description">
+                    Italy has long been celebrated for its artistic
+                    excellence, architecture and exceptional design.
+                    This rich heritage inspires our approach to fine
+                    jewellery.
+                    <br><br>
+                    We bring together traditional artistic influences
+                    and contemporary design to create pieces that feel
+                    effortlessly elegant and beautifully individual.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 4: CRAFTSMANSHIP PROCESS -->
+
+        <section class="craft-process">
+
+            <div class="craft-process-intro">
+
+                <div class="craft-eyebrow">
+                    From Vision to Creation
+                </div>
+
+                <h2 class="craft-heading">
+                    The Art of Making
+                </h2>
+
+                <p class="craft-description">
+                    Every creation passes through a thoughtful journey.
+                    Each stage demands creativity, attention and a
+                    dedication to excellence.
+                </p>
+
+            </div>
+
+            <div class="craft-process-grid">
+
+                <div class="craft-process-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1583937443351-f2f669fbe2cf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Jewellery design and sketching">
+
+                    <span class="craft-number">01 — DESIGN</span>
+
+                    <h3>A Vision Takes Shape</h3>
+
+                    <p>
+                        Every masterpiece begins with an idea.
+                        Thoughtful design brings together proportion,
+                        inspiration and individuality.
+                    </p>
+
+                </div>
+
+                <div class="craft-process-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1605821628253-8120cd950c03?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Fine jewellery craftsmanship">
+
+                    <span class="craft-number">02 — CRAFT</span>
+
+                    <h3>Made With Precision</h3>
+
+                    <p>
+                        Careful workmanship transforms each design
+                        into a beautiful creation, with attention
+                        given to every element.
+                    </p>
+
+                </div>
+
+                <div class="craft-process-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85"
+                        alt="Finished luxury jewellery">
+
+                    <span class="craft-number">03 — FINISH</span>
+
+                    <h3>Perfected to Last</h3>
+
+                    <p>
+                        The finishing process brings out the beauty
+                        of each piece, creating a refined expression
+                        of timeless elegance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 5: MATERIALS -->
+
+        <section class="craft-materials">
+
+            <div class="craft-materials-intro">
+
+                <div class="craft-eyebrow">
+                    The Finest Elements
+                </div>
+
+                <h2 class="craft-heading">
+                    Beauty in Every Material
+                </h2>
+
+                <p class="craft-description">
+                    The character of fine jewellery begins with the
+                    materials chosen to create it. We celebrate the
+                    beauty of precious metals and captivating gemstones.
+                </p>
+
+            </div>
+
+            <div class="craft-materials-grid">
+
+                <div class="craft-material-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1624365168056-daf44387e2ae?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Gold fine jewellery">
+
+                    <h3>Precious Gold</h3>
+
+                    <p>
+                        A timeless expression of warmth, richness
+                        and enduring elegance.
+                    </p>
+
+                </div>
+
+                <div class="craft-material-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1613843351058-1dd06fda7c02?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Elegant diamond jewellery">
+
+                    <h3>Brilliant Gemstones</h3>
+
+                    <p>
+                        Beautiful stones selected for their
+                        captivating character and natural appeal.
+                    </p>
+
+                </div>
+
+                <div class="craft-material-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85"
+                        alt="Fine jewellery details">
+
+                    <h3>Exceptional Details</h3>
+
+                    <p>
+                        Thoughtful combinations of texture,
+                        shape and finish create a distinctive look.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 6: ATTENTION TO DETAIL -->
+
+        <section class="craft-detail">
+
+            <div class="craft-detail-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=1200&q=85"
+                    alt="Close-up of elegant fine jewellery">
+
+            </div>
+
+            <div class="craft-detail-content">
+
+                <div class="craft-eyebrow">
+                    The Difference Is in the Details
+                </div>
+
+                <h2 class="craft-heading">
+                    Excellence in<br>Every Detail
+                </h2>
+
+                <p class="craft-description">
+                    True luxury is often found in the details that
+                    make a creation exceptional. The balance of each
+                    form, the harmony of its materials and the care
+                    behind its finish all contribute to its character.
+                    <br><br>
+                    We believe that beauty should be experienced
+                    not only at first glance, but in every detail.
+                </p>
+
+                <div class="craft-detail-points">
+
+                    <div>
+                        <i class="fa-solid fa-gem"></i>
+                        Thoughtful Material Selection
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-star"></i>
+                        Refined Design Aesthetics
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-hand-sparkles"></i>
+                        Meticulous Finishing
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 7: OUR VALUES -->
+
+        <section class="craft-values">
+
+            <div class="craft-eyebrow">
+                What Defines Us
+            </div>
+
+            <h2 class="craft-heading">
+                Our Promise of Excellence
+            </h2>
+
+            <div class="craft-values-grid">
+
+                <div class="craft-value-item">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <h3>Passion</h3>
+
+                    <p>
+                        Every creation begins with a genuine
+                        appreciation for beauty, creativity
+                        and the art of jewellery.
+                    </p>
+
+                </div>
+
+                <div class="craft-value-item">
+
+                    <i class="fa-solid fa-gem"></i>
+
+                    <h3>Quality</h3>
+
+                    <p>
+                        We celebrate thoughtful design,
+                        carefully selected materials and
+                        attention to every detail.
+                    </p>
+
+                </div>
+
+                <div class="craft-value-item">
+
+                    <i class="fa-solid fa-infinity"></i>
+
+                    <h3>Timelessness</h3>
+
+                    <p>
+                        Our philosophy is to create jewellery
+                        inspired by enduring beauty rather
+                        than passing trends.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 8: FINAL CTA -->
+
+        <section class="craft-cta">
+
+            <div class="craft-eyebrow">
+                Discover the Aurelia Noor World
+            </div>
+
+            <h2 class="craft-heading">
+                Wear a Story.<br>Treasure a Legacy.
+            </h2>
+
+            <p>
+                Explore creations inspired by artistry,
+                elegance and individuality.
+            </p>
+
+            <a href="jewellery.html" class="craft-button">
+                Explore Jewellery
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="craft-footer">
+
+        <div class="craft-footer-grid">
+
+            <div>
+
+                <div class="craft-footer-brand">
+                    AURELIA <span>NOOR</span>
+                </div>
+
+                <p>
+                    An expression of Italian-inspired artistry,
+                    timeless elegance and the beauty of fine jewellery.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>EXPLORE</h4>
+
+                <a href="index.html">Home</a>
+                <a href="jewellery.html">Jewellery</a>
+                <a href="exclusive.html">Exclusive</a>
+                <a href="craftsmanship.html">Craftsmanship</a>
+
+            </div>
+
+            <div>
+
+                <h4>CUSTOMER CARE</h4>
+
+                <a href="signin.html">My Account</a>
+                <a href="cart.html">Shopping Bag</a>
+                <a href="index.html">Contact Us</a>
+
+            </div>
+
+            <div>
+
+                <h4>FOLLOW US</h4>
+
+                <a href="https://www.instagram.com/" target="_blank">
+                    Instagram
+                </a>
+
+                <a href="https://www.facebook.com/" target="_blank">
+                    Facebook
+                </a>
+
+                <a href="https://www.pinterest.com/" target="_blank">
+                    Pinterest
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="craft-footer-bottom">
+            © 2026 AURELIA NOOR. ALL RIGHTS RESERVED.
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const craftMenuButton =
+            document.getElementById("craftMenuButton");
+
+        const craftNavigation =
+            document.getElementById("craftNavigation");
+
+        const craftOverlay =
+            document.getElementById("craftOverlay");
+
+
+        craftMenuButton.addEventListener("click", function () {
+
+            craftNavigation.classList.toggle("active");
+
+            craftOverlay.classList.toggle("active");
+
+            const isOpen =
+                craftNavigation.classList.contains("active");
+
+            craftMenuButton.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+            craftMenuButton.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+
+        craftOverlay.addEventListener("click", function () {
+
+            craftNavigation.classList.remove("active");
+
+            craftOverlay.classList.remove("active");
+
+            craftMenuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            craftMenuButton.innerHTML =
+                '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+
+        document.querySelectorAll(
+            ".craft-navigation a"
+        ).forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                craftNavigation.classList.remove("active");
+
+                craftOverlay.classList.remove("active");
+
+                craftMenuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                craftMenuButton.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shipping & Delivery | Aurelia Noor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f5ef;
+    color: #25221e;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+.shipping-page {
+    width: 100%;
+}
+
+.shipping-page a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ANNOUNCEMENT */
+
+.shipping-announcement {
+    background: #171613;
+    color: #e6d5b6;
+    text-align: center;
+    padding: 11px 15px;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* HEADER */
+
+.shipping-header {
+    height: 88px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8f5ef;
+    border-bottom: 1px solid #e5dfd4;
+    position: relative;
+    z-index: 20;
+}
+
+.shipping-menu-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: 38px;
+}
+
+.shipping-menu-button span {
+    display: block;
+    height: 1px;
+    width: 27px;
+    background: #29251f;
+    margin: 7px 0;
+    transition: .3s;
+}
+
+.shipping-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 33px;
+    letter-spacing: 5px;
+    color: #25221e;
+    white-space: nowrap;
+}
+
+.shipping-header-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* VERTICAL NAVIGATION */
+
+.shipping-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.42);
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+}
+
+.shipping-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.shipping-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    max-width: 85%;
+    height: 100vh;
+    background: #f6f1e8;
+    z-index: 40;
+    padding: 35px 32px;
+    transform: translateX(-100%);
+    transition: transform .45s ease;
+    overflow-y: auto;
+}
+
+.shipping-navigation.active {
+    transform: translateX(0);
+}
+
+.shipping-nav-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #d9cfbd;
+}
+
+.shipping-nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.shipping-close {
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.shipping-nav-links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+}
+
+.shipping-nav-links a {
+    padding: 15px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    border-bottom: 1px solid #e4dccf;
+    transition: .3s;
+}
+
+.shipping-nav-links a:hover {
+    color: #a98750;
+    padding-left: 8px;
+}
+
+.shipping-nav-note {
+    margin-top: 35px;
+    color: #8c806f;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+/* COMMON */
+
+.shipping-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a48658;
+    text-transform: uppercase;
+}
+
+.shipping-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.08;
+}
+
+.shipping-body {
+    font-size: 12px;
+    line-height: 2.1;
+    color: #777066;
+    font-weight: 300;
+}
+
+.shipping-gold-line {
+    width: 48px;
+    height: 1px;
+    background: #b69768;
+    margin: 25px 0;
+}
+
+/* HERO */
+
+.shipping-hero {
+    min-height: 610px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(rgba(20,18,15,.35), rgba(20,18,15,.53)),
+        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=85')
+        center/cover no-repeat;
+    padding: 80px 20px;
+}
+
+.shipping-hero-content {
+    max-width: 750px;
+    animation: shippingFadeUp 1.2s ease both;
+}
+
+.shipping-hero .shipping-eyebrow {
+    color: #e8d2a8;
+}
+
+.shipping-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 8vw, 100px);
+    font-weight: 400;
+    line-height: 1;
+    margin: 25px 0;
+}
+
+.shipping-hero p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 2.2;
+    color: #eee7dd;
+}
+
+.shipping-hero-button {
+    display: inline-block;
+    margin-top: 35px;
+    border: 1px solid #e5d2ae;
+    padding: 15px 35px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.shipping-hero-button:hover {
+    background: #e5d2ae;
+    color: #171613;
+}
+
+/* INTRODUCTION */
+
+.shipping-intro {
+    text-align: center;
+    padding: 110px 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.shipping-intro h2 {
+    margin: 22px 0;
+}
+
+.shipping-intro p {
+    max-width: 650px;
+    margin: auto;
+}
+
+/* DELIVERY JOURNEY */
+
+.shipping-journey {
+    padding: 95px 8%;
+    background: #eee9df;
+}
+
+.shipping-journey-heading {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.shipping-journey-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.shipping-journey-card {
+    text-align: center;
+    padding: 25px 15px;
+    border-right: 1px solid #d7cbb8;
+}
+
+.shipping-journey-card:last-child {
+    border-right: none;
+}
+
+.shipping-step-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    color: #b39568;
+}
+
+.shipping-journey-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.shipping-journey-card p {
+    font-size: 11px;
+    line-height: 2;
+    color: #81796e;
+}
+
+/* SHIPPING DETAILS */
+
+.shipping-details {
+    background: #1d1b18;
+    color: white;
+    padding: 105px 9%;
+}
+
+.shipping-details-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.shipping-details-heading h2 {
+    color: #f6f0e5;
+    margin-top: 20px;
+}
+
+.shipping-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.shipping-detail-card {
+    padding: 35px 25px;
+    border-top: 1px solid #76664d;
+    background: rgba(255,255,255,.025);
+}
+
+.shipping-detail-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 37px;
+    color: #c3a779;
+}
+
+.shipping-detail-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.shipping-detail-card p {
+    color: #b8b0a3;
+    font-size: 11px;
+    line-height: 2.1;
+}
+
+/* PACKAGING INTRO */
+
+.shipping-packaging-intro {
+    padding: 105px 8% 45px;
+    text-align: center;
+}
+
+.shipping-packaging-intro h2 {
+    margin: 20px 0;
+}
+
+/* AURELIA NOOR PACKAGING */
+
+.an-packaging {
+    padding: 35px 8% 110px;
+    background: #f8f5ef;
+}
+
+.an-packaging-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.an-packaging-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 60px);
+    margin: 15px 0;
+}
+
+.an-packaging-heading p {
+    color: #81796e;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.an-packaging-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.an-packaging-card {
+    background: #eee9df;
+    overflow: hidden;
+    animation: anCardReveal .9s ease both;
+}
+
+.an-packaging-card:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.an-packaging-card:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.an-packaging-card:nth-child(4) {
+    animation-delay: .45s;
+}
+
+.an-packaging-image {
+    position: relative;
+    height: 390px;
+    overflow: hidden;
+    background: #ded5c7;
+}
+
+.an-packaging-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1s ease;
+    animation: anImageFloat 6s ease-in-out infinite;
+}
+
+.an-packaging-card:hover .an-packaging-image img {
+    transform: scale(1.07);
+}
+
+.an-brand-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 30px;
+    text-align: center;
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    letter-spacing: 6px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.65);
+    pointer-events: none;
+}
+
+.an-packaging-info {
+    text-align: center;
+    padding: 28px 20px 32px;
+}
+
+.an-packaging-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.an-packaging-info p {
+    color: #81796e;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.an-packaging-closing {
+    text-align: center;
+    max-width: 650px;
+    margin: 55px auto 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    line-height: 1.5;
+    color: #88724f;
+}
+
+@keyframes anCardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes anImageFloat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.025);
+    }
+}
+
+/* INTERNATIONAL */
+
+.shipping-international {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 570px;
+    background: #e9e2d6;
+}
+
+.shipping-international-image {
+    min-height: 450px;
+    background:
+        url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85')
+        center/cover no-repeat;
+}
+
+.shipping-international-content {
+    padding: 80px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.shipping-international-content h2 {
+    margin: 20px 0;
+}
+
+.shipping-international-content p {
+    font-size: 11px;
+    line-height: 2.1;
+    color: #746d62;
+}
+
+/* TRACKING */
+
+.shipping-tracking {
+    padding: 105px 20px;
+    text-align: center;
+    background: #f0ece4;
+}
+
+.shipping-tracking h2 {
+    margin: 20px 0;
+}
+
+.shipping-tracking p {
+    max-width: 600px;
+    margin: auto;
+}
+
+/* FAQ */
+
+.shipping-faq {
+    padding: 110px 8%;
+    background: #f8f5ef;
+}
+
+.shipping-faq-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.shipping-faq-list {
+    max-width: 850px;
+    margin: auto;
+}
+
+.shipping-faq-item {
+    border-bottom: 1px solid #d9d1c4;
+}
+
+.shipping-faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    color: #29251f;
+}
+
+.shipping-faq-icon {
+    color: #a78a5d;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+}
+
+.shipping-faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease;
+}
+
+.shipping-faq-answer p {
+    color: #777066;
+    font-size: 11px;
+    line-height: 2.1;
+    padding: 0 35px 24px 0;
+}
+
+.shipping-faq-item.active .shipping-faq-answer {
+    max-height: 250px;
+}
+
+.shipping-faq-item.active .shipping-faq-icon {
+    transform: rotate(45deg);
+}
+
+/* FINAL BANNER */
+
+.shipping-final {
+    min-height: 470px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+    background:
+        linear-gradient(rgba(20,18,15,.45), rgba(20,18,15,.55)),
+        url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=85')
+        center/cover no-repeat;
+}
+
+.shipping-final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.shipping-final p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+.shipping-footer {
+    background: #171613;
+    color: #e9e1d4;
+    padding: 75px 8% 25px;
+}
+
+.shipping-footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 55px;
+}
+
+.shipping-footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.shipping-footer-about {
+    color: #aaa195;
+    font-size: 10px;
+    line-height: 2.2;
+    max-width: 280px;
+}
+
+.shipping-footer-column h4 {
+    color: #c5a779;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.shipping-footer-column a {
+    display: block;
+    color: #aaa195;
+    font-size: 10px;
+    margin-bottom: 15px;
+    transition: .3s;
+}
+
+.shipping-footer-column a:hover {
+    color: white;
+}
+
+.shipping-footer-bottom {
+    border-top: 1px solid #39342b;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #8d867b;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+@keyframes shippingFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .shipping-journey-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shipping-journey-card:nth-child(2) {
+        border-right: none;
+    }
+
+    .shipping-details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shipping-footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shipping-international-content {
+        padding: 60px 8%;
+    }
+}
+
+@media (max-width: 600px) {
+    .shipping-header {
+        height: 72px;
+        padding: 0 5%;
+    }
+
+    .shipping-logo {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .shipping-header-links {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .shipping-header-links a:first-child {
+        display: none;
+    }
+
+    .shipping-hero {
+        min-height: 500px;
+    }
+
+    .shipping-intro,
+    .shipping-tracking {
+        padding: 75px 22px;
+    }
+
+    .shipping-journey,
+    .shipping-details,
+    .shipping-faq {
+        padding: 75px 6%;
+    }
+
+    .shipping-journey-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shipping-journey-card {
+        border-right: none;
+        border-bottom: 1px solid #d7cbb8;
+    }
+
+    .shipping-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .an-packaging {
+        padding: 25px 6% 75px;
+    }
+
+    .an-packaging-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .an-packaging-image {
+        height: 340px;
+    }
+
+    .shipping-international {
+        grid-template-columns: 1fr;
+    }
+
+    .shipping-international-image {
+        min-height: 350px;
+    }
+
+    .shipping-international-content {
+        padding: 65px 8%;
+    }
+
+    .shipping-footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .shipping-footer-brand {
+        font-size: 27px;
+    }
+
+    .shipping-footer-bottom {
+        flex-direction: column;
+    }
+
+    .shipping-navigation {
+        padding: 28px 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shipping-page *,
+    .shipping-page *::before,
+    .shipping-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="shipping-page">
+
+    <!-- ANNOUNCEMENT -->
+    <div class="shipping-announcement">
+        AURELIA NOOR — THE ART OF GIVING
+    </div>
+
+    <!-- HEADER -->
+    <header class="shipping-header">
+
+        <button class="shipping-menu-button"
+                id="shippingMenuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="index.html" class="shipping-logo">
+            AURELIA NOOR
+        </a>
+
+        <div class="shipping-header-links">
+            <a href="signin.html">ACCOUNT</a>
+            <a href="cart.html">BAG</a>
+        </div>
+
+    </header>
+
+    <!-- VERTICAL NAVIGATION -->
+    <div class="shipping-overlay" id="shippingOverlay"></div>
+
+    <nav class="shipping-navigation" id="shippingNavigation">
+
+        <div class="shipping-nav-top">
+            <div class="shipping-nav-brand">AURELIA NOOR</div>
+            <button class="shipping-close"
+                    id="shippingClose"
+                    aria-label="Close navigation">&times;</button>
+        </div>
+
+        <div class="shipping-nav-links">
+            <a href="index.html">Home</a>
+            <a href="jewellery.html">Jewellery</a>
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+            <a href="exclusive.html">Exclusive</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+        </div>
+
+        <p class="shipping-nav-note">
+            ITALIAN ELEGANCE<br>
+            TIMELESS CRAFTSMANSHIP
+        </p>
+
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="shipping-hero">
+
+        <div class="shipping-hero-content">
+
+            <span class="shipping-eyebrow">
+                A JOURNEY OF ELEGANCE
+            </span>
+
+            <h1>
+                Delivered<br>With Grace
+            </h1>
+
+            <p>
+                Every Aurelia Noor creation deserves a journey
+                as exceptional as the piece itself.
+            </p>
+
+            <a href="#shipping-journey"
+               class="shipping-hero-button">
+                DISCOVER OUR DELIVERY EXPERIENCE
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 2: INTRODUCTION -->
+    <section class="shipping-intro">
+
+        <span class="shipping-eyebrow">
+            THE AURELIA NOOR EXPERIENCE
+        </span>
+
+        <h2 class="shipping-heading">
+            A Beautiful Experience,<br>
+            From Our Hands to Yours
+        </h2>
+
+        <div class="shipping-gold-line" style="margin-left:auto;margin-right:auto;"></div>
+
+        <p class="shipping-body">
+            At Aurelia Noor, the experience of receiving your jewellery
+            is just as meaningful as wearing it. Each creation is carefully
+            prepared, thoughtfully presented and handled with attention
+            to detail, ensuring a memorable experience from the moment
+            your order leaves us.
+        </p>
+
+    </section>
+
+    <!-- SECTION 3: DELIVERY JOURNEY -->
+    <section class="shipping-journey" id="shipping-journey">
+
+        <div class="shipping-journey-heading">
+
+            <span class="shipping-eyebrow">
+                FROM ORDER TO ARRIVAL
+            </span>
+
+            <h2 class="shipping-heading">
+                The Journey of Your Creation
+            </h2>
+
+        </div>
+
+        <div class="shipping-journey-grid">
+
+            <div class="shipping-journey-card">
+                <div class="shipping-step-number">01</div>
+                <h3>Order Received</h3>
+                <p>
+                    Your order is received and carefully reviewed
+                    by our team before preparation begins.
+                </p>
+            </div>
+
+            <div class="shipping-journey-card">
+                <div class="shipping-step-number">02</div>
+                <h3>Quality Inspection</h3>
+                <p>
+                    Each jewellery piece is checked for presentation
+                    and quality before being packed.
+                </p>
+            </div>
+
+            <div class="shipping-journey-card">
+                <div class="shipping-step-number">03</div>
+                <h3>Elegant Packaging</h3>
+                <p>
+                    Your creation is placed in our signature
+                    Aurelia Noor presentation packaging.
+                </p>
+            </div>
+
+            <div class="shipping-journey-card">
+                <div class="shipping-step-number">04</div>
+                <h3>Delivered to You</h3>
+                <p>
+                    Your carefully prepared parcel begins its
+                    journey to your chosen destination.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 4: SHIPPING DETAILS -->
+    <section class="shipping-details">
+
+        <div class="shipping-details-heading">
+
+            <span class="shipping-eyebrow">
+                A THOUGHTFUL DELIVERY
+            </span>
+
+            <h2 class="shipping-heading">
+                Every Detail Matters
+            </h2>
+
+        </div>
+
+        <div class="shipping-details-grid">
+
+            <div class="shipping-detail-card">
+                <div class="shipping-detail-number">01</div>
+                <h3>Order Processing</h3>
+                <p>
+                    Orders are reviewed and prepared with care.
+                    Processing times depend on product availability
+                    and any personalisation requested.
+                </p>
+            </div>
+
+            <div class="shipping-detail-card">
+                <div class="shipping-detail-number">02</div>
+                <h3>Secure Delivery</h3>
+                <p>
+                    We aim to ensure that every parcel is handled
+                    carefully throughout its journey to your
+                    delivery address.
+                </p>
+            </div>
+
+            <div class="shipping-detail-card">
+                <div class="shipping-detail-number">03</div>
+                <h3>Delivery Updates</h3>
+                <p>
+                    Where tracking is available, delivery updates
+                    can help you follow your parcel as it makes
+                    its way to you.
+                </p>
+            </div>
+
+            <div class="shipping-detail-card">
+                <div class="shipping-detail-number">04</div>
+                <h3>Careful Handling</h3>
+                <p>
+                    Our packaging approach is designed to protect
+                    your jewellery and preserve its presentation
+                    during transit.
+                </p>
+            </div>
+
+            <div class="shipping-detail-card">
+                <div class="shipping-detail-number">05</div>
+                <h3>Delivery Address</h3>
+                <p>
+                    Please ensure your delivery details are correct
+                    when placing your order to help avoid delays.
+                </p>
+            </div>
+
+            <div class="shipping-detail-card">
+                <div class="shipping-detail-number">06</div>
+                <h3>Customer Assistance</h3>
+                <p>
+                    Our customer care team can assist with
+                    shipping-related enquiries and order updates.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 5: PACKAGING INTRODUCTION -->
+    <section class="shipping-packaging-intro">
+
+        <span class="shipping-eyebrow">
+            THE ART OF PRESENTATION
+        </span>
+
+        <h2 class="shipping-heading">
+            Unwrap Something Extraordinary
+        </h2>
+
+        <p class="shipping-body">
+            A moment of anticipation. A touch of elegance.
+            A presentation created to make every Aurelia Noor
+            delivery feel special.
+        </p>
+
+    </section>
+
+    <!-- SECTION 6: AURELIA NOOR PACKAGING -->
+    <section class="an-packaging">
+
+        <div class="an-packaging-heading">
+
+            <span class="shipping-eyebrow">
+                SIGNATURE AURELIA NOOR PACKAGING
+            </span>
+
+            <h2>
+                Beauty in Every Detail
+            </h2>
+
+            <p>
+                Thoughtfully presented, beautifully wrapped
+                and prepared with care.
+            </p>
+
+        </div>
+
+        <div class="an-packaging-grid">
+
+            <!-- PACKAGING IMAGE 1 -->
+            <div class="an-packaging-card">
+
+                <div class="an-packaging-image">
+                    <img
+                        src="images/aurelia-noor-01-gift-box.jpg"
+                        alt="Aurelia Noor luxury jewellery gift box"
+                        loading="lazy">
+
+                    <div class="an-brand-name">
+                        AURELIA NOOR
+                    </div>
+                </div>
+
+                <div class="an-packaging-info">
+                    <h3>The Signature Box</h3>
+                    <p>
+                        An elegant presentation box designed
+                        to introduce your treasured creation.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- PACKAGING IMAGE 2 -->
+            <div class="an-packaging-card">
+
+                <div class="an-packaging-image">
+                    <img
+                        src="images/aurelia-noor-02-open-jewellery-box.jpg"
+                        alt="Open Aurelia Noor jewellery presentation box"
+                        loading="lazy">
+
+                    <div class="an-brand-name">
+                        AURELIA NOOR
+                    </div>
+                </div>
+
+                <div class="an-packaging-info">
+                    <h3>A Precious Reveal</h3>
+                    <p>
+                        A beautiful unboxing moment that
+                        celebrates the jewellery inside.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- PACKAGING IMAGE 3 -->
+            <div class="an-packaging-card">
+
+                <div class="an-packaging-image">
+                    <img
+                        src="images/aurelia-noor-03-shopping-bag.jpg"
+                        alt="Aurelia Noor luxury shopping bag"
+                        loading="lazy">
+
+                    <div class="an-brand-name">
+                        AURELIA NOOR
+                    </div>
+                </div>
+
+                <div class="an-packaging-info">
+                    <h3>The Elegant Carry</h3>
+                    <p>
+                        A refined shopping bag that carries
+                        the identity of our house.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- PACKAGING IMAGE 4 -->
+            <div class="an-packaging-card">
+
+                <div class="an-packaging-image">
+                    <img
+                        src="images/aurelia-noor-04-ribbon-gift-box.jpg"
+                        alt="Aurelia Noor ribbon-wrapped luxury gift box"
+                        loading="lazy">
+
+                    <div class="an-brand-name">
+                        AURELIA NOOR
+                    </div>
+                </div>
+
+                <div class="an-packaging-info">
+                    <h3>Wrapped With Love</h3>
+                    <p>
+                        The finishing touch that makes
+                        every gift feel unforgettable.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="an-packaging-closing">
+            "Luxury is not only what you receive.
+            It is how every detail makes you feel."
+        </div>
+
+    </section>
+
+    <!-- SECTION 7: INTERNATIONAL DELIVERY -->
+    <section class="shipping-international">
+
+        <div class="shipping-international-image"></div>
+
+        <div class="shipping-international-content">
+
+            <span class="shipping-eyebrow">
+                BEYOND BORDERS
+            </span>
+
+            <h2 class="shipping-heading">
+                Elegance Knows<br>No Boundaries
+            </h2>
+
+            <div class="shipping-gold-line"></div>
+
+            <p>
+                Every destination deserves the same thoughtful
+                attention. International delivery availability,
+                charges, estimated delivery periods and customs
+                requirements may vary depending on the destination.
+            </p>
+
+            <br>
+
+            <p>
+                For information about delivery to your location,
+                please contact our customer care team before placing
+                your order.
+            </p>
+
+            <br>
+
+            <a href="contact.html"
+               style="font-size:10px;letter-spacing:2px;color:#92764b;">
+                CONTACT CUSTOMER CARE →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 8: TRACKING -->
+    <section class="shipping-tracking">
+
+        <span class="shipping-eyebrow">
+            YOUR ORDER, YOUR PEACE OF MIND
+        </span>
+
+        <h2 class="shipping-heading">
+            Stay Connected to Your Delivery
+        </h2>
+
+        <div class="shipping-gold-line" style="margin-left:auto;margin-right:auto;"></div>
+
+        <p class="shipping-body">
+            When tracking is available, you can use the details
+            shared with your order confirmation or dispatch
+            notification to follow your delivery. If you need
+            assistance, our team is here to help.
+        </p>
+
+    </section>
+
+    <!-- SECTION 9: FAQ -->
+    <section class="shipping-faq">
+
+        <div class="shipping-faq-heading">
+
+            <span class="shipping-eyebrow">
+                CUSTOMER CARE
+            </span>
+
+            <h2 class="shipping-heading">
+                Frequently Asked Questions
+            </h2>
+
+        </div>
+
+        <div class="shipping-faq-list">
+
+            <div class="shipping-faq-item">
+
+                <button class="shipping-faq-question">
+                    How long does order processing take?
+                    <span class="shipping-faq-icon">+</span>
+                </button>
+
+                <div class="shipping-faq-answer">
+                    <p>
+                        Processing times depend on product availability,
+                        order volume and personalisation requirements.
+                        Please refer to the delivery information shown
+                        at checkout or contact our team for assistance.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="shipping-faq-item">
+
+                <button class="shipping-faq-question">
+                    Will I receive tracking information?
+                    <span class="shipping-faq-icon">+</span>
+                </button>
+
+                <div class="shipping-faq-answer">
+                    <p>
+                        Where tracking is supported, dispatch details
+                        and tracking information will be shared through
+                        the contact details provided with your order.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="shipping-faq-item">
+
+                <button class="shipping-faq-question">
+                    Do you offer international delivery?
+                    <span class="shipping-faq-icon">+</span>
+                </button>
+
+                <div class="shipping-faq-answer">
+                    <p>
+                        International delivery availability depends
+                        on the destination. Please contact customer
+                        care to confirm whether delivery is available
+                        to your location.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="shipping-faq-item">
+
+                <button class="shipping-faq-question">
+                    What happens if my parcel is delayed?
+                    <span class="shipping-faq-icon">+</span>
+                </button>
+
+                <div class="shipping-faq-answer">
+                    <p>
+                        If your parcel appears delayed, please contact
+                        our customer care team with your order details
+                        so that we can assist you.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="shipping-faq-item">
+
+                <button class="shipping-faq-question">
+                    Can I change my delivery address?
+                    <span class="shipping-faq-icon">+</span>
+                </button>
+
+                <div class="shipping-faq-answer">
+                    <p>
+                        Please contact us as soon as possible if you
+                        need to update your address. Changes may not
+                        be possible after an order has been dispatched.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 10: FINAL BANNER -->
+    <section class="shipping-final">
+
+        <div>
+
+            <span class="shipping-eyebrow" style="color:#e4cda5;">
+                AURELIA NOOR
+            </span>
+
+            <h2>
+                A Gift Worth Remembering
+            </h2>
+
+            <p>
+                BEAUTIFULLY CREATED. THOUGHTFULLY DELIVERED.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="shipping-footer">
+
+        <div class="shipping-footer-top">
+
+            <div>
+
+                <div class="shipping-footer-brand">
+                    AURELIA NOOR
+                </div>
+
+                <p class="shipping-footer-about">
+                    Discover the beauty of timeless jewellery,
+                    inspired by Italian artistry and created
+                    to celebrate life's most meaningful moments.
+                </p>
+
+            </div>
+
+            <div class="shipping-footer-column">
+
+                <h4>EXPLORE</h4>
+
+                <a href="index.html">Home</a>
+                <a href="jewellery.html">Jewellery</a>
+                <a href="exclusive.html">Exclusive</a>
+                <a href="craftsmanship.html">Craftsmanship</a>
+
+            </div>
+
+            <div class="shipping-footer-column">
+
+                <h4>ASSISTANCE</h4>
+
+                <a href="contact.html">Contact Us</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="cart.html">Shopping Bag</a>
+                <a href="signin.html">My Account</a>
+
+            </div>
+
+            <div class="shipping-footer-column">
+
+                <h4>COLLECTIONS</h4>
+
+                <a href="rings.html">Rings</a>
+                <a href="necklaces.html">Necklaces</a>
+                <a href="earrings.html">Earrings</a>
+                <a href="bracelets.html">Bracelets</a>
+
+            </div>
+
+        </div>
+
+        <div class="shipping-footer-bottom">
+
+            <span>© 2026 AURELIA NOOR. ALL RIGHTS RESERVED.</span>
+
+            <span>THE ART OF TIMELESS ELEGANCE</span>
+
+        </div>
+
+    </footer>
+
+</div>
+
+<script>
+
+/* VERTICAL NAVIGATION */
+
+const shippingMenuToggle =
+    document.getElementById("shippingMenuToggle");
+
+const shippingNavigation =
+    document.getElementById("shippingNavigation");
+
+const shippingOverlay =
+    document.getElementById("shippingOverlay");
+
+const shippingClose =
+    document.getElementById("shippingClose");
+
+function openShippingMenu() {
+    shippingNavigation.classList.add("active");
+    shippingOverlay.classList.add("active");
+    shippingMenuToggle.setAttribute("aria-expanded", "true");
+}
+
+function closeShippingMenu() {
+    shippingNavigation.classList.remove("active");
+    shippingOverlay.classList.remove("active");
+    shippingMenuToggle.setAttribute("aria-expanded", "false");
+}
+
+shippingMenuToggle.addEventListener("click", openShippingMenu);
+
+shippingClose.addEventListener("click", closeShippingMenu);
+
+shippingOverlay.addEventListener("click", closeShippingMenu);
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeShippingMenu();
+    }
+});
+
+/* CLOSE MENU AFTER CLICKING A NAVIGATION LINK */
+
+document.querySelectorAll(".shipping-nav-links a").forEach(function(link) {
+    link.addEventListener("click", closeShippingMenu);
+});
+
+/* FAQ ACCORDION */
+
+const shippingFaqItems =
+    document.querySelectorAll(".shipping-faq-item");
+
+shippingFaqItems.forEach(function(item) {
+
+    const question =
+        item.querySelector(".shipping-faq-question");
+
+    question.addEventListener("click", function() {
+
+        const wasActive = item.classList.contains("active");
+
+        shippingFaqItems.forEach(function(otherItem) {
+            otherItem.classList.remove("active");
+        });
+
+        if (!wasActive) {
+            item.classList.add("active");
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

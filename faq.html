@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Frequently Asked Questions | Aurelia Noor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --gold: #b69a65;
+    --dark: #171512;
+    --cream: #f8f6f1;
+    --text: #625b50;
+    --border: #e8e0d3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--dark);
+    background: white;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* SIDEBAR */
+
+.luxury-sidebar {
+    width: 235px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: var(--dark);
+    color: white;
+    padding: 38px 25px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #d7bd8b;
+    margin-bottom: 65px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+}
+
+.sidebar-nav a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d5d0c5;
+    transition: .3s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: #d7bd8b;
+    padding-left: 7px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #454038;
+    padding-top: 25px;
+}
+
+.sidebar-bottom a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* MAIN */
+
+.main-content {
+    margin-left: 235px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    background:
+    linear-gradient(rgba(20,17,13,.48), rgba(20,17,13,.55)),
+    url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: fadeUp 1.2s ease;
+}
+
+.hero span {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #e2c994;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 75px);
+    font-weight: 400;
+    margin: 22px 0;
+}
+
+.hero p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 2;
+    color: #eee8dd;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 85px 25px 70px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.intro .eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+.intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 400;
+    margin: 17px 0;
+}
+
+.intro p {
+    font-size: 11px;
+    line-height: 2.2;
+    color: var(--text);
+}
+
+/* FAQ SEARCH */
+
+.search-section {
+    background: var(--cream);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.search-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    max-width: 520px;
+    margin: auto;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+}
+
+.search-box input:focus {
+    border-color: var(--gold);
+}
+
+/* FAQ AREA */
+
+.faq-section {
+    max-width: 950px;
+    margin: auto;
+    padding: 75px 25px 95px;
+}
+
+.faq-category {
+    margin-bottom: 55px;
+}
+
+.category-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.category-icon {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.category-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 23px 5px;
+    background: none;
+    border: none;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--dark);
+}
+
+.faq-question:hover {
+    color: #9b7d4e;
+}
+
+.faq-symbol {
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 35px 23px 5px;
+    font-size: 11px;
+    line-height: 2.2;
+    color: var(--text);
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.faq-item.active .faq-symbol {
+    transform: rotate(45deg);
+}
+
+/* NO RESULTS */
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 40px 15px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* HELP BANNER */
+
+.help-banner {
+    background: #1b1915;
+    color: white;
+    padding: 85px 25px;
+    text-align: center;
+}
+
+.help-banner span {
+    color: #d7bd8b;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.help-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.help-banner p {
+    color: #d0c8b9;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.help-btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 15px 35px;
+    border: 1px solid var(--gold);
+    color: #e2c994;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.help-btn:hover {
+    background: var(--gold);
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: #171512;
+    color: #d5d0c5;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+footer h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #d7bd8b;
+    letter-spacing: 3px;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+footer p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+    color: #aaa397;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+
+    .luxury-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 22px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .hero {
+        min-height: 340px;
+    }
+
+    .intro h2 {
+        font-size: 34px;
+    }
+
+    .category-heading h2 {
+        font-size: 25px;
+    }
+
+    .faq-question {
+        font-size: 19px;
+    }
+
+    .help-banner h2 {
+        font-size: 36px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="luxury-sidebar">
+
+    <div class="logo">AURELIA NOOR</div>
+
+    <nav class="sidebar-nav">
+        <a href="index.html">Home</a>
+        <a href="jewellery.html">Jewellery</a>
+        <a href="exclusive.html">Exclusive</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="faq.html" class="active">FAQ</a>
+        <a href="account.html">My Account</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="cart.html">♡ Shopping Bag</a>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <span>AURELIA NOOR • CLIENT CARE</span>
+
+        <h1>Frequently Asked Questions</h1>
+
+        <p>
+            Everything you need to know about your Aurelia Noor experience,
+            from discovering a creation to caring for it.
+        </p>
+    </div>
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+    <div class="eyebrow">A LITTLE GUIDANCE</div>
+
+    <h2>We're Here to Make Things Simple</h2>
+
+    <p>
+        At Aurelia Noor, we believe exceptional service should accompany
+        every beautiful creation. Explore our frequently asked questions
+        to find helpful information about our jewellery, orders, payments,
+        delivery and after-purchase care.
+    </p>
+
+</section>
+
+<!-- SEARCH -->
+
+<section class="search-section">
+
+    <h2>How May We Help You?</h2>
+
+    <div class="search-box">
+        <input type="text"
+               id="faqSearch"
+               placeholder="Search your question...">
+    </div>
+
+</section>
+
+<!-- FAQ CONTENT -->
+
+<section class="faq-section" id="faqContainer">
+
+    <!-- JEWELLERY -->
+
+    <div class="faq-category">
+
+        <div class="category-heading">
+            <div class="category-icon">◇</div>
+            <h2>Jewellery & Products</h2>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                What materials are used in Aurelia Noor jewellery?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Please refer to the individual product description for
+                details about its materials, metal finish and gemstones.
+                Product specifications may vary by design.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Are the jewellery pieces suitable for everyday wear?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Wearability depends on the individual design and materials.
+                We recommend following the care instructions provided
+                for your particular jewellery piece.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How do I choose the correct ring size?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Check the ring size information provided on the relevant
+                product page. If you need assistance, contact our
+                client care team before placing your order.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Are product images an exact representation?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Our product images are intended to represent each design
+                as accurately as possible. Actual appearance may vary
+                slightly due to lighting, display settings and natural
+                gemstone characteristics.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ORDERS -->
+
+    <div class="faq-category">
+
+        <div class="category-heading">
+            <div class="category-icon">✧</div>
+            <h2>Orders & Payments</h2>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How can I place an order?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Browse our jewellery collection, select your preferred
+                creation, add it to your shopping bag and follow the
+                checkout instructions to place your order.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I modify or cancel my order?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Please contact our client care team as soon as possible
+                if you need to change or cancel an order. Requests
+                may depend on the order's processing and dispatch status.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Which payment methods are accepted?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Available payment methods will be displayed during
+                checkout. Please check the payment section before
+                completing your purchase.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How can I check my order status?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Use the order information or tracking details provided
+                in your order confirmation, where available. You can
+                also contact client care for assistance.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SHIPPING -->
+
+    <div class="faq-category">
+
+        <div class="category-heading">
+            <div class="category-icon">✦</div>
+            <h2>Shipping & Delivery</h2>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How long does delivery take?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Delivery estimates depend on your destination,
+                product availability and shipping method.
+                Refer to our Shipping page for further information.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Will I receive tracking information?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Tracking information can be provided once the order
+                has been dispatched, depending on the shipping
+                service used.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How is my jewellery packaged?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Jewellery is prepared with care and presented in
+                Aurelia Noor packaging, designed to offer an elegant
+                unboxing experience and protect your purchase.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RETURNS -->
+
+    <div class="faq-category">
+
+        <div class="category-heading">
+            <div class="category-icon">♡</div>
+            <h2>Returns & Exchanges</h2>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                What is your return policy?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Return eligibility and time limits are subject to
+                the applicable Aurelia Noor return policy.
+                Please visit our Returns & Exchanges page for details.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I exchange a jewellery piece?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Eligible jewellery may be exchanged subject to
+                product inspection, availability and the applicable
+                exchange conditions.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How long does a refund take?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Refunds are initiated after an eligible return has
+                been received, inspected and approved. The time
+                taken for the amount to appear may depend on
+                your payment provider.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CARE -->
+
+    <div class="faq-category">
+
+        <div class="category-heading">
+            <div class="category-icon">❖</div>
+            <h2>Jewellery Care</h2>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How should I care for my jewellery?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Store your jewellery separately in a clean,
+                dry jewellery box. Avoid direct contact with
+                perfumes, lotions, cleaning products and excessive
+                moisture. Follow the care guidance for your item.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I wear jewellery while swimming or showering?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                We recommend removing jewellery before swimming,
+                showering or using cleaning products to help
+                preserve its finish and appearance.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How should I clean my jewellery?
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer">
+                Use a soft, clean cloth and follow the care
+                recommendations for your particular metal and
+                gemstones. Avoid harsh chemicals and abrasive
+                cleaning materials.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        No matching questions found. Please try another search.
+    </div>
+
+</section>
+
+<!-- CUSTOMER SUPPORT -->
+
+<section class="help-banner">
+
+    <span>PERSONALISED ASSISTANCE</span>
+
+    <h2>Still Have Questions?</h2>
+
+    <p>
+        Our client care team is here to help you with your
+        Aurelia Noor experience. Reach out to us for assistance.
+    </p>
+
+    <a href="mailto:support@aurelianoor.com" class="help-btn">
+        CONTACT CLIENT CARE
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>AURELIA NOOR</h3>
+
+    <p>TIMELESS ELEGANCE • ITALIAN CRAFTSMANSHIP</p>
+
+    <p>© 2026 AURELIA NOOR. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+</main>
+
+<script>
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const currentItem = this.parentElement;
+        const wasActive = currentItem.classList.contains("active");
+
+        currentItem.classList.toggle("active");
+
+        this.querySelector(".faq-symbol").textContent =
+            currentItem.classList.contains("active") ? "−" : "+";
+
+    });
+
+});
+
+
+/* FAQ SEARCH */
+
+const searchInput = document.getElementById("faqSearch");
+const faqItems = document.querySelectorAll(".faq-item");
+const faqCategories = document.querySelectorAll(".faq-category");
+const noResults = document.getElementById("noResults");
+
+searchInput.addEventListener("input", function() {
+
+    const searchText = this.value.toLowerCase().trim();
+
+    let visibleCount = 0;
+
+    faqCategories.forEach(category => {
+
+        let categoryHasResults = false;
+
+        category.querySelectorAll(".faq-item").forEach(item => {
+
+            const question = item.querySelector(".faq-question").textContent.toLowerCase();
+            const answer = item.querySelector(".faq-answer").textContent.toLowerCase();
+
+            const matches = question.includes(searchText) ||
+                            answer.includes(searchText);
+
+            item.style.display = matches ? "block" : "none";
+
+            if (matches) {
+                categoryHasResults = true;
+                visibleCount++;
+            } else {
+                item.classList.remove("active");
+                item.querySelector(".faq-symbol").textContent = "+";
+            }
+
+        });
+
+        category.style.display = categoryHasResults ? "block" : "none";
+
+    });
+
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+
+});
+
+</script>
+
+</body>
+</html>

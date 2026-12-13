@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In | Aurelia Noor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8f5ef;
+    color: #28241f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.signin-page a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ANNOUNCEMENT */
+
+.signin-announcement {
+    background: #191714;
+    color: #e6d4b3;
+    text-align: center;
+    padding: 11px;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* HEADER */
+
+.signin-header {
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e4ddd1;
+    position: relative;
+    background: #f8f5ef;
+    z-index: 20;
+}
+
+.signin-menu-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: 35px;
+}
+
+.signin-menu-button span {
+    display: block;
+    width: 27px;
+    height: 1px;
+    background: #29251f;
+    margin: 7px 0;
+}
+
+.signin-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    letter-spacing: 5px;
+    white-space: nowrap;
+}
+
+.signin-header-links {
+    display: flex;
+    gap: 22px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* NAVIGATION */
+
+.signin-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.signin-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.signin-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 310px;
+    max-width: 85%;
+    height: 100vh;
+    padding: 30px;
+    background: #f6f1e8;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: .4s;
+    overflow-y: auto;
+}
+
+.signin-navigation.active {
+    transform: translateX(0);
+}
+
+.signin-nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #d9cfbd;
+}
+
+.signin-nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.signin-close {
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.signin-nav-links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+}
+
+.signin-nav-links a {
+    padding: 14px 0;
+    border-bottom: 1px solid #e3dbcf;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    transition: .3s;
+}
+
+.signin-nav-links a:hover {
+    color: #a48658;
+    padding-left: 7px;
+}
+
+/* MAIN LOGIN AREA */
+
+.signin-main {
+    min-height: 720px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* LEFT IMAGE */
+
+.signin-image {
+    min-height: 650px;
+    background:
+        linear-gradient(rgba(25,22,18,.15), rgba(25,22,18,.35)),
+        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=85')
+        center/cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 55px;
+    color: white;
+}
+
+.signin-image-text {
+    max-width: 420px;
+}
+
+.signin-image-text span {
+    color: #e5cda5;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.signin-image-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 55px;
+    line-height: 1.05;
+    margin: 20px 0;
+}
+
+.signin-image-text p {
+    font-size: 11px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* FORM */
+
+.signin-form-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 10%;
+}
+
+.signin-form-box {
+    width: 100%;
+    max-width: 430px;
+}
+
+.signin-eyebrow {
+    color: #a48658;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.signin-form-box h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    margin: 18px 0 12px;
+}
+
+.signin-description {
+    font-size: 11px;
+    color: #81796e;
+    line-height: 2;
+    margin-bottom: 40px;
+}
+
+.signin-field {
+    margin-bottom: 25px;
+}
+
+.signin-field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.signin-field input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #cfc5b5;
+    background: transparent;
+    padding: 13px 2px;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: #28241f;
+}
+
+.signin-field input:focus {
+    border-bottom-color: #a48658;
+}
+
+.signin-password-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.signin-password-row button {
+    border: none;
+    background: none;
+    color: #9b8055;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.signin-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+    font-size: 10px;
+    color: #777066;
+}
+
+.signin-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.signin-remember input {
+    accent-color: #a48658;
+}
+
+.signin-submit {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #25221e;
+    background: #25221e;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.signin-submit:hover {
+    background: #a48658;
+    border-color: #a48658;
+}
+
+.signin-message {
+    display: none;
+    margin-top: 20px;
+    padding: 13px;
+    background: #eee9df;
+    color: #62543c;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.signin-message.show {
+    display: block;
+}
+
+.signin-register {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 11px;
+    color: #777066;
+}
+
+.signin-register a {
+    color: #98794d;
+    text-decoration: underline;
+    margin-left: 5px;
+}
+
+/* FOOTER */
+
+.signin-footer {
+    background: #191714;
+    color: #e8dfd1;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.signin-footer p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aaa195;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .signin-main {
+        grid-template-columns: 1fr;
+    }
+
+    .signin-image {
+        min-height: 430px;
+    }
+
+    .signin-form-area {
+        padding: 75px 8%;
+    }
+}
+
+@media(max-width: 500px) {
+    .signin-header {
+        height: 72px;
+    }
+
+    .signin-logo {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    .signin-header-links {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .signin-image {
+        min-height: 350px;
+        padding: 30px;
+    }
+
+    .signin-image-text h2 {
+        font-size: 42px;
+    }
+
+    .signin-form-box h1 {
+        font-size: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="signin-page">
+
+    <div class="signin-announcement">
+        AURELIA NOOR — THE ART OF TIMELESS ELEGANCE
+    </div>
+
+    <header class="signin-header">
+
+        <button class="signin-menu-button"
+                id="signinMenuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="index.html" class="signin-logo">
+            AURELIA NOOR
+        </a>
+
+        <div class="signin-header-links">
+            <a href="signup.html">JOIN US</a>
+            <a href="cart.html">BAG</a>
+        </div>
+
+    </header>
+
+    <div class="signin-overlay" id="signinOverlay"></div>
+
+    <nav class="signin-navigation" id="signinNavigation">
+
+        <div class="signin-nav-top">
+            <div class="signin-nav-brand">AURELIA NOOR</div>
+            <button class="signin-close" id="signinClose"
+                    aria-label="Close navigation">&times;</button>
+        </div>
+
+        <div class="signin-nav-links">
+            <a href="index.html">Home</a>
+            <a href="jewellery.html">Jewellery</a>
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+            <a href="exclusive.html">Exclusive</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+        </div>
+
+    </nav>
+
+    <main class="signin-main">
+
+        <section class="signin-image">
+            <div class="signin-image-text">
+                <span>WELCOME BACK</span>
+                <h2>Elegance Begins With You</h2>
+                <p>
+                    Revisit the world of Aurelia Noor and
+                    discover creations that celebrate timeless beauty.
+                </p>
+            </div>
+        </section>
+
+        <section class="signin-form-area">
+
+            <div class="signin-form-box">
+
+                <span class="signin-eyebrow">
+                    YOUR AURELIA NOOR ACCOUNT
+                </span>
+
+                <h1>Sign In</h1>
+
+                <p class="signin-description">
+                    Welcome back. Enter your details to continue
+                    your jewellery experience.
+                </p>
+
+                <form id="signinForm">
+
+                    <div class="signin-field">
+                        <label for="signinEmail">EMAIL ADDRESS</label>
+                        <input type="email"
+                               id="signinEmail"
+                               placeholder="Enter your email address"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <div class="signin-field">
+
+                        <div class="signin-password-row">
+                            <label for="signinPassword">PASSWORD</label>
+                            <button type="button"
+                                    id="signinTogglePassword">
+                                SHOW
+                            </button>
+                        </div>
+
+                        <input type="password"
+                               id="signinPassword"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+
+                    <div class="signin-options">
+
+                        <label class="signin-remember">
+                            <input type="checkbox" id="signinRemember">
+                            Remember me
+                        </label>
+
+                        <a href="contact.html">
+                            Need help?
+                        </a>
+
+                    </div>
+
+                    <button type="submit" class="signin-submit">
+                        SIGN IN
+                    </button>
+
+                    <div class="signin-message" id="signinMessage"
+                         role="status" aria-live="polite"></div>
+
+                </form>
+
+                <div class="signin-register">
+                    New to Aurelia Noor?
+                    <a href="signup.html">Create an account</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="signin-footer">
+        <p>© 2026 AURELIA NOOR. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</div>
+
+<script>
+
+
+/* =====================================
+   AURELIA NOOR SIGN IN SYSTEM
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* NAVIGATION */
+
+    const signinMenuToggle =
+        document.getElementById("signinMenuToggle");
+
+    const signinNavigation =
+        document.getElementById("signinNavigation");
+
+    const signinOverlay =
+        document.getElementById("signinOverlay");
+
+    const signinClose =
+        document.getElementById("signinClose");
+
+    function openSigninMenu() {
+        signinNavigation.classList.add("active");
+        signinOverlay.classList.add("active");
+        signinMenuToggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeSigninMenu() {
+        signinNavigation.classList.remove("active");
+        signinOverlay.classList.remove("active");
+        signinMenuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    signinMenuToggle.addEventListener("click", openSigninMenu);
+    signinClose.addEventListener("click", closeSigninMenu);
+    signinOverlay.addEventListener("click", closeSigninMenu);
+
+    document.querySelectorAll(".signin-nav-links a").forEach(link => {
+        link.addEventListener("click", closeSigninMenu);
+    });
+
+
+    /* SHOW / HIDE PASSWORD */
+
+    const togglePassword =
+        document.getElementById("signinTogglePassword");
+
+    const passwordInput =
+        document.getElementById("signinPassword");
+
+    togglePassword.addEventListener("click", function () {
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            this.textContent = "HIDE";
+        } else {
+            passwordInput.type = "password";
+            this.textContent = "SHOW";
+        }
+
+    });
+
+
+    /* SIGN IN FORM */
+
+    const signinForm =
+        document.getElementById("signinForm");
+
+    const emailInput =
+        document.getElementById("signinEmail");
+
+    const rememberCheckbox =
+        document.getElementById("signinRemember");
+
+    const message =
+        document.getElementById("signinMessage");
+
+
+    /* DISPLAY MESSAGE */
+
+    function showMessage(text, success) {
+
+        message.textContent = text;
+
+        message.classList.add("show");
+
+        message.style.background =
+            success ? "#e8f3e8" : "#f8e8e5";
+
+        message.style.color =
+            success ? "#286438" : "#a33b30";
+
+    }
+
+
+    /* CHECK REGISTERED ACCOUNT */
+
+    signinForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const email =
+            emailInput.value.trim().toLowerCase();
+
+        const password =
+            passwordInput.value;
+
+        message.classList.remove("show");
+
+        if (!email || !password) {
+
+            showMessage(
+                "Please enter your email address and password.",
+                false
+            );
+
+            return;
+
+        }
+
+
+        /* GET REGISTERED USERS */
+
+        let users = [];
+
+        try {
+
+            users =
+                JSON.parse(localStorage.getItem("aureliaUsers")) || [];
+
+            if (!Array.isArray(users)) {
+                users = [];
+            }
+
+        } catch (error) {
+
+            showMessage(
+                "Unable to access your account information. Please try again.",
+                false
+            );
+
+            return;
+
+        }
+
+
+        /* FIND MATCHING ACCOUNT */
+
+        const matchedUser = users.find(function (user) {
+
+            return user.email &&
+                   user.email.toLowerCase() === email &&
+                   user.password === password;
+
+        });
+
+
+        /* INVALID ACCOUNT */
+
+        if (!matchedUser) {
+
+            showMessage(
+                "Invalid email or password. Please check your details or create an account.",
+                false
+            );
+
+            return;
+
+        }
+
+
+        /* SAVE SIGNED-IN CUSTOMER */
+
+        const currentUser = {
+
+            name: matchedUser.name,
+
+            email: matchedUser.email
+
+        };
+
+        try {
+
+            if (rememberCheckbox.checked) {
+
+                localStorage.setItem(
+                    "aureliaCurrentUser",
+                    JSON.stringify(currentUser)
+                );
+
+                sessionStorage.removeItem("aureliaCurrentUser");
+
+            } else {
+
+                sessionStorage.setItem(
+                    "aureliaCurrentUser",
+                    JSON.stringify(currentUser)
+                );
+
+                localStorage.removeItem("aureliaCurrentUser");
+
+            }
+
+        } catch (error) {
+
+            showMessage(
+                "Unable to save your sign-in session. Please try again.",
+                false
+            );
+
+            return;
+
+        }
+
+
+        /* SUCCESS */
+
+        showMessage(
+            "Welcome back, " + matchedUser.name +
+            "! You have successfully signed in.",
+            true
+        );
+
+
+        /* REDIRECT TO HOME PAGE */
+
+        setTimeout(function () {
+
+            window.location.href = "myaccount.html";
+
+        }, 1500);
+
+    });
+
+});
+</script>
+
+
+
+
+
+</body>
+</html>

@@ -26,16 +26,14 @@
 </head>
 
 <body>
+    
+
+
+    
 
 <!-- ================= PRELOADER ================= -->
 
-<div class="preloader" id="preloader">
-    <div class="preloader-content">
-        <span class="preloader-diamond">✧</span>
-        <h2>AURELIA NOOR</h2>
-        <p>WHERE GOLD MEETS LIGHT</p>
-    </div>
-</div>
+
 
 
 <!-- ================= ANNOUNCEMENT BAR ================= -->
@@ -70,24 +68,7 @@
         </a>
 
 
-        <!-- Navigation -->
-        <nav class="main-nav" id="mainNav">
-
-            <a href="index.html" class="active">Home</a>
-
-            <a href="collections.html">Collections</a>
-
-            <a href="jewellery.html">Jewellery</a>
-
-            <a href="our-story.html">Our Story</a>
-
-            <a href="craftsmanship.html">Craftsmanship</a>
-
-            <a href="exclusives.html">Exclusives</a>
-
-        </nav>
-
-
+        
         <!-- Header Actions -->
         <div class="header-actions">
 
@@ -100,6 +81,15 @@
             <a href="signin.html" class="header-account">
                 Sign In
             </a>
+            
+
+<!-- CUSTOMER WELCOME -->
+    <div class="customer-welcome" id="customerWelcome">
+    Welcome, Guest
+    </div>
+    <button id="logoutBtn" class="logout-btn" style="display:none;">
+    Logout
+</button>
 
             <a href="signup.html" class="header-account">
                 Sign Up
@@ -112,6 +102,29 @@
             </a>
 
         </div>
+
+
+
+<nav class="horizontal-menu" id="horizontalMenu">
+
+    <a href="index.html">Home</a>
+
+    <a href="jewellery.html">Jewellery</a>
+
+    <a href="rings.html">Rings</a>
+
+    <a href="necklaces.html">Necklaces</a>
+
+    <a href="earrings.html">Earrings</a>
+
+    <a href="bracelets.html">Bracelets</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="craftsmanship.html">Craftsmanship</a>
+
+    <a href="exclusive.html">Exclusive</a>
+
+</nav>
+
 
     </div>
 
@@ -143,22 +156,21 @@
 
     <!-- Cinematic Background Video -->
 
-    <video class="hero-video"
-           id="heroVideo"
-           autoplay
-           muted
-           loop
-           playsinline
-           preload="metadata"
-           poster="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2000&q=85">
+   
+<video class="hero-video"
+       id="heroVideo"
+       autoplay
+       muted
+       loop
+       playsinline
+       webkit-playsinline
+       preload="auto">
 
-        <!-- Replace this with your existing Cloudinary MP4 URL -->
-        <source src="https://res.cloudinary.com/dbfipvo5/video/upload/f_mp4,vc_h264,ac_none,q_auto,w_1280/v1796653960/4974440-uhd_4096_2160_25fps.mp4"
-                type="video/mp4">
+    <source src="https://res.cloudinary.com/dbfipvo5/video/upload/f_mp4,vc_h264,ac_none,q_auto,w_1280/v1796653960/4974440-uhd_4096_2160_25fps.mp4"
+            type="video/mp4">
 
-        Your browser does not support HTML5 video.
+</video>
 
-    </video>
 
 
     <!-- Video Overlay -->
@@ -359,6 +371,7 @@
                     <i class="fa-solid fa-arrow-right"></i>
                 </div>
             </div>
+
 
             <div class="collection-info">
                 <h3>Bracelets</h3>
@@ -1137,5 +1150,124 @@
 <script src="script.js"></script>
 <script src="jewellery-3d.js"></script>
 
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const welcomeElement = document.getElementById("customerWelcome");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function updateCustomerWelcome() {
+
+        const currentUser =
+            JSON.parse(localStorage.getItem("aureliaCurrentUser")) ||
+            JSON.parse(sessionStorage.getItem("aureliaCurrentUser"));
+
+        if (currentUser && currentUser.name) {
+
+            welcomeElement.textContent = "Welcome, " + currentUser.name;
+
+            logoutBtn.style.display = "inline-block";
+
+        } else {
+
+            welcomeElement.textContent = "Welcome, Guest";
+
+            logoutBtn.style.display = "none";
+
+        }
+    }
+
+    updateCustomerWelcome();
+
+    logoutBtn.addEventListener("click", function() {
+
+        const confirmLogout = confirm("Are you sure you want to logout?");
+
+        if (confirmLogout) {
+
+            localStorage.removeItem("aureliaCurrentUser");
+            sessionStorage.removeItem("aureliaCurrentUser");
+
+            window.location.href = "index.html";
+
+        }
+
+    });
+
+});
+
+</script>
+
+<!-- AURELIA NOOR COOKIE CONSENT -->
+<div class="cookie-banner" id="cookieBanner">
+
+    <div class="cookie-content">
+        <span class="cookie-label">AURELIA NOOR • YOUR PRIVACY</span>
+
+        <h3>A More Personal Experience</h3>
+
+        <p>
+            We use essential cookies to make our website work.
+            With your permission, optional cookies can help us
+            understand website usage and improve your experience.
+        </p>
+
+        <a href="cookies.html" class="cookie-link">
+            Discover our Cookie Policy
+        </a>
+    </div>
+
+    <div class="cookie-actions">
+        <button id="acceptCookies" class="cookie-accept">
+            ACCEPT ALL
+        </button>
+
+        <button id="rejectCookies" class="cookie-reject">
+            REJECT OPTIONAL
+        </button>
+    </div>
+
+</div>
+<script>
+
+const cookieBanner = document.getElementById("cookieBanner");
+
+const cookieChoice = localStorage.getItem("aureliaCookieConsent");
+
+if (!cookieChoice) {
+    cookieBanner.style.display = "flex";
+}
+
+document.getElementById("acceptCookies").addEventListener("click", function() {
+
+    localStorage.setItem("aureliaCookieConsent", "accepted");
+
+    cookieBanner.style.display = "none";
+
+});
+
+document.getElementById("rejectCookies").addEventListener("click", function() {
+
+    localStorage.setItem("aureliaCookieConsent", "rejected");
+
+    cookieBanner.style.display = "none";
+
+});
+</script>
+
+
+
+
+
+
+
 </body>
 </html>
+
+
+
+

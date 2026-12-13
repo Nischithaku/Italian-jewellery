@@ -1,71 +1,53 @@
 
-/* =========================================================
-   AURELIA NOOR
-   ITALIAN FINE JEWELLERY
-   Main JavaScript
-========================================================= */
+
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
     /* =====================================================
-       1. PRELOADER
+       1. VERTICAL HAMBURGER MENU
     ===================================================== */
 
-    const preloader = document.getElementById("preloader");
-
-    function hidePreloader() {
-        if (preloader) {
-            preloader.classList.add("hidden");
-        }
-    }
-
-    // Hide after page resources load, with a fallback
-    window.addEventListener("load", hidePreloader);
-
-    setTimeout(hidePreloader, 2500);
-
-
+    
     /* =====================================================
-       2. MOBILE NAVIGATION
+       1. VERTICAL HAMBURGER MENU
     ===================================================== */
 
     const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.getElementById("mainNav");
+    const mainNav = document.getElementById("horizontalMenu");
 
     if (menuToggle && mainNav) {
 
-        menuToggle.addEventListener("click", function () {
+        menuToggle.addEventListener("click", function (event) {
 
-            mainNav.classList.toggle("active");
+            event.preventDefault();
+            event.stopPropagation();
 
-            const icon = menuToggle.querySelector("i");
+            const isOpen = mainNav.classList.toggle("active");
 
-            if (icon) {
-                icon.classList.toggle("fa-bars");
-                icon.classList.toggle("fa-xmark");
-            }
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
 
         });
 
-        // Close menu when a navigation link is clicked
         mainNav.querySelectorAll("a").forEach(function (link) {
 
             link.addEventListener("click", function () {
 
                 mainNav.classList.remove("active");
 
-                const icon = menuToggle.querySelector("i");
+                menuToggle.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
 
-                if (icon) {
-                    icon.classList.remove("fa-xmark");
-                    icon.classList.add("fa-bars");
-                }
+                menuToggle.setAttribute("aria-expanded", "false");
 
             });
 
         });
 
-        // Close menu when clicking outside
         document.addEventListener("click", function (event) {
 
             if (
@@ -75,18 +57,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 mainNav.classList.remove("active");
 
-                const icon = menuToggle.querySelector("i");
+                menuToggle.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
 
-                if (icon) {
-                    icon.classList.remove("fa-xmark");
-                    icon.classList.add("fa-bars");
-                }
+                menuToggle.setAttribute("aria-expanded", "false");
 
             }
 
         });
 
+    } else {
+
+        console.error("Hamburger menu elements not found!");
+
     }
+
+
 
 
     /* =====================================================
@@ -113,6 +99,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         });
+        
 
         document.addEventListener("click", function (event) {
 

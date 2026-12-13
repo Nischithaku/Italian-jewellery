@@ -1,0 +1,1315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exclusive Collection | Aurelia Noor</title>
+
+    <meta name="description"
+        content="Discover the exclusive jewellery collection by Aurelia Noor, featuring distinctive designs and timeless Italian-inspired elegance.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8f6f1;
+            color: #28241e;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* ANNOUNCEMENT BAR */
+
+        .exclusive-announcement {
+            background: #171613;
+            color: #d8c29b;
+            text-align: center;
+            padding: 10px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* HEADER */
+
+        .exclusive-header {
+            height: 85px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f6f1;
+            border-bottom: 1px solid #e8e1d6;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .exclusive-menu-button {
+            border: none;
+            background: none;
+            font-size: 21px;
+            cursor: pointer;
+            color: #28241e;
+        }
+
+        .exclusive-logo {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            letter-spacing: 4px;
+        }
+
+        .exclusive-logo span {
+            color: #ad8d5b;
+        }
+
+        .exclusive-logo small {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 8px;
+            letter-spacing: 3px;
+            margin-top: 3px;
+        }
+
+        .exclusive-header-actions {
+            display: flex;
+            gap: 22px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .exclusive-header-actions a:hover {
+            color: #ad8d5b;
+        }
+
+        /* VERTICAL NAVIGATION */
+
+        .exclusive-navigation {
+            position: fixed;
+            top: 85px;
+            left: -290px;
+            width: 270px;
+            height: calc(100vh - 85px);
+            background: #f1ede4;
+            z-index: 999;
+            padding: 35px 28px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-right: 1px solid #d9cdb9;
+            transition: left 0.4s ease;
+        }
+
+        .exclusive-navigation.active {
+            left: 0;
+        }
+
+        .exclusive-navigation p {
+            color: #a48654;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .exclusive-navigation a {
+            padding: 16px 0;
+            border-bottom: 1px solid #ded6c8;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            transition: 0.3s;
+        }
+
+        .exclusive-navigation a:hover {
+            color: #a48654;
+            padding-left: 8px;
+        }
+
+        .exclusive-overlay {
+            display: none;
+            position: fixed;
+            inset: 85px 0 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 998;
+        }
+
+        .exclusive-overlay.active {
+            display: block;
+        }
+
+        /* COMMON STYLES */
+
+        .exclusive-eyebrow {
+            color: #ae905f;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .exclusive-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 5vw, 68px);
+            font-weight: 400;
+            line-height: 1.08;
+        }
+
+        .exclusive-description {
+            font-size: 13px;
+            line-height: 2;
+            color: #777067;
+            font-weight: 300;
+        }
+
+        /* HERO */
+
+        .exclusive-hero {
+            min-height: 690px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(15,13,10,0.48),
+                    rgba(15,13,10,0.55)
+                ),
+                url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .exclusive-hero-content {
+            max-width: 850px;
+        }
+
+        .exclusive-hero .exclusive-eyebrow {
+            color: #e3cda8;
+        }
+
+        .exclusive-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(60px, 9vw, 112px);
+            line-height: 1;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .exclusive-hero p {
+            max-width: 580px;
+            margin: auto;
+            color: #eee9df;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .exclusive-button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 16px 32px;
+            border: 1px solid #d7bd91;
+            color: white;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .exclusive-button:hover {
+            background: #d7bd91;
+            color: #211e19;
+        }
+
+        /* INTRODUCTION */
+
+        .exclusive-intro {
+            text-align: center;
+            padding: 115px 10%;
+            background: #f8f6f1;
+        }
+
+        .exclusive-intro-inner {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .exclusive-intro .exclusive-description {
+            max-width: 650px;
+            margin: 25px auto 0;
+        }
+
+        /* FEATURED COLLECTION */
+
+        .exclusive-featured {
+            padding: 100px 8%;
+            background: #eee9df;
+        }
+
+        .exclusive-featured-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .exclusive-featured-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .exclusive-featured-image img {
+            height: 620px;
+        }
+
+        .exclusive-featured-content {
+            padding: 30px;
+        }
+
+        .exclusive-featured-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 45px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .exclusive-featured-content .exclusive-description {
+            margin-bottom: 15px;
+        }
+
+        .exclusive-text-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #987747;
+            border-bottom: 1px solid #987747;
+            padding-bottom: 7px;
+        }
+
+        .exclusive-text-link:hover {
+            color: #29251f;
+        }
+
+        /* SIGNATURE PIECES */
+
+        .exclusive-products {
+            padding: 110px 8%;
+            background: #f8f6f1;
+        }
+
+        .exclusive-products-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .exclusive-product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .exclusive-product-card {
+            background: #eee9df;
+            overflow: hidden;
+        }
+
+        .exclusive-product-image {
+            height: 390px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .exclusive-product-image img {
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .exclusive-product-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .exclusive-product-label {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: #f8f6f1;
+            color: #987747;
+            padding: 9px 13px;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .exclusive-product-info {
+            padding: 23px 20px 26px;
+            text-align: center;
+        }
+
+        .exclusive-product-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .exclusive-product-info p {
+            color: #827a6e;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* ART OF EXCLUSIVITY */
+
+        .exclusive-art {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #25221d;
+            color: white;
+        }
+
+        .exclusive-art-image {
+            min-height: 600px;
+            background:
+                url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85")
+                center/cover;
+        }
+
+        .exclusive-art-content {
+            padding: 90px 12%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .exclusive-art-content .exclusive-heading {
+            color: white;
+        }
+
+        .exclusive-art-content .exclusive-description {
+            color: #c9c1b5;
+            margin-top: 25px;
+        }
+
+        /* PERSONALISATION */
+
+        .exclusive-personalisation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+            padding: 110px 10%;
+            background: #f8f6f1;
+        }
+
+        .exclusive-personalisation img {
+            height: 520px;
+        }
+
+        .exclusive-personalisation-content .exclusive-description {
+            margin-top: 25px;
+        }
+
+        .exclusive-personalisation-content a {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 15px 27px;
+            background: #29251f;
+            color: white;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .exclusive-personalisation-content a:hover {
+            background: #a48654;
+        }
+
+        /* BRAND PROMISE */
+
+        .exclusive-promise {
+            background: #e9e2d5;
+            text-align: center;
+            padding: 105px 8%;
+        }
+
+        .exclusive-promise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 45px;
+            margin-top: 60px;
+        }
+
+        .exclusive-promise-item i {
+            color: #a48654;
+            font-size: 28px;
+            margin-bottom: 23px;
+        }
+
+        .exclusive-promise-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .exclusive-promise-item p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #777067;
+        }
+
+        /* FINAL BANNER */
+
+        .exclusive-final {
+            padding: 130px 20px;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(
+                    rgba(18,16,13,0.55),
+                    rgba(18,16,13,0.55)
+                ),
+                url("https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1800&q=85")
+                center/cover;
+        }
+
+        .exclusive-final .exclusive-eyebrow {
+            color: #e3cda8;
+        }
+
+        .exclusive-final .exclusive-heading {
+            color: white;
+        }
+
+        .exclusive-final p {
+            margin-top: 20px;
+            color: #eee9df;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        .exclusive-footer {
+            background: #171613;
+            color: #eee9df;
+            padding: 65px 8% 25px;
+        }
+
+        .exclusive-footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 45px;
+            padding-bottom: 50px;
+        }
+
+        .exclusive-footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .exclusive-footer-brand span {
+            color: #c6a875;
+        }
+
+        .exclusive-footer p {
+            color: #aaa398;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .exclusive-footer h4 {
+            color: #c6a875;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .exclusive-footer a {
+            display: block;
+            color: #c9c1b5;
+            font-size: 11px;
+            margin-bottom: 14px;
+            transition: 0.3s;
+        }
+
+        .exclusive-footer a:hover {
+            color: #c6a875;
+        }
+
+        .exclusive-footer-bottom {
+            border-top: 1px solid #39352e;
+            padding-top: 22px;
+            text-align: center;
+            color: #aaa398;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .exclusive-featured-grid,
+            .exclusive-art,
+            .exclusive-personalisation {
+                grid-template-columns: 1fr;
+            }
+
+            .exclusive-featured-image img {
+                height: 480px;
+            }
+
+            .exclusive-art-image {
+                min-height: 430px;
+            }
+
+            .exclusive-product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .exclusive-promise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exclusive-footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .exclusive-header {
+                height: 72px;
+                padding: 0 18px;
+            }
+
+            .exclusive-logo {
+                font-size: 20px;
+                letter-spacing: 2px;
+            }
+
+            .exclusive-logo small {
+                font-size: 7px;
+            }
+
+            .exclusive-header-actions {
+                gap: 12px;
+                font-size: 10px;
+            }
+
+            .exclusive-header-actions a:first-child {
+                display: none;
+            }
+
+            .exclusive-navigation {
+                top: 72px;
+                height: calc(100vh - 72px);
+            }
+
+            .exclusive-overlay {
+                inset: 72px 0 0;
+            }
+
+            .exclusive-hero {
+                min-height: 550px;
+            }
+
+            .exclusive-intro,
+            .exclusive-featured,
+            .exclusive-products,
+            .exclusive-promise {
+                padding: 75px 7%;
+            }
+
+            .exclusive-featured-image img {
+                height: 360px;
+            }
+
+            .exclusive-featured-content {
+                padding: 20px 0;
+            }
+
+            .exclusive-product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exclusive-product-image {
+                height: 350px;
+            }
+
+            .exclusive-art-content {
+                padding: 70px 8%;
+            }
+
+            .exclusive-personalisation {
+                padding: 75px 7%;
+                gap: 35px;
+            }
+
+            .exclusive-personalisation img {
+                height: 370px;
+            }
+
+            .exclusive-footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+
+    <div class="exclusive-announcement">
+        A World of Distinctive Creations
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header class="exclusive-header">
+
+        <button class="exclusive-menu-button"
+                id="exclusiveMenuButton"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <a href="index.html" class="exclusive-logo">
+
+            AURELIA <span>NOOR</span>
+
+            <small>ITALIAN FINE JEWELLERY</small>
+
+        </a>
+
+        <div class="exclusive-header-actions">
+
+            <a href="signin.html">Sign In</a>
+
+            <a href="cart.html">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- VERTICAL NAVIGATION -->
+
+    <nav class="exclusive-navigation" id="exclusiveNavigation">
+
+        <p>EXPLORE AURELIA NOOR</p>
+
+        <a href="index.html">Home</a>
+        <a href="jewellery.html">Jewellery</a>
+        <a href="rings.html">Rings</a>
+        <a href="necklaces.html">Necklaces</a>
+        <a href="earrings.html">Earrings</a>
+        <a href="bracelets.html">Bracelets</a>
+        <a href="exclusive.html">Exclusive</a>
+        <a href="craftsmanship.html">Craftsmanship</a>
+
+    </nav>
+
+    <div class="exclusive-overlay" id="exclusiveOverlay"></div>
+
+
+    <main>
+
+        <!-- SECTION 1: HERO -->
+
+        <section class="exclusive-hero">
+
+            <div class="exclusive-hero-content">
+
+                <div class="exclusive-eyebrow">
+                    Beyond the Ordinary
+                </div>
+
+                <h1>The Exclusive<br>Collection</h1>
+
+                <p>
+                    Discover a world of exceptional creations,
+                    where distinctive design meets timeless
+                    elegance. Jewellery made to leave a lasting
+                    impression.
+                </p>
+
+                <a href="#exclusive-signatures"
+                   class="exclusive-button">
+
+                    Discover the Collection
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2: INTRODUCTION -->
+
+        <section class="exclusive-intro">
+
+            <div class="exclusive-intro-inner">
+
+                <div class="exclusive-eyebrow">
+                    A Rare Expression of Beauty
+                </div>
+
+                <h2 class="exclusive-heading">
+                    Created to Be<br>Unforgettable
+                </h2>
+
+                <p class="exclusive-description">
+                    The Exclusive Collection represents the
+                    distinctive spirit of Aurelia Noor.
+                    Inspired by Italian artistry and refined
+                    aesthetics, every design celebrates
+                    individuality and the beauty of exceptional
+                    jewellery.
+                    <br><br>
+                    These creations are more than accessories.
+                    They are expressions of personal style,
+                    confidence and timeless sophistication.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 3: FEATURED CREATION -->
+
+        <section class="exclusive-featured">
+
+            <div class="exclusive-featured-header">
+
+                <div class="exclusive-eyebrow">
+                    A Signature Creation
+                </div>
+
+                <h2 class="exclusive-heading">
+                    The Art of Distinction
+                </h2>
+
+            </div>
+
+            <div class="exclusive-featured-grid">
+
+                <div class="exclusive-featured-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1300&q=85"
+                        alt="Exclusive diamond jewellery">
+
+                </div>
+
+                <div class="exclusive-featured-content">
+
+                    <div class="exclusive-eyebrow">
+                        Selected for You
+                    </div>
+
+                    <h3>Elegance Without Limits</h3>
+
+                    <p class="exclusive-description">
+                        A celebration of graceful design and
+                        refined details. This featured creation
+                        reflects the character of our exclusive
+                        jewellery world.
+                    </p>
+
+                    <p class="exclusive-description">
+                        Designed for those who appreciate
+                        distinctive beauty and understated luxury.
+                    </p>
+
+                    <a href="jewellery.html"
+                       class="exclusive-text-link">
+
+                        Explore Fine Jewellery
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 4: SIGNATURE PIECES -->
+
+        <section class="exclusive-products"
+                 id="exclusive-signatures">
+
+            <div class="exclusive-products-header">
+
+                <div class="exclusive-eyebrow">
+                    The Signature Edit
+                </div>
+
+                <h2 class="exclusive-heading">
+                    Exceptional Creations
+                </h2>
+
+                <p class="exclusive-description">
+                    Explore distinctive designs inspired by
+                    timeless beauty and modern elegance.
+                </p>
+
+            </div>
+
+            <div class="exclusive-product-grid">
+
+
+                <!-- PRODUCT 1 -->
+
+                <article class="exclusive-product-card">
+
+                    <div class="exclusive-product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85"
+                            alt="Luxury diamond ring">
+
+                        <span class="exclusive-product-label">
+                            Signature
+                        </span>
+
+                    </div>
+
+                    <div class="exclusive-product-info">
+
+                        <h3>The Eternal Ring</h3>
+
+                        <p>
+                            A refined expression of everlasting elegance.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCT 2 -->
+
+                <article class="exclusive-product-card">
+
+                    <div class="exclusive-product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+                            alt="Luxury gold necklace">
+
+                        <span class="exclusive-product-label">
+                            Exclusive
+                        </span>
+
+                    </div>
+
+                    <div class="exclusive-product-info">
+
+                        <h3>The Celeste Necklace</h3>
+
+                        <p>
+                            A graceful design with a captivating presence.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCT 3 -->
+
+                <article class="exclusive-product-card">
+
+                    <div class="exclusive-product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85"
+                            alt="Luxury fine jewellery earrings">
+
+                        <span class="exclusive-product-label">
+                            Limited Edit
+                        </span>
+
+                    </div>
+
+                    <div class="exclusive-product-info">
+
+                        <h3>The Aurelia Earrings</h3>
+
+                        <p>
+                            A distinctive statement of sophisticated beauty.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 5: ART OF EXCLUSIVITY -->
+
+        <section class="exclusive-art">
+
+            <div class="exclusive-art-image"></div>
+
+            <div class="exclusive-art-content">
+
+                <div class="exclusive-eyebrow">
+                    The Spirit of Exclusivity
+                </div>
+
+                <h2 class="exclusive-heading">
+                    A World Beyond<br>the Ordinary
+                </h2>
+
+                <p class="exclusive-description">
+                    True exclusivity is found in the details.
+                    It is the harmony of design, the character
+                    of every material and the emotion behind
+                    every creation.
+                    <br><br>
+                    Our exclusive collection celebrates those
+                    who seek something distinctive, personal
+                    and beautifully timeless.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 6: PERSONALISATION -->
+
+        <section class="exclusive-personalisation">
+
+            <div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85"
+                    alt="Elegant personalised fine jewellery">
+
+            </div>
+
+            <div class="exclusive-personalisation-content">
+
+                <div class="exclusive-eyebrow">
+                    Made Personal
+                </div>
+
+                <h2 class="exclusive-heading">
+                    Your Story.<br>Your Signature.
+                </h2>
+
+                <p class="exclusive-description">
+                    Jewellery becomes truly meaningful when
+                    it reflects the person who wears it.
+                    Discover the beauty of personalisation
+                    and explore possibilities that celebrate
+                    your individuality.
+                    <br><br>
+                    From thoughtful details to distinctive
+                    design preferences, create a piece that
+                    feels uniquely yours.
+                </p>
+
+                <a href="jewellery.html">
+                    Discover Your Style
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 7: BRAND PROMISE -->
+
+        <section class="exclusive-promise">
+
+            <div class="exclusive-eyebrow">
+                The Aurelia Noor Promise
+            </div>
+
+            <h2 class="exclusive-heading">
+                The Values Behind Our Creations
+            </h2>
+
+            <div class="exclusive-promise-grid">
+
+                <div class="exclusive-promise-item">
+
+                    <i class="fa-solid fa-gem"></i>
+
+                    <h3>Distinctive Design</h3>
+
+                    <p>
+                        Thoughtful creations inspired by
+                        artistic expression and individuality.
+                    </p>
+
+                </div>
+
+                <div class="exclusive-promise-item">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <h3>Refined Quality</h3>
+
+                    <p>
+                        A commitment to considered materials
+                        and careful attention to detail.
+                    </p>
+
+                </div>
+
+                <div class="exclusive-promise-item">
+
+                    <i class="fa-solid fa-infinity"></i>
+
+                    <h3>Timeless Beauty</h3>
+
+                    <p>
+                        Jewellery designed to celebrate
+                        enduring elegance beyond trends.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 8: FINAL BANNER -->
+
+        <section class="exclusive-final">
+
+            <div class="exclusive-eyebrow">
+                Discover Your Extraordinary
+            </div>
+
+            <h2 class="exclusive-heading">
+                Elegance Is<br>Always Personal
+            </h2>
+
+            <p>
+                Find the creation that speaks to your individuality.
+            </p>
+
+            <a href="jewellery.html"
+               class="exclusive-button">
+
+                Explore All Jewellery
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="exclusive-footer">
+
+        <div class="exclusive-footer-grid">
+
+            <div>
+
+                <div class="exclusive-footer-brand">
+                    AURELIA <span>NOOR</span>
+                </div>
+
+                <p>
+                    Italian-inspired fine jewellery,
+                    celebrating individuality, artistry
+                    and timeless elegance.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>EXPLORE</h4>
+
+                <a href="index.html">Home</a>
+                <a href="jewellery.html">Jewellery</a>
+                <a href="exclusive.html">Exclusive</a>
+                <a href="craftsmanship.html">Craftsmanship</a>
+
+            </div>
+
+
+            <div>
+
+                <h4>CUSTOMER CARE</h4>
+
+                <a href="signin.html">My Account</a>
+                <a href="cart.html">Shopping Bag</a>
+                <a href="index.html">Contact Us</a>
+
+            </div>
+
+
+            <div>
+
+                <h4>FOLLOW US</h4>
+
+                <a href="https://www.instagram.com/" target="_blank">
+                    Instagram
+                </a>
+
+                <a href="https://www.facebook.com/" target="_blank">
+                    Facebook
+                </a>
+
+                <a href="https://www.pinterest.com/" target="_blank">
+                    Pinterest
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="exclusive-footer-bottom">
+            © 2026 AURELIA NOOR. ALL RIGHTS RESERVED.
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const exclusiveMenuButton =
+            document.getElementById("exclusiveMenuButton");
+
+        const exclusiveNavigation =
+            document.getElementById("exclusiveNavigation");
+
+        const exclusiveOverlay =
+            document.getElementById("exclusiveOverlay");
+
+
+        exclusiveMenuButton.addEventListener("click", function () {
+
+            exclusiveNavigation.classList.toggle("active");
+
+            exclusiveOverlay.classList.toggle("active");
+
+            const isOpen =
+                exclusiveNavigation.classList.contains("active");
+
+            exclusiveMenuButton.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+            exclusiveMenuButton.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+
+        exclusiveOverlay.addEventListener("click", function () {
+
+            exclusiveNavigation.classList.remove("active");
+
+            exclusiveOverlay.classList.remove("active");
+
+            exclusiveMenuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            exclusiveMenuButton.innerHTML =
+                '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+
+        document.querySelectorAll(
+            ".exclusive-navigation a"
+        ).forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                exclusiveNavigation.classList.remove("active");
+
+                exclusiveOverlay.classList.remove("active");
+
+                exclusiveMenuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                exclusiveMenuButton.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

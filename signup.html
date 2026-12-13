@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Aurelia Noor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8f5ef;
+    color: #28241f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.signup-page a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ANNOUNCEMENT */
+
+.signup-announcement {
+    background: #191714;
+    color: #e6d4b3;
+    text-align: center;
+    padding: 11px;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* HEADER */
+
+.signup-header {
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e4ddd1;
+    position: relative;
+    z-index: 20;
+}
+
+.signup-menu-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: 35px;
+}
+
+.signup-menu-button span {
+    display: block;
+    width: 27px;
+    height: 1px;
+    background: #29251f;
+    margin: 7px 0;
+}
+
+.signup-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    letter-spacing: 5px;
+    white-space: nowrap;
+}
+
+.signup-header-links {
+    display: flex;
+    gap: 22px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* NAVIGATION */
+
+.signup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.signup-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.signup-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 310px;
+    max-width: 85%;
+    height: 100vh;
+    padding: 30px;
+    background: #f6f1e8;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: .4s;
+    overflow-y: auto;
+}
+
+.signup-navigation.active {
+    transform: translateX(0);
+}
+
+.signup-nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #d9cfbd;
+}
+
+.signup-nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.signup-close {
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.signup-nav-links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+}
+
+.signup-nav-links a {
+    padding: 14px 0;
+    border-bottom: 1px solid #e3dbcf;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    transition: .3s;
+}
+
+.signup-nav-links a:hover {
+    color: #a48658;
+    padding-left: 7px;
+}
+
+/* MAIN */
+
+.signup-main {
+    min-height: 760px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* IMAGE */
+
+.signup-image {
+    min-height: 700px;
+    background:
+        linear-gradient(rgba(25,22,18,.15), rgba(25,22,18,.4)),
+        url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85')
+        center/cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 55px;
+    color: white;
+}
+
+.signup-image-text {
+    max-width: 430px;
+}
+
+.signup-image-text span {
+    color: #e5cda5;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.signup-image-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 20px 0;
+}
+
+.signup-image-text p {
+    font-size: 11px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* SIGNUP FORM */
+
+.signup-form-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 10%;
+}
+
+.signup-form-box {
+    width: 100%;
+    max-width: 450px;
+}
+
+.signup-eyebrow {
+    color: #a48658;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.signup-form-box h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    margin: 18px 0 12px;
+}
+
+.signup-description {
+    color: #81796e;
+    font-size: 11px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.signup-field {
+    margin-bottom: 21px;
+}
+
+.signup-field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.signup-field input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #cfc5b5;
+    background: transparent;
+    padding: 12px 2px;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+}
+
+.signup-field input:focus {
+    border-bottom-color: #a48658;
+}
+
+.signup-password-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.signup-password-row button {
+    border: none;
+    background: none;
+    color: #98794d;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.signup-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 25px 0;
+    color: #777066;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.signup-terms input {
+    margin-top: 3px;
+    accent-color: #a48658;
+}
+
+.signup-submit {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #25221e;
+    background: #25221e;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.signup-submit:hover {
+    background: #a48658;
+    border-color: #a48658;
+}
+
+.signup-message {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    background: #eee9df;
+    color: #62543c;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.signup-message.show {
+    display: block;
+}
+
+.signup-login {
+    text-align: center;
+    margin-top: 27px;
+    font-size: 11px;
+    color: #777066;
+}
+
+.signup-login a {
+    color: #98794d;
+    text-decoration: underline;
+    margin-left: 5px;
+}
+
+/* FOOTER */
+
+.signup-footer {
+    background: #191714;
+    color: #e8dfd1;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.signup-footer p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aaa195;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .signup-main {
+        grid-template-columns: 1fr;
+    }
+
+    .signup-image {
+        min-height: 430px;
+    }
+
+    .signup-form-area {
+        padding: 75px 8%;
+    }
+}
+
+@media(max-width: 500px) {
+    .signup-header {
+        height: 72px;
+    }
+
+    .signup-logo {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    .signup-header-links {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .signup-image {
+        min-height: 350px;
+        padding: 30px;
+    }
+
+    .signup-image-text h2 {
+        font-size: 42px;
+    }
+
+    .signup-form-box h1 {
+        font-size: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-page">
+
+    <div class="signup-announcement">
+        AURELIA NOOR — DISCOVER YOUR WORLD OF ELEGANCE
+    </div>
+
+    <header class="signup-header">
+
+        <button class="signup-menu-button"
+                id="signupMenuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="index.html" class="signup-logo">
+            AURELIA NOOR
+        </a>
+
+        <div class="signup-header-links">
+            <a href="signin.html">SIGN IN</a>
+            <a href="cart.html">BAG</a>
+        </div>
+
+    </header>
+
+    <div class="signup-overlay" id="signupOverlay"></div>
+
+    <nav class="signup-navigation" id="signupNavigation">
+
+        <div class="signup-nav-top">
+            <div class="signup-nav-brand">AURELIA NOOR</div>
+            <button class="signup-close" id="signupClose"
+                    aria-label="Close navigation">&times;</button>
+        </div>
+
+        <div class="signup-nav-links">
+            <a href="index.html">Home</a>
+            <a href="jewellery.html">Jewellery</a>
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+            <a href="exclusive.html">Exclusive</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+        </div>
+
+    </nav>
+
+    <main class="signup-main">
+
+        <section class="signup-image">
+
+            <div class="signup-image-text">
+
+                <span>JOIN OUR WORLD</span>
+
+                <h2>A World of Timeless Beauty</h2>
+
+                <p>
+                    Become part of the Aurelia Noor experience
+                    and explore jewellery inspired by elegance,
+                    artistry and individuality.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="signup-form-area">
+
+            <div class="signup-form-box">
+
+                <span class="signup-eyebrow">
+                    YOUR JOURNEY STARTS HERE
+                </span>
+
+                <h1>Create Account</h1>
+
+                <p class="signup-description">
+                    Join Aurelia Noor to enjoy a more personal
+                    jewellery shopping experience.
+                </p>
+
+                <form id="signupForm">
+
+                    <div class="signup-field">
+                        <label for="signupName">FULL NAME</label>
+                        <input type="text"
+                               id="signupName"
+                               placeholder="Enter your full name"
+                               autocomplete="name"
+                               required>
+                    </div>
+
+                    <div class="signup-field">
+                        <label for="signupEmail">EMAIL ADDRESS</label>
+                        <input type="email"
+                               id="signupEmail"
+                               placeholder="Enter your email address"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <div class="signup-field">
+
+                        <div class="signup-password-row">
+                            <label for="signupPassword">PASSWORD</label>
+                            <button type="button"
+                                    id="signupTogglePassword">
+                                SHOW
+                            </button>
+                        </div>
+
+                        <input type="password"
+                               id="signupPassword"
+                               placeholder="Create a password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+
+                    <div class="signup-field">
+                        <label for="signupConfirmPassword">
+                            CONFIRM PASSWORD
+                        </label>
+
+                        <input type="password"
+                               id="signupConfirmPassword"
+                               placeholder="Enter your password again"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+
+                    <label class="signup-terms">
+                        <input type="checkbox"
+                               id="signupTerms"
+                               required>
+
+                        <span>
+                            I agree to the terms and conditions
+                            and acknowledge the privacy policy.
+                        </span>
+                    </label>
+
+                    <button type="submit" class="signup-submit">
+                        CREATE ACCOUNT
+                    </button>
+
+                    <div class="signup-message"
+                         id="signupMessage"
+                         role="status"
+                         aria-live="polite"></div>
+
+                </form>
+
+                <div class="signup-login">
+                    Already have an account?
+                    <a href="signin.html">Sign In</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="signup-footer">
+        <p>© 2026 AURELIA NOOR. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const signupForm = document.getElementById("signupForm");
+
+    const nameInput = document.getElementById("signupName");
+    const emailInput = document.getElementById("signupEmail");
+    const passwordInput = document.getElementById("signupPassword");
+    const confirmPasswordInput = document.getElementById("signupConfirmPassword");
+    const termsCheckbox = document.getElementById("signupTerms");
+    const signupMessage = document.getElementById("signupMessage");
+
+    // Show success or error messages
+    function showMessage(message, type) {
+        signupMessage.textContent = message;
+        signupMessage.style.display = "block";
+
+        signupMessage.style.background =
+            type === "success" ? "#e8f3e8" : "#f8e8e5";
+
+        signupMessage.style.color =
+            type === "success" ? "#286438" : "#a33b30";
+
+        signupMessage.style.padding = "14px";
+        signupMessage.style.marginTop = "15px";
+    }
+
+    // CREATE ACCOUNT
+    signupForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+
+        // Validate name
+        if (name.length < 2) {
+            showMessage("Please enter your full name.", "error");
+            return;
+        }
+
+        // Validate email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            showMessage("Please enter a valid email address.", "error");
+            return;
+        }
+
+        // Validate password
+        if (password.length < 8) {
+            showMessage("Password must contain at least 8 characters.", "error");
+            return;
+        }
+
+        // Confirm password
+        if (password !== confirmPassword) {
+            showMessage("Passwords do not match. Please try again.", "error");
+            return;
+        }
+
+        // Check terms and conditions
+        if (!termsCheckbox.checked) {
+            showMessage("Please accept the terms and conditions.", "error");
+            return;
+        }
+
+        // Retrieve existing accounts
+        let users = [];
+
+        try {
+            users = JSON.parse(localStorage.getItem("aureliaUsers")) || [];
+
+            if (!Array.isArray(users)) {
+                users = [];
+            }
+        } catch (error) {
+            showMessage("Unable to access account storage.", "error");
+            return;
+        }
+
+        // Check whether email already exists
+        const existingUser = users.find(user => user.email === email);
+
+        if (existingUser) {
+            showMessage(
+                "An account with this email already exists. Please sign in.",
+                "error"
+            );
+            return;
+        }
+
+        // Create new account
+        const newUser = {
+            name: name,
+            email: email,
+            password: password,
+            createdAt: new Date().toISOString()
+        };
+
+        users.push(newUser);
+
+        // Save account in browser storage
+        try {
+            localStorage.setItem("aureliaUsers", JSON.stringify(users));
+
+            showMessage(
+                "Your Aurelia Noor account has been created successfully! Redirecting to Sign In...",
+                "success"
+            );
+
+            signupForm.reset();
+
+            // Redirect to sign-in page
+            setTimeout(function () {
+                window.location.href = "signin.html";
+            }, 2000);
+
+        } catch (error) {
+            showMessage(
+                "Account could not be saved. Please try again.",
+                "error"
+            );
+        }
+
+    });
+
+    // SHOW / HIDE PASSWORD
+    const togglePassword = document.getElementById("signupTogglePassword");
+
+    if (togglePassword) {
+        togglePassword.addEventListener("click", function () {
+
+            const isPassword =
+                passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+
+            confirmPasswordInput.type = isPassword ? "text" : "password";
+
+            togglePassword.textContent = isPassword ? "HIDE" : "SHOW";
+
+        });
+    }
+
+});
+
+
+</script>
+
+</body>
+</html>

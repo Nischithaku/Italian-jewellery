@@ -803,40 +803,205 @@
                 transition-duration: 0.01ms !important;
             }
         }
+/* AURELIA NOOR - HIDDEN VERTICAL NAVBAR */
+
+.main-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: rgba(248, 245, 239, 0.97);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(185, 154, 98, 0.2);
+    transition: var(--transition);
+}
+
+.header-inner {
+    position: relative;
+    max-width: 1500px;
+    min-height: 88px;
+    margin: auto;
+    padding: 0 2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    color: var(--black);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* HIDDEN VERTICAL MENU */
+
+header .header-inner nav#horizontalMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 260px;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+
+    justify-content: start;
+    align-items: stretch;
+    gap: 0;
+
+    background: #f5f1e9;
+    padding: 0 25px;
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+
+    border-right: 1px solid #d8cbb5;
+    z-index: 1001;
+
+    transition: max-height 0.4s ease,
+                opacity 0.3s ease,
+                padding 0.4s ease,
+                visibility 0.4s ease;
+}
+
+header .header-inner nav#horizontalMenu.active {
+    max-height: 600px;
+    overflow-y: auto;
+    padding: 20px 25px;
+    opacity: 1;
+    visibility: visible;
+}
+
+header .header-inner nav#horizontalMenu a {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    color: #30291f;
+    text-decoration: none;
+    text-align: left;
+    font-size: 13px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    padding: 16px 5px;
+    border-bottom: 1px solid #e4dccd;
+    transition: 0.3s;
+}
+
+header .header-inner nav#horizontalMenu a:hover {
+    color: #b49a68;
+    padding-left: 12px;
+}
+
+@media (max-width: 768px) {
+    header .header-inner nav#horizontalMenu.active {
+        max-height: 600px;
+    }
+}
+
     </style>
 </head>
 
 <body>
+    
 
     <!-- HEADER -->
 
-    <header class="jewellery-header">
+    
+<header class="main-header" id="mainHeader">
 
-        <a href="index.html" class="jewellery-logo">
-            AURELIA <span>NOOR</span>
+    <div class="header-inner">
+
+        <!-- Hidden Navigation Menu Icon -->
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="index.html" class="brand-logo">
+            <span class="logo-symbol">✧</span>
+
+            <span class="logo-text">
+                AURELIA <span>NOOR</span>
+                <small>ITALIAN FINE JEWELLERY</small>
+            </span>
         </a>
 
-        <nav class="jewellery-nav">
-            <a href="index.html">Home</a>
-            <a href="index.html#collections">Collections</a>
-            <a href="jewellery.html" class="active">Jewellery</a>
-            <a href="index.html#story">Our Story</a>
-            <a href="index.html#craftsmanship">Craftsmanship</a>
-            <a href="index.html#exclusives">Exclusives</a>
-        </nav>
+        <!-- Header Actions -->
+        <div class="header-actions">
 
-        <div class="jewellery-header-icons">
-            <a href="signin.html" aria-label="Sign in">
-                <i class="fa-regular fa-user"></i>
-            </a>
+            <button class="header-icon search-toggle"
+                    id="searchToggle"
+                    aria-label="Search jewellery">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
 
-            <a href="cart.html" aria-label="Shopping bag">
+            <a href="signin.html" class="header-account">Sign In</a>
+
+            <div class="customer-welcome" id="customerWelcome">
+                Welcome, Guest
+            </div>
+
+            <button id="logoutBtn" class="logout-btn"
+                    style="display:none;">
+                Logout
+            </button>
+
+            <a href="signup.html" class="header-account">Sign Up</a>
+
+            <a href="cart.html" class="header-icon bag-icon"
+               aria-label="Shopping bag">
                 <i class="fa-solid fa-bag-shopping"></i>
-                <span id="bagCount">0</span>
+                <span class="cart-count" id="cartCount">0</span>
             </a>
+
         </div>
 
-    </header>
+        <!-- Navigation Menu -->
+        <nav class="horizontal-menu" id="horizontalMenu">
+
+            <a href="index.html">Home</a>
+            <a href="jewellery.html">Jewellery</a>
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+            <a href="exclusive.html">Exclusive</a>
+
+        </nav>
+
+    </div>
+
+    <!-- Search Panel -->
+    <div class="search-panel" id="searchPanel">
+
+        <form action="jewellery.html" method="GET">
+
+            <input type="search"
+                   name="search"
+                   placeholder="Search your favourite jewellery..."
+                   aria-label="Search jewellery">
+
+            <button type="submit" aria-label="Submit search">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
 
 
     <!-- COLLECTION HERO -->
@@ -1516,662 +1681,654 @@
 
     <!-- JEWELLERY PAGE JAVASCRIPT -->
 
-    <script>
-
-        document.addEventListener("DOMContentLoaded", function () {
-
-            const cards = [...document.querySelectorAll(".jewellery-card")];
-
-            const filterButtons = document.querySelectorAll(".filter-btn");
-
-            const sortSelect = document.getElementById("sortProducts");
-
-            const productGrid = document.getElementById("jewelleryGrid");
-
-            const productCount = document.getElementById("productCount");
-
-            const viewer = document.getElementById("productViewer");
-
-            const viewerImage = document.getElementById("viewerImage");
-
-            const imageWindow = document.getElementById("imageWindow");
-
-            const thumbnails = document.getElementById("viewerThumbnails");
-
-            const toast = document.getElementById("jewelleryToast");
-
-            let currentImages = [];
-
-            let currentIndex = 0;
-
-            let currentCard = null;
-
-            let zoom = 1;
-
-            let posX = 0;
-
-            let posY = 0;
-
-            let startX = 0;
-
-            let startY = 0;
-
-            let dragging = false;
-
-
-            // NOTIFICATION
-
-            function showToast(message) {
-
-                toast.textContent = message;
-
-                toast.classList.add("show");
-
-                setTimeout(() => {
-                    toast.classList.remove("show");
-                }, 2500);
-
-            }
-
-
-            // CATEGORY FILTER
-
-            filterButtons.forEach(button => {
-
-                button.addEventListener("click", function () {
-
-                    filterButtons.forEach(btn =>
-                        btn.classList.remove("active")
-                    );
-
-                    this.classList.add("active");
-
-                    const category = this.dataset.filter;
-
-                    cards.forEach(card => {
-
-                        const matches =
-                            category === "all" ||
-                            card.dataset.category === category;
-
-                        card.style.display = matches ? "" : "none";
-
-                    });
-
-                    updateCount();
-                    if (category === "rings") {
-    productGrid.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
-
-                });
-
-            });
-
-
-            function updateCount() {
-
-                const visibleCards = cards.filter(card =>
-                    card.style.display !== "none"
-                );
-
-                productCount.textContent =
-                    `Showing ${visibleCards.length} creations`;
-
-            }
-
-
-            // SORT PRODUCTS
-
-            sortSelect.addEventListener("change", function () {
-
-                const sortedCards = [...cards];
-
-                if (this.value === "low") {
-                    sortedCards.sort((a, b) =>
-                        Number(a.dataset.price) - Number(b.dataset.price)
-                    );
-                }
-
-                if (this.value === "high") {
-                    sortedCards.sort((a, b) =>
-                        Number(b.dataset.price) - Number(a.dataset.price)
-                    );
-                }
-
-                if (this.value === "name") {
-                    sortedCards.sort((a, b) =>
-                        a.dataset.name.localeCompare(b.dataset.name)
-                    );
-                }
-
-                sortedCards.forEach(card =>
-                    productGrid.appendChild(card)
-                );
-
-            });
-
-
-            // OPEN PRODUCT VIEWER
-
-            function openViewer(card) {
-
-                currentCard = card;
-
-                currentImages = JSON.parse(card.dataset.images);
-
-                currentIndex = 0;
-
-                document.getElementById("viewerTitle").textContent =
-                    card.dataset.name;
-
-                document.getElementById("viewerPrice").textContent =
-                    "₹" + Number(card.dataset.price).toLocaleString("en-IN");
-
-                document.getElementById("viewerCategory").textContent =
-                    card.dataset.category;
-
-                document.getElementById("viewerDescription").textContent =
-                    card.dataset.description;
-
-                thumbnails.innerHTML = "";
-
-                currentImages.forEach((image, index) => {
-
-                    const thumb = document.createElement("img");
-
-                    thumb.src = image;
-
-                    thumb.alt = card.dataset.name + " view " + (index + 1);
-
-                    thumb.addEventListener("click", () => {
-                        currentIndex = index;
-                        showImage();
-                    });
-
-                    thumbnails.appendChild(thumb);
-
-                });
-
-                showImage();
-
-                viewer.style.display = "flex";
-
-                requestAnimationFrame(() => {
-                    viewer.classList.add("open");
-                });
-
-                document.body.style.overflow = "hidden";
-
-            }
-
-
-            // DISPLAY SLIDER IMAGE
-
-            function showImage() {
-
-                resetZoom();
-
-                viewerImage.style.opacity = "0";
-
-                setTimeout(() => {
-
-                    viewerImage.src = currentImages[currentIndex];
-
-                    viewerImage.alt =
-                        document.getElementById("viewerTitle").textContent;
-
-                    viewerImage.onload = () => {
-                        viewerImage.style.opacity = "1";
-                    };
-
-                }, 120);
-
-                [...thumbnails.children].forEach((thumb, index) => {
-
-                    thumb.classList.toggle(
-                        "active",
-                        index === currentIndex
-                    );
-
-                });
-
-            }
-
-
-            // NEXT AND PREVIOUS
-
-            function nextImage() {
-
-                currentIndex =
-                    (currentIndex + 1) % currentImages.length;
-
-                showImage();
-
-            }
-
-            function previousImage() {
-
-                currentIndex =
-                    (currentIndex - 1 + currentImages.length) %
-                    currentImages.length;
-
-                showImage();
-
-            }
-
-            document.getElementById("nextImage")
-                .addEventListener("click", nextImage);
-
-            document.getElementById("previousImage")
-                .addEventListener("click", previousImage);
-
-
-            
-// OPEN DEDICATED PRODUCT DETAILS PAGE
-
-
-// OPEN DEDICATED PRODUCT DETAILS PAGE
-
-cards.forEach(card => {
-
-    function openProductPage() {
-
-        const name = encodeURIComponent(card.dataset.name);
-
-        let images = [];
-
-        try {
-            images = JSON.parse(card.dataset.images || "[]");
-        } catch (error) {
-            console.error("Invalid product image list:", card.dataset.name, error);
-        }
-
-        // Ensure the first gallery image matches the listing image.
-        const listingImage = card.querySelector(".product-image-box img");
-
-        if (listingImage && listingImage.src) {
-            const firstImage = listingImage.src;
-
-            images = [
-                firstImage,
-                ...images.filter(image => image !== firstImage)
-            ];
-        }
-
-        const imageData = encodeURIComponent(JSON.stringify(images));
-
-        window.location.href =
-            `product-details.html?name=${name}&images=${imageData}`;
+    
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = [...document.querySelectorAll(".jewellery-card")];
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const sortSelect = document.getElementById("sortProducts");
+    const productGrid = document.getElementById("jewelleryGrid");
+    const productCount = document.getElementById("productCount");
+
+    const viewer = document.getElementById("productViewer");
+    const viewerImage = document.getElementById("viewerImage");
+    const imageWindow = document.getElementById("imageWindow");
+    const thumbnails = document.getElementById("viewerThumbnails");
+    const toast = document.getElementById("jewelleryToast");
+
+    let currentImages = [];
+    let currentIndex = 0;
+    let currentCard = null;
+
+    let zoom = 1;
+    let posX = 0;
+    let posY = 0;
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+
+    // NOTIFICATION
+
+    function showToast(message) {
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2500);
     }
 
-    card.querySelector(".product-image-box")
-        .addEventListener("click", openProductPage);
+    // PRODUCT COUNT
 
-    card.querySelector(".quick-view")
-        .addEventListener("click", function(event) {
-            event.stopPropagation();
-            openProductPage();
-        });
+    function updateCount() {
+        const visibleCards = cards.filter(card =>
+            card.style.display !== "none"
+        );
 
-});
+        if (productCount) {
+            productCount.textContent =
+                `Showing ${visibleCards.length} creations`;
+        }
+    }
 
+    // CATEGORY FILTER
 
+    filterButtons.forEach(button => {
 
-            // CLOSE VIEWER
+        button.addEventListener("click", function () {
 
-            function closeViewer() {
+            filterButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
 
-                viewer.classList.remove("open");
+            this.classList.add("active");
 
-                setTimeout(() => {
-                    viewer.style.display = "none";
-                }, 300);
-
-                document.body.style.overflow = "";
-
-            }
-
-            document.getElementById("closeViewer")
-                .addEventListener("click", closeViewer);
-
-            viewer.addEventListener("click", function (event) {
-
-                if (event.target === viewer) {
-                    closeViewer();
-                }
-
-            });
-
-
-            // KEYBOARD CONTROLS
-
-            document.addEventListener("keydown", function (event) {
-
-                if (!viewer.classList.contains("open")) return;
-
-                if (event.key === "Escape") closeViewer();
-
-                if (event.key === "ArrowRight") nextImage();
-
-                if (event.key === "ArrowLeft") previousImage();
-
-                if (event.key === "+") zoomIn();
-
-                if (event.key === "-") zoomOut();
-
-            });
-
-
-            // ZOOM FUNCTIONS
-
-            function updateZoom() {
-
-                viewerImage.style.transform =
-                    `translate(${posX}px, ${posY}px) scale(${zoom})`;
-
-                document.getElementById("zoomLevel").textContent =
-                    Math.round(zoom * 100) + "%";
-
-                viewerImage.classList.toggle("zoomed", zoom > 1);
-
-            }
-
-            function zoomIn() {
-
-                zoom = Math.min(zoom + 0.25, 3);
-
-                updateZoom();
-
-            }
-
-            function zoomOut() {
-
-                zoom = Math.max(zoom - 0.25, 1);
-
-                if (zoom === 1) {
-                    posX = 0;
-                    posY = 0;
-                }
-
-                updateZoom();
-
-            }
-
-            function resetZoom() {
-
-                zoom = 1;
-
-                posX = 0;
-
-                posY = 0;
-
-                updateZoom();
-
-            }
-
-            document.getElementById("zoomIn")
-                .addEventListener("click", zoomIn);
-
-            document.getElementById("zoomOut")
-                .addEventListener("click", zoomOut);
-
-            document.getElementById("resetZoom")
-                .addEventListener("click", resetZoom);
-
-
-            // MOUSE WHEEL ZOOM
-
-            imageWindow.addEventListener("wheel", function (event) {
-
-                event.preventDefault();
-
-                if (event.deltaY < 0) {
-                    zoomIn();
-                } else {
-                    zoomOut();
-                }
-
-            }, { passive: false });
-
-
-            // DRAG IMAGE WHEN ZOOMED IN
-
-            imageWindow.addEventListener("pointerdown", function (event) {
-
-                if (zoom <= 1) return;
-
-                dragging = true;
-
-                startX = event.clientX - posX;
-
-                startY = event.clientY - posY;
-
-                imageWindow.classList.add("dragging");
-
-                imageWindow.setPointerCapture(event.pointerId);
-
-            });
-
-            imageWindow.addEventListener("pointermove", function (event) {
-
-                if (!dragging || zoom <= 1) return;
-
-                posX = event.clientX - startX;
-
-                posY = event.clientY - startY;
-
-                updateZoom();
-
-            });
-
-            function stopDragging() {
-
-                dragging = false;
-
-                imageWindow.classList.remove("dragging");
-
-            }
-
-            imageWindow.addEventListener("pointerup", stopDragging);
-
-            imageWindow.addEventListener("pointercancel", stopDragging);
-
-
-            // ADD TO BAG
-
-            function addToBag(card) {
-
-                let cart = [];
-
-                try {
-                    cart = JSON.parse(
-                        localStorage.getItem("aureliaCart")
-                    ) || [];
-                } catch (error) {
-                    cart = [];
-                }
-
-                const productName = card.dataset.name;
-
-                const existingProduct = cart.find(item =>
-                    item.name === productName
-                );
-
-                if (existingProduct) {
-
-                    existingProduct.quantity =
-                        (Number(existingProduct.quantity) || 0) + 1;
-
-                } else {
-
-                    cart.push({
-
-                        name: productName,
-
-                        price: Number(card.dataset.price),
-
-                        image: card.querySelector(".product-image-box img").src,
-
-                        quantity: 1
-
-                    });
-
-                }
-
-                localStorage.setItem(
-                    "aureliaCart",
-                    JSON.stringify(cart)
-                );
-
-                updateBagCount();
-
-                showToast(productName + " added to your bag");
-
-            }
-
-
-            document.querySelectorAll(".add-bag-btn")
-                .forEach(button => {
-
-                    button.addEventListener("click", function (event) {
-
-                        event.stopPropagation();
-
-                        addToBag(this.closest(".jewellery-card"));
-
-                    });
-
-                });
-
-
-            document.getElementById("viewerAddBag")
-                .addEventListener("click", function () {
-
-                    if (currentCard) {
-                        addToBag(currentCard);
-                    }
-
-                });
-
-
-            // UPDATE BAG COUNT
-
-            function updateBagCount() {
-
-                let cart = [];
-
-                try {
-                    cart = JSON.parse(
-                        localStorage.getItem("aureliaCart")
-                    ) || [];
-                } catch (error) {
-                    cart = [];
-                }
-
-                const total = cart.reduce((sum, item) =>
-                    sum + (Number(item.quantity) || 0), 0
-                );
-
-                document.getElementById("bagCount").textContent = total;
-
-            }
-
-            updateBagCount();
-
-
-            // WISHLIST
-
-            document.querySelectorAll(".wishlist-btn")
-                .forEach(button => {
-
-                    button.addEventListener("click", function (event) {
-
-                        event.stopPropagation();
-
-                        const card = this.closest(".jewellery-card");
-
-                        const name = card.dataset.name;
-
-                        let wishlist = [];
-
-                        try {
-                            wishlist = JSON.parse(
-                                localStorage.getItem("aureliaWishlist")
-                            ) || [];
-                        } catch (error) {
-                            wishlist = [];
-                        }
-
-                        const index = wishlist.indexOf(name);
-
-                        if (index === -1) {
-
-                            wishlist.push(name);
-
-                            this.classList.add("liked");
-
-                            this.innerHTML =
-                                '<i class="fa-solid fa-heart"></i>';
-
-                            showToast("Added to your wishlist");
-
-                        } else {
-
-                            wishlist.splice(index, 1);
-
-                            this.classList.remove("liked");
-
-                            this.innerHTML =
-                                '<i class="fa-regular fa-heart"></i>';
-
-                            showToast("Removed from your wishlist");
-
-                        }
-
-                        localStorage.setItem(
-                            "aureliaWishlist",
-                            JSON.stringify(wishlist)
-                        );
-
-                    });
-
-                });
-
-
-            // RESTORE WISHLIST AFTER REFRESH
-
-            let savedWishlist = [];
-
-            try {
-                savedWishlist = JSON.parse(
-                    localStorage.getItem("aureliaWishlist")
-                ) || [];
-            } catch (error) {
-                savedWishlist = [];
-            }
+            const category = this.dataset.filter;
 
             cards.forEach(card => {
 
-                if (savedWishlist.includes(card.dataset.name)) {
+                const matches =
+                    category === "all" ||
+                    card.dataset.category === category;
 
-                    const button =
-                        card.querySelector(".wishlist-btn");
-
-                    button.classList.add("liked");
-
-                    button.innerHTML =
-                        '<i class="fa-solid fa-heart"></i>';
-
-                }
-
+                card.style.display = matches ? "" : "none";
             });
 
+            updateCount();
+
+            if (category === "rings" && productGrid) {
+                productGrid.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        });
+    });
+
+    // SORT PRODUCTS
+
+    if (sortSelect && productGrid) {
+
+        sortSelect.addEventListener("change", function () {
+
+            const sortedCards = [...cards];
+
+            if (this.value === "low") {
+                sortedCards.sort((a, b) =>
+                    Number(a.dataset.price) - Number(b.dataset.price)
+                );
+            }
+
+            if (this.value === "high") {
+                sortedCards.sort((a, b) =>
+                    Number(b.dataset.price) - Number(a.dataset.price)
+                );
+            }
+
+            if (this.value === "name") {
+                sortedCards.sort((a, b) =>
+                    a.dataset.name.localeCompare(b.dataset.name)
+                );
+            }
+
+            if (this.value === "default") {
+                sortedCards.sort((a, b) =>
+                    cards.indexOf(a) - cards.indexOf(b)
+                );
+            }
+
+            sortedCards.forEach(card =>
+                productGrid.appendChild(card)
+            );
+        });
+    }
+
+    // OPEN PRODUCT VIEWER
+
+    function openViewer(card) {
+
+        currentCard = card;
+
+        try {
+            currentImages = JSON.parse(card.dataset.images || "[]");
+        } catch (error) {
+            console.error("Invalid product images:", error);
+            currentImages = [];
+        }
+
+        const listingImage =
+            card.querySelector(".product-image-box img");
+
+        if (listingImage && listingImage.src) {
+            currentImages = [
+                listingImage.src,
+                ...currentImages.filter(image =>
+                    image !== listingImage.src
+                )
+            ];
+        }
+
+        if (!currentImages.length) return;
+
+        currentIndex = 0;
+
+        document.getElementById("viewerTitle").textContent =
+            card.dataset.name;
+
+        document.getElementById("viewerPrice").textContent =
+            "₹" + Number(card.dataset.price).toLocaleString("en-IN");
+
+        document.getElementById("viewerCategory").textContent =
+            card.dataset.category;
+
+        document.getElementById("viewerDescription").textContent =
+            card.dataset.description || "";
+
+        thumbnails.innerHTML = "";
+
+        currentImages.forEach((image, index) => {
+
+            const thumb = document.createElement("img");
+
+            thumb.src = image;
+            thumb.alt = card.dataset.name + " view " + (index + 1);
+
+            thumb.addEventListener("click", () => {
+                currentIndex = index;
+                showImage();
+            });
+
+            thumbnails.appendChild(thumb);
         });
 
-    </script>
+        showImage();
 
+        viewer.style.display = "flex";
+
+        requestAnimationFrame(() => {
+            viewer.classList.add("open");
+        });
+
+        document.body.style.overflow = "hidden";
+    }
+
+    // DISPLAY VIEWER IMAGE
+
+    function showImage() {
+
+        if (!currentImages.length) return;
+
+        resetZoom();
+
+        viewerImage.style.opacity = "0";
+        viewerImage.src = currentImages[currentIndex];
+
+        viewerImage.onload = () => {
+            viewerImage.style.opacity = "1";
+        };
+
+        viewerImage.onerror = () => {
+            viewerImage.style.opacity = "1";
+            console.error("Unable to load product image.");
+        };
+
+        viewerImage.alt =
+            document.getElementById("viewerTitle").textContent;
+
+        [...thumbnails.children].forEach((thumb, index) => {
+            thumb.classList.toggle(
+                "active",
+                index === currentIndex
+            );
+        });
+    }
+
+    // NEXT AND PREVIOUS IMAGES
+
+    function nextImage() {
+        if (!currentImages.length) return;
+
+        currentIndex =
+            (currentIndex + 1) % currentImages.length;
+
+        showImage();
+    }
+
+    function previousImage() {
+        if (!currentImages.length) return;
+
+        currentIndex =
+            (currentIndex - 1 + currentImages.length) %
+            currentImages.length;
+
+        showImage();
+    }
+
+    document.getElementById("nextImage")
+        .addEventListener("click", nextImage);
+
+    document.getElementById("previousImage")
+        .addEventListener("click", previousImage);
+
+    // PRODUCT DETAILS PAGE NAVIGATION
+
+    cards.forEach(card => {
+
+        function openProductPage() {
+
+            const name = encodeURIComponent(card.dataset.name);
+
+            let images = [];
+
+            try {
+                images = JSON.parse(card.dataset.images || "[]");
+            } catch (error) {
+                console.error(
+                    "Invalid product image list:",
+                    card.dataset.name,
+                    error
+                );
+            }
+
+            const listingImage =
+                card.querySelector(".product-image-box img");
+
+            if (listingImage && listingImage.src) {
+                const firstImage = listingImage.src;
+
+                images = [
+                    firstImage,
+                    ...images.filter(image => image !== firstImage)
+                ];
+            }
+
+            const imageData =
+                encodeURIComponent(JSON.stringify(images));
+
+            window.location.href =
+                `product-details.html?name=${name}&images=${imageData}`;
+        }
+
+        const imageBox =
+            card.querySelector(".product-image-box");
+
+        const quickView =
+            card.querySelector(".quick-view");
+
+        if (imageBox) {
+            imageBox.addEventListener("click", openProductPage);
+        }
+
+        if (quickView) {
+            quickView.addEventListener("click", function (event) {
+                event.stopPropagation();
+                openProductPage();
+            });
+        }
+    });
+
+    // CLOSE VIEWER
+
+    function closeViewer() {
+
+        viewer.classList.remove("open");
+
+        setTimeout(() => {
+            viewer.style.display = "none";
+        }, 300);
+
+        document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeViewer")
+        .addEventListener("click", closeViewer);
+
+    viewer.addEventListener("click", function (event) {
+
+        if (event.target === viewer) {
+            closeViewer();
+        }
+    });
+
+    // KEYBOARD CONTROLS
+
+    document.addEventListener("keydown", function (event) {
+
+        if (!viewer.classList.contains("open")) return;
+
+        if (event.key === "Escape") closeViewer();
+        if (event.key === "ArrowRight") nextImage();
+        if (event.key === "ArrowLeft") previousImage();
+        if (event.key === "+") zoomIn();
+        if (event.key === "-") zoomOut();
+    });
+
+    // ZOOM FUNCTIONS
+
+    function updateZoom() {
+
+        viewerImage.style.transform =
+            `translate(${posX}px, ${posY}px) scale(${zoom})`;
+
+        document.getElementById("zoomLevel").textContent =
+            Math.round(zoom * 100) + "%";
+
+        viewerImage.classList.toggle("zoomed", zoom > 1);
+    }
+
+    function zoomIn() {
+        zoom = Math.min(zoom + 0.25, 3);
+        updateZoom();
+    }
+
+    function zoomOut() {
+
+        zoom = Math.max(zoom - 0.25, 1);
+
+        if (zoom === 1) {
+            posX = 0;
+            posY = 0;
+        }
+
+        updateZoom();
+    }
+
+    function resetZoom() {
+        zoom = 1;
+        posX = 0;
+        posY = 0;
+        updateZoom();
+    }
+
+    document.getElementById("zoomIn")
+        .addEventListener("click", zoomIn);
+
+    document.getElementById("zoomOut")
+        .addEventListener("click", zoomOut);
+
+    document.getElementById("resetZoom")
+        .addEventListener("click", resetZoom);
+
+    // MOUSE WHEEL ZOOM
+
+    imageWindow.addEventListener("wheel", function (event) {
+
+        event.preventDefault();
+
+        if (event.deltaY < 0) {
+            zoomIn();
+        } else {
+            zoomOut();
+        }
+
+    }, { passive: false });
+
+    // DRAG IMAGE WHEN ZOOMED
+
+    imageWindow.addEventListener("pointerdown", function (event) {
+
+        if (zoom <= 1) return;
+
+        dragging = true;
+
+        startX = event.clientX - posX;
+        startY = event.clientY - posY;
+
+        imageWindow.classList.add("dragging");
+
+        imageWindow.setPointerCapture(event.pointerId);
+    });
+
+    imageWindow.addEventListener("pointermove", function (event) {
+
+        if (!dragging || zoom <= 1) return;
+
+        posX = event.clientX - startX;
+        posY = event.clientY - startY;
+
+        updateZoom();
+    });
+
+    function stopDragging() {
+        dragging = false;
+        imageWindow.classList.remove("dragging");
+    }
+
+    imageWindow.addEventListener("pointerup", stopDragging);
+    imageWindow.addEventListener("pointercancel", stopDragging);
+
+    // ADD TO BAG
+
+    function addToBag(card) {
+
+        let cart = [];
+
+        try {
+            cart = JSON.parse(
+                localStorage.getItem("aureliaCart")
+            ) || [];
+        } catch (error) {
+            cart = [];
+        }
+
+        const productName = card.dataset.name;
+
+        const existingProduct = cart.find(item =>
+            item.name === productName
+        );
+
+        if (existingProduct) {
+
+            existingProduct.quantity =
+                (Number(existingProduct.quantity) || 0) + 1;
+
+        } else {
+
+            cart.push({
+                name: productName,
+                price: Number(card.dataset.price),
+                image: card.querySelector(".product-image-box img").src,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem(
+            "aureliaCart",
+            JSON.stringify(cart)
+        );
+
+        updateBagCount();
+
+        showToast(productName + " added to your bag");
+    }
+
+    document.querySelectorAll(".add-bag-btn")
+        .forEach(button => {
+
+            button.addEventListener("click", function (event) {
+
+                event.stopPropagation();
+
+                addToBag(this.closest(".jewellery-card"));
+            });
+        });
+
+    document.getElementById("viewerAddBag")
+        .addEventListener("click", function () {
+
+            if (currentCard) {
+                addToBag(currentCard);
+            }
+        });
+
+    // UPDATE BAG COUNT
+
+    function updateBagCount() {
+
+        let cart = [];
+
+        try {
+            cart = JSON.parse(
+                localStorage.getItem("aureliaCart")
+            ) || [];
+        } catch (error) {
+            cart = [];
+        }
+
+        const total = cart.reduce((sum, item) =>
+            sum + (Number(item.quantity) || 0), 0
+        );
+
+        const bagCounter =
+            document.getElementById("cartCount") ||
+            document.getElementById("bagCount");
+
+        if (bagCounter) {
+            bagCounter.textContent = total;
+        }
+    }
+
+    updateBagCount();
+
+    // WISHLIST
+
+    document.querySelectorAll(".wishlist-btn")
+        .forEach(button => {
+
+            button.addEventListener("click", function (event) {
+
+                event.stopPropagation();
+
+                const card = this.closest(".jewellery-card");
+                const name = card.dataset.name;
+
+                let wishlist = [];
+
+                try {
+                    wishlist = JSON.parse(
+                        localStorage.getItem("aureliaWishlist")
+                    ) || [];
+                } catch (error) {
+                    wishlist = [];
+                }
+
+                const index = wishlist.indexOf(name);
+
+                if (index === -1) {
+
+                    wishlist.push(name);
+
+                    this.classList.add("liked");
+
+                    this.innerHTML =
+                        '<i class="fa-solid fa-heart"></i>';
+
+                    showToast("Added to your wishlist");
+
+                } else {
+
+                    wishlist.splice(index, 1);
+
+                    this.classList.remove("liked");
+
+                    this.innerHTML =
+                        '<i class="fa-regular fa-heart"></i>';
+
+                    showToast("Removed from your wishlist");
+                }
+
+                localStorage.setItem(
+                    "aureliaWishlist",
+                    JSON.stringify(wishlist)
+                );
+            });
+        });
+
+    // RESTORE WISHLIST
+
+    let savedWishlist = [];
+
+    try {
+        savedWishlist = JSON.parse(
+            localStorage.getItem("aureliaWishlist")
+        ) || [];
+    } catch (error) {
+        savedWishlist = [];
+    }
+
+    cards.forEach(card => {
+
+        if (savedWishlist.includes(card.dataset.name)) {
+
+            const button = card.querySelector(".wishlist-btn");
+
+            if (button) {
+                button.classList.add("liked");
+
+                button.innerHTML =
+                    '<i class="fa-solid fa-heart"></i>';
+            }
+        }
+    });
+
+    // INITIAL PRODUCT COUNT
+
+    updateCount();
+
+});
+</script>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("menuToggle");
+    const horizontalMenu = document.getElementById("horizontalMenu");
+
+    if (menuToggle && horizontalMenu) {
+
+        menuToggle.addEventListener("click", function () {
+
+            horizontalMenu.classList.toggle("active");
+
+            const isOpen =
+                horizontalMenu.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+        });
+    }
+});
+</script>
 </body>
 </html>

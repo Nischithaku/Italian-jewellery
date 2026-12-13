@@ -1,0 +1,1407 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | Aurelia Noor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f5ef;
+    color: #25221e;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+:root {
+    --gold: #b79a67;
+    --dark: #171512;
+    --ivory: #f8f5ef;
+    --muted: #827b70;
+}
+
+/* =========================
+   ANNOUNCEMENT BAR
+========================= */
+
+.contact-announcement {
+    background: #171512;
+    color: #e8dcc6;
+    text-align: center;
+    padding: 10px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.contact-header {
+    height: 90px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8f5ef;
+    position: relative;
+    z-index: 1000;
+    border-bottom: 1px solid #e7dfd2;
+}
+
+.contact-menu-toggle {
+    background: none;
+    border: none;
+    font-size: 23px;
+    cursor: pointer;
+    color: #28231c;
+}
+
+.contact-logo {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 4px;
+    line-height: 1;
+}
+
+.contact-logo span {
+    color: var(--gold);
+}
+
+.contact-logo small {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.contact-header-actions {
+    display: flex;
+    gap: 22px;
+    font-size: 17px;
+}
+
+.contact-header-actions a:hover {
+    color: var(--gold);
+}
+
+/* =========================
+   VERTICAL NAVIGATION
+========================= */
+
+.contact-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+}
+
+.contact-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.contact-navigation {
+    position: fixed;
+    top: 0;
+    left: -340px;
+    width: 320px;
+    height: 100vh;
+    background: #f7f3eb;
+    z-index: 1002;
+    padding: 35px;
+    transition: 0.5s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-navigation.active {
+    left: 0;
+}
+
+.contact-nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 65px;
+}
+
+.contact-nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.contact-nav-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.contact-navigation a {
+    display: block;
+    padding: 15px 0;
+    border-bottom: 1px solid #e3d9c9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    transition: 0.3s;
+}
+
+.contact-navigation a:hover {
+    color: var(--gold);
+    padding-left: 10px;
+}
+
+.contact-nav-note {
+    margin-top: auto;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8c8273;
+}
+
+/* =========================
+   SECTION 1 - HERO
+========================= */
+
+.contact-hero {
+    height: 590px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        linear-gradient(rgba(20,17,13,0.42), rgba(20,17,13,0.48)),
+        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.contact-hero-content {
+    max-width: 750px;
+    padding: 25px;
+    animation: contactFadeUp 1.2s ease;
+}
+
+.contact-eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #e7d5b3;
+    margin-bottom: 25px;
+}
+
+.contact-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 8vw, 100px);
+    font-weight: 400;
+    line-height: 0.95;
+    margin-bottom: 25px;
+}
+
+.contact-hero p {
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 1px;
+    max-width: 470px;
+    margin: auto;
+}
+
+.contact-hero-line {
+    width: 65px;
+    height: 1px;
+    background: #c9a96e;
+    margin: 28px auto;
+}
+
+/* =========================
+   SECTION 2 - INTRODUCTION
+========================= */
+
+.contact-intro {
+    padding: 110px 10%;
+    text-align: center;
+    background: #f8f5ef;
+}
+
+.contact-intro-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.contact-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    max-width: 850px;
+    margin: auto;
+}
+
+.contact-intro h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.contact-intro p {
+    max-width: 580px;
+    margin: 28px auto 0;
+    color: #777064;
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+.contact-intro-divider {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+    margin: 35px auto 0;
+}
+
+/* =========================
+   SECTION 3 - CONTACT DETAILS
+========================= */
+
+.contact-details-section {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    min-height: 650px;
+    background: #1b1916;
+}
+
+.contact-details-panel {
+    padding: 85px 12%;
+    color: #f7f1e7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-section-label {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.contact-details-panel h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 22px;
+}
+
+.contact-details-panel > p {
+    color: #b8b0a3;
+    font-size: 11px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.contact-detail-item {
+    padding: 22px 0;
+    border-top: 1px solid #494239;
+}
+
+.contact-detail-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 9px;
+    color: #e9d6b4;
+}
+
+.contact-detail-item p,
+.contact-detail-item a {
+    font-size: 11px;
+    line-height: 2;
+    color: #c5bcae;
+}
+
+.contact-detail-item a:hover {
+    color: white;
+}
+
+.contact-details-image {
+    min-height: 650px;
+    background:
+        url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1400&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+/* =========================
+   SECTION 4 - ENQUIRY FORM
+========================= */
+
+.contact-enquiry-section {
+    padding: 110px 8%;
+    background: #eee8dd;
+}
+
+.contact-enquiry-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.contact-enquiry-heading .contact-section-label {
+    display: block;
+}
+
+.contact-enquiry-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    font-weight: 400;
+}
+
+.contact-enquiry-heading p {
+    font-size: 11px;
+    color: #81796e;
+    margin-top: 15px;
+}
+
+.contact-form-container {
+    max-width: 850px;
+    margin: auto;
+    background: #faf8f3;
+    padding: 65px 8%;
+    box-shadow: 0 15px 45px rgba(60,48,30,0.06);
+}
+
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.contact-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form-group.full {
+    grid-column: 1 / -1;
+}
+
+.contact-form-group label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #756b5d;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.contact-form-group input,
+.contact-form-group select,
+.contact-form-group textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #cfc4b3;
+    background: transparent;
+    padding: 13px 2px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: #28231c;
+    outline: none;
+}
+
+.contact-form-group input:focus,
+.contact-form-group select:focus,
+.contact-form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.contact-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.contact-submit {
+    grid-column: 1 / -1;
+    width: 210px;
+    padding: 17px;
+    border: 1px solid #b49a6c;
+    background: #1c1915;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 9px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.contact-submit:hover {
+    background: #b49a6c;
+    border-color: #b49a6c;
+}
+
+.contact-form-message {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: #6d5b37;
+    line-height: 1.8;
+    display: none;
+}
+
+/* =========================
+   SECTION 5 - PRIVATE APPOINTMENT
+========================= */
+
+.contact-appointment {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: 600px;
+    background: #d9cbb7;
+}
+
+.contact-appointment-image {
+    background:
+        url('https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=1400&q=85');
+    background-size: cover;
+    background-position: center;
+    min-height: 550px;
+}
+
+.contact-appointment-content {
+    padding: 90px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-appointment-content .contact-section-label {
+    color: #8c7046;
+}
+
+.contact-appointment-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.contact-appointment-content p {
+    font-size: 11px;
+    line-height: 2.2;
+    color: #665d50;
+    margin-bottom: 30px;
+}
+
+.contact-appointment-link {
+    display: inline-block;
+    border-bottom: 1px solid #8c7046;
+    width: fit-content;
+    padding-bottom: 9px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.contact-appointment-link:hover {
+    color: #8c7046;
+    letter-spacing: 3px;
+}
+
+/* =========================
+   SECTION 6 - CUSTOMER CARE
+========================= */
+
+.contact-care {
+    padding: 110px 8%;
+    background: #f8f5ef;
+}
+
+.contact-care-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.contact-care-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    font-weight: 400;
+}
+
+.contact-care-heading p {
+    font-size: 11px;
+    color: #81796e;
+    margin-top: 15px;
+}
+
+.contact-care-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.contact-care-card {
+    background: #eee8dd;
+    text-align: center;
+    padding-bottom: 35px;
+    transition: 0.4s;
+}
+
+.contact-care-card:hover {
+    transform: translateY(-8px);
+}
+
+.contact-care-card img {
+    height: 260px;
+    object-fit: cover;
+}
+
+.contact-care-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 400;
+    margin: 25px 10px 12px;
+}
+
+.contact-care-card p {
+    font-size: 10px;
+    color: #797166;
+    line-height: 2;
+    padding: 0 20px;
+}
+
+/* =========================
+   SECTION 7 - CLOSING
+========================= */
+
+.contact-closing {
+    min-height: 420px;
+    background:
+        linear-gradient(rgba(15,13,10,0.4), rgba(15,13,10,0.58)),
+        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 70px 20px;
+}
+
+.contact-closing-content {
+    max-width: 650px;
+}
+
+.contact-closing h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.contact-closing p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+    color: #e7d7bb;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.contact-footer {
+    background: #171512;
+    color: #e8dfd1;
+    padding: 70px 8% 25px;
+}
+
+.contact-footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 55px;
+}
+
+.contact-footer-brand h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    font-weight: 400;
+}
+
+.contact-footer-brand h2 span {
+    color: var(--gold);
+}
+
+.contact-footer-brand p {
+    font-size: 10px;
+    line-height: 2;
+    color: #a9a092;
+    max-width: 250px;
+    margin-top: 20px;
+}
+
+.contact-footer-column h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.contact-footer-column a {
+    display: block;
+    font-size: 10px;
+    color: #aaa193;
+    margin-bottom: 14px;
+    transition: 0.3s;
+}
+
+.contact-footer-column a:hover {
+    color: var(--gold);
+}
+
+.contact-footer-bottom {
+    border-top: 1px solid #39342c;
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 9px;
+    color: #9a9184;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes contactFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .contact-details-section,
+    .contact-appointment {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-details-image {
+        min-height: 430px;
+    }
+
+    .contact-appointment-image {
+        min-height: 430px;
+    }
+
+    .contact-care-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .contact-header {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .contact-logo {
+        font-size: 21px;
+    }
+
+    .contact-logo small {
+        font-size: 6px;
+    }
+
+    .contact-header-actions {
+        gap: 12px;
+        font-size: 15px;
+    }
+
+    .contact-hero {
+        height: 480px;
+    }
+
+    .contact-intro {
+        padding: 75px 7%;
+    }
+
+    .contact-details-panel {
+        padding: 70px 9%;
+    }
+
+    .contact-details-panel h2 {
+        font-size: 43px;
+    }
+
+    .contact-enquiry-section,
+    .contact-care {
+        padding: 75px 6%;
+    }
+
+    .contact-enquiry-heading h2,
+    .contact-care-heading h2 {
+        font-size: 43px;
+    }
+
+    .contact-form-container {
+        padding: 40px 7%;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .contact-form-group.full,
+    .contact-submit,
+    .contact-form-message {
+        grid-column: 1;
+    }
+
+    .contact-appointment-content {
+        padding: 65px 9%;
+    }
+
+    .contact-appointment-content h2 {
+        font-size: 46px;
+    }
+
+    .contact-care-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-care-card img {
+        height: 280px;
+    }
+
+    .contact-footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .contact-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .contact-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-navigation {
+        width: 290px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="contact-announcement">
+    Complimentary luxury packaging on every order
+</div>
+
+
+<!-- HEADER -->
+
+<header class="contact-header">
+
+    <button class="contact-menu-toggle" id="contactMenuToggle" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <a href="index.html" class="contact-logo">
+        AURELIA <span>NOOR</span>
+        <small>ITALIAN FINE JEWELLERY</small>
+    </a>
+
+    <div class="contact-header-actions">
+        <a href="signin.html" aria-label="Sign in">
+            <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="cart.html" aria-label="Shopping bag">
+            <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+    </div>
+
+</header>
+
+
+<!-- VERTICAL NAVIGATION -->
+
+<div class="contact-overlay" id="contactOverlay"></div>
+
+<nav class="contact-navigation" id="contactNavigation">
+
+    <div class="contact-nav-top">
+
+        <div class="contact-nav-logo">
+            AURELIA NOOR
+        </div>
+
+        <button class="contact-nav-close" id="contactNavClose" aria-label="Close navigation">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="jewellery.html">Jewellery</a>
+    <a href="rings.html">Rings</a>
+    <a href="necklaces.html">Necklaces</a>
+    <a href="earrings.html">Earrings</a>
+    <a href="bracelets.html">Bracelets</a>
+    <a href="exclusive.html">Exclusive</a>
+    <a href="craftsmanship.html">Craftsmanship</a>
+    <a href="contact.html">Contact Us</a>
+
+    <div class="contact-nav-note">
+        THE ART OF ITALIAN ELEGANCE
+    </div>
+
+</nav>
+
+
+<!-- SECTION 1: HERO -->
+
+<section class="contact-hero">
+
+    <div class="contact-hero-content">
+
+        <div class="contact-eyebrow">
+            AURELIA NOOR · CLIENT SERVICES
+        </div>
+
+        <h1>We Are Here<br>For You</h1>
+
+        <div class="contact-hero-line"></div>
+
+        <p>
+            Every beautiful relationship begins with a conversation.
+            Discover the personal attention and thoughtful service
+            that define the Aurelia Noor experience.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 2: INTRODUCTION -->
+
+<section class="contact-intro">
+
+    <div class="contact-intro-label">
+        A PERSONAL CONNECTION
+    </div>
+
+    <h2>
+        Exceptional jewellery deserves
+        <span>exceptional care.</span>
+    </h2>
+
+    <p>
+        Whether you are discovering your first signature piece,
+        searching for a meaningful gift, or simply wish to know
+        more about our creations, our team is delighted to assist.
+        We believe every detail matters.
+    </p>
+
+    <div class="contact-intro-divider"></div>
+
+</section>
+
+
+<!-- SECTION 3: CONTACT DETAILS -->
+
+<section class="contact-details-section">
+
+    <div class="contact-details-panel">
+
+        <div class="contact-section-label">
+            CONNECT WITH US
+        </div>
+
+        <h2>
+            A conversation<br>begins here.
+        </h2>
+
+        <p>
+            Our client care team is available to guide you through
+            collections, orders, product enquiries and personalised
+            assistance.
+        </p>
+
+        <div class="contact-detail-item">
+
+            <h3>Write to Us</h3>
+
+            <p>
+                Replace this example with your actual customer service email.
+            </p>
+
+            <a href="mailto:YOUR-EMAIL@example.com">
+                YOUR-EMAIL@example.com
+            </a>
+
+        </div>
+
+        <div class="contact-detail-item">
+
+            <h3>Call Our Team</h3>
+
+            <p>
+                For personalised assistance and product enquiries.
+            </p>
+
+            <a href="tel:+910000000000">
+                +91 00000 00000
+            </a>
+
+        </div>
+
+        <div class="contact-detail-item">
+
+            <h3>Client Care Hours</h3>
+
+            <p>
+                Monday – Saturday<br>
+                10:00 AM – 6:00 PM
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="contact-details-image"></div>
+
+</section>
+
+
+<!-- SECTION 4: ENQUIRY FORM -->
+
+<section class="contact-enquiry-section">
+
+    <div class="contact-enquiry-heading">
+
+        <span class="contact-section-label">
+            WE WOULD LOVE TO HEAR FROM YOU
+        </span>
+
+        <h2>Send an Enquiry</h2>
+
+        <p>
+            Share your thoughts with us. Our team will be pleased to assist.
+        </p>
+
+    </div>
+
+    <div class="contact-form-container">
+
+        <form class="contact-form" id="contactEnquiryForm">
+
+            <div class="contact-form-group">
+
+                <label for="contactName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    placeholder="Your name"
+                    required
+                >
+
+            </div>
+
+            <div class="contact-form-group">
+
+                <label for="contactEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    placeholder="Your email address"
+                    required
+                >
+
+            </div>
+
+            <div class="contact-form-group">
+
+                <label for="contactPhone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="contactPhone"
+                    name="phone"
+                    placeholder="Your phone number"
+                >
+
+            </div>
+
+            <div class="contact-form-group">
+
+                <label for="contactSubject">Enquiry Type</label>
+
+                <select id="contactSubject" name="subject" required>
+
+                    <option value="">Select an enquiry</option>
+                    <option>Product Information</option>
+                    <option>Order Assistance</option>
+                    <option>Personalisation</option>
+                    <option>Private Appointment</option>
+                    <option>Other Enquiry</option>
+
+                </select>
+
+            </div>
+
+            <div class="contact-form-group full">
+
+                <label for="contactMessage">Your Message</label>
+
+                <textarea
+                    id="contactMessage"
+                    name="message"
+                    placeholder="How may we assist you?"
+                    required
+                ></textarea>
+
+            </div>
+
+            <button type="submit" class="contact-submit">
+                Send Message
+            </button>
+
+            <p class="contact-form-message" id="contactFormMessage"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 5: PRIVATE APPOINTMENT -->
+
+<section class="contact-appointment">
+
+    <div class="contact-appointment-image"></div>
+
+    <div class="contact-appointment-content">
+
+        <div class="contact-section-label">
+            AN EXCLUSIVE EXPERIENCE
+        </div>
+
+        <h2>
+            Discover the art<br>of a private visit.
+        </h2>
+
+        <p>
+            Some moments deserve a little more time.
+            Enjoy a personalised jewellery consultation
+            where our team can introduce you to distinctive
+            creations and help you find a piece that feels
+            uniquely yours.
+        </p>
+
+        <a href="mailto:YOUR-EMAIL@example.com?subject=Private%20Appointment%20Enquiry"
+           class="contact-appointment-link">
+            ENQUIRE ABOUT AN APPOINTMENT
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 6: CUSTOMER CARE -->
+
+<section class="contact-care">
+
+    <div class="contact-care-heading">
+
+        <span class="contact-section-label">
+            THE AURELIA NOOR PROMISE
+        </span>
+
+        <h2>Care in Every Detail</h2>
+
+        <p>
+            A considered experience that continues beyond the moment of discovery.
+        </p>
+
+    </div>
+
+    <div class="contact-care-grid">
+
+        <div class="contact-care-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85"
+                alt="Fine jewellery presentation"
+                loading="lazy"
+            >
+
+            <h3>Personal Guidance</h3>
+
+            <p>
+                Thoughtful assistance to help you explore our jewellery
+                and find a creation that reflects your individuality.
+            </p>
+
+        </div>
+
+
+        <div class="contact-care-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85"
+                alt="Elegant gold jewellery"
+                loading="lazy"
+            >
+
+            <h3>Product Enquiries</h3>
+
+            <p>
+                Learn more about our designs, materials, collections
+                and the details behind every creation.
+            </p>
+
+        </div>
+
+
+        <div class="contact-care-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85"
+                alt="Luxury jewellery details"
+                loading="lazy"
+            >
+
+            <h3>Aftercare Assistance</h3>
+
+            <p>
+                Our team is here to help with care guidance and
+                assistance for your treasured jewellery.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 7: CLOSING -->
+
+<section class="contact-closing">
+
+    <div class="contact-closing-content">
+
+        <h2>
+            Every detail.<br>
+            Every moment.<br>
+            Always personal.
+        </h2>
+
+        <p>
+            AURELIA NOOR · ITALIAN FINE JEWELLERY
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="contact-footer">
+
+    <div class="contact-footer-top">
+
+        <div class="contact-footer-brand">
+
+            <h2>
+                AURELIA <span>NOOR</span>
+            </h2>
+
+            <p>
+                Inspired by Italian artistry.
+                Created for those who appreciate timeless elegance
+                and exceptional craftsmanship.
+            </p>
+
+        </div>
+
+
+        <div class="contact-footer-column">
+
+            <h3>Explore</h3>
+
+            <a href="index.html">Home</a>
+            <a href="jewellery.html">Jewellery</a>
+            <a href="exclusive.html">Exclusive</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+
+        </div>
+
+
+        <div class="contact-footer-column">
+
+            <h3>Collections</h3>
+
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+
+        </div>
+
+
+        <div class="contact-footer-column">
+
+            <h3>Assistance</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="signin.html">My Account</a>
+            <a href="cart.html">Shopping Bag</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="contact-footer-bottom">
+
+        <p>© 2026 AURELIA NOOR. ALL RIGHTS RESERVED.</p>
+
+        <p>THE ART OF TIMELESS ELEGANCE</p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("contactMenuToggle");
+    const navigation = document.getElementById("contactNavigation");
+    const overlay = document.getElementById("contactOverlay");
+    const closeButton = document.getElementById("contactNavClose");
+
+    function openContactMenu() {
+        navigation.classList.add("active");
+        overlay.classList.add("active");
+    }
+
+    function closeContactMenu() {
+        navigation.classList.remove("active");
+        overlay.classList.remove("active");
+    }
+
+    menuToggle.addEventListener("click", openContactMenu);
+    closeButton.addEventListener("click", closeContactMenu);
+    overlay.addEventListener("click", closeContactMenu);
+
+    document.querySelectorAll(".contact-navigation a").forEach(function(link) {
+        link.addEventListener("click", closeContactMenu);
+    });
+
+
+    // Contact form demonstration
+
+    const contactForm = document.getElementById("contactEnquiryForm");
+    const formMessage = document.getElementById("contactFormMessage");
+
+    contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        formMessage.style.display = "block";
+
+        formMessage.textContent =
+            "Thank you for contacting Aurelia Noor. Your enquiry has been prepared successfully. Please note: this demonstration form does not send or store messages.";
+
+        contactForm.reset();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

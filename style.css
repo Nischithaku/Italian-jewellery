@@ -1,4 +1,3 @@
-
 /* =========================================================
    AURELIA NOOR
    ITALIAN FINE JEWELLERY
@@ -112,27 +111,7 @@ input {
 
 /* ================= PRELOADER ================= */
 
-.preloader {
-    position: fixed;
-    inset: 0;
-    background: var(--deep-black);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 99999;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
-}
 
-.preloader.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.preloader-content {
-    text-align: center;
-    color: var(--ivory);
-}
 
 .preloader-diamond {
     display: block;
@@ -202,11 +181,12 @@ input {
     transition: var(--transition);
 }
 
+
 .header-inner {
     max-width: 1500px;
     min-height: 88px;
     margin: auto;
-    padding: 0 5%;
+    padding: 0 2%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -402,11 +382,13 @@ input {
 
 /* ================= HERO SECTION ================= */
 
+
 .hero {
     position: relative;
     width: 100%;
     height: min(780px, calc(100vh - 122px));
     min-height: 580px;
+    margin: 0;
     background: #29231c;
     overflow: hidden;
     display: flex;
@@ -414,15 +396,20 @@ input {
     color: var(--white);
 }
 
+
+
 .hero-video {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
     z-index: 0;
+    display: block;
 }
+
 
 .hero-overlay {
     position: absolute;
@@ -712,7 +699,7 @@ input {
     max-width: 650px;
     margin: 15px auto;
     color: var(--text-light);
-    font-size: 18px;
+    font-size: 13px;
     line-height: 2;
 }
 
@@ -1740,11 +1727,22 @@ input {
 
     /* MOBILE HERO */
 
-    .hero {
-        min-height: 650px;
-        height: calc(100svh - 102px);
-        max-height: 850px;
-    }
+    
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    margin-top: 0;
+    background: #29231c;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+}
+
+
 
     .hero-video {
         object-position: 58% center;
@@ -2394,4 +2392,974 @@ input {
 }
 #jewelleryGrid {
     scroll-margin-top: 100px;
+}
+
+/* LUXURY VERTICAL SIDEBAR */
+
+
+    body {
+    padding-left: 0 !important;
+}
+
+
+.luxury-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 190px;
+    height: 100vh;
+    background: #f5f1e9;
+    z-index: 1000;
+    padding: 45px 25px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #e4dccd;
+}
+
+.sidebar-logo {
+    display: block;
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: #211f1b;
+}
+
+.sidebar-logo span {
+    display: block;
+    font-size: 23px;
+    letter-spacing: 7px;
+    margin-top: 5px;
+}
+
+.sidebar-logo small {
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 7px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    color: #a18a61;
+}
+
+.sidebar-divider {
+    height: 1px;
+    width: 100%;
+    background: #d9cfbd;
+    margin: 28px 0;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.sidebar-nav a,
+.sidebar-bottom a {
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #49443b;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-bottom a:hover {
+    color: #ad9160;
+    padding-left: 5px;
+}
+
+.sidebar-nav a.active {
+    color: #a48753;
+    position: relative;
+}
+
+.sidebar-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    background: #b49a68;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.sidebar-bottom {
+    text-align: center;
+}
+
+.sidebar-bottom .sidebar-divider {
+    margin-bottom: 22px;
+}
+
+.sidebar-bottom p {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    color: #a18a61;
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        padding-left: 0;
+    }
+
+    .luxury-sidebar {
+        position: absolute;
+        width: 100%;
+        height: auto;
+        min-height: 95px;
+        padding: 15px 20px;
+        flex-direction: row;
+        align-items: center;
+        border-right: 0;
+        border-bottom: 1px solid #e4dccd;
+    }
+
+    .sidebar-logo {
+        font-size: 21px;
+    }
+
+    .sidebar-logo span {
+        font-size: 17px;
+    }
+
+    .sidebar-logo small {
+        font-size: 6px;
+        margin-top: 7px;
+    }
+
+    .sidebar-divider {
+        display: none;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px 15px;
+        max-width: 55%;
+    }
+
+    .sidebar-nav a {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .sidebar-nav a.active::before {
+        display: none;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+}
+
+.hero-video {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: none;
+}
+
+/* LUXURY HORIZONTAL NAVIGATION */
+
+.luxury-navbar {
+    position: relative;
+    width: 100%;
+    min-height: 85px;
+    background: #171410;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    z-index: 1000;
+}
+
+.navbar-logo {
+    color: #d6bd8b;
+    text-decoration: none;
+    font-size: 23px;
+    letter-spacing: 4px;
+    font-family: serif;
+}
+
+.navbar-logo span {
+    color: #fff;
+}
+
+.navbar-logo small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    color: #b9a27a;
+}
+
+/* THREE-LINE MENU BUTTON */
+
+
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--black);
+    font-size: 19px;
+    cursor: pointer;
+    padding: 10px;
+    position: relative;
+    z-index: 1000000;
+}
+
+
+.menu-toggle span {
+    width: 21px;
+    height: 2px;
+    background: #d6bd8b;
+    transition: 0.3s;
+}
+
+/* HORIZONTAL MENU */
+
+
+/* VERTICAL LUXURY NAVIGATION MENU */
+
+/* HEADER AND VERTICAL HAMBURGER MENU */
+
+
+
+.main-header {
+    position: relative;
+    width: 100%;
+    z-index: 9999;
+    background: #f5f1e9;
+}
+
+.header-inner {
+    position: relative;
+    width: 100%;
+}
+
+
+
+.horizontal-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 260px;
+    background: #f5f1e9;
+    z-index: 10000;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+
+    gap: 0;
+    padding: 0 25px;
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+
+    border-right: 1px solid #d8cbb5;
+    box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.12);
+
+    transition: max-height 0.4s ease,
+                opacity 0.3s ease,
+                padding 0.4s ease,
+                visibility 0.3s ease;
+}
+
+.horizontal-menu.active {
+    max-height: 600px;
+    padding: 20px 25px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.horizontal-menu a {
+    display: block;
+    color: #30291f;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+
+    padding: 16px 5px;
+    border-bottom: 1px solid #e4dccd;
+
+    transition: 0.3s;
+}
+
+.horizontal-menu a:hover {
+    color: #b49a68;
+    padding-left: 12px;
+}
+
+
+#bagCount {
+    color: #d6bd8b;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .horizontal-menu {
+        gap: 20px;
+    }
+
+    .horizontal-menu.active {
+        max-height: 350px;
+    }
+}
+
+/* HORIZONTAL NAVIGATION MENU */
+
+.header-inner {
+    position: relative;
+}
+
+.horizontal-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #f5f1e9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s ease;
+    z-index: 1001;
+}
+
+.horizontal-menu.active {
+    max-height: 120px;
+    padding: 22px 20px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.horizontal-menu a {
+    color: #29231c;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.horizontal-menu a:hover {
+    color: #b49a68;
+}
+
+/* FORCE NAVIGATION OPTIONS INTO A VERTICAL LIST */
+
+header .header-inner nav.horizontal-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    width: 260px !important;
+    gap: 0 !important;
+}
+
+header .header-inner nav.horizontal-menu a {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    padding: 16px 5px !important;
+}
+
+/* FINAL FIX - VERTICAL NAVIGATION */
+
+header .header-inner nav#horizontalMenu {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-flow: row !important;
+    justify-content: start !important;
+    align-items: stretch !important;
+    width: 260px !important;
+    gap: 0 !important;
+}
+
+header .header-inner nav#horizontalMenu a {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    padding: 16px 5px !important;
+}
+
+/* FIX MENU HEIGHT - SHOW ALL NAVIGATION OPTIONS */
+
+header .header-inner nav#horizontalMenu.active {
+    max-height: 600px !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    padding: 20px 25px !important;
+}
+
+header .header-inner nav#horizontalMenu.active a {
+    display: block !important;
+    min-height: 48px;
+    flex-shrink: 0;
+}
+.customer-welcome {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color:var(--black);
+    text-transform: uppercase;
+    margin-left: 15px;
+}
+
+.customer-welcome span {
+    color: #171512;
+    font-weight: 600;
+}
+
+@media(max-width: 768px) {
+    .customer-welcome {
+        font-size: 10px;
+        margin: 10px 0;
+    }
+}
+.logout-btn {
+    background: transparent;
+    border: 1px solid #b69a65;
+    color: #b69a65;
+    padding: 9px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-left: 12px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #b69a65;
+    color: white;
+}
+
+/* COOKIE CONSENT BANNER */
+
+.cookie-banner {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(900px, 92%);
+    background: #171512;
+    color: white;
+    padding: 28px 32px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    z-index: 99999;
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    border: 1px solid #b69a65;
+    animation: cookieAppear .7s ease;
+}
+
+.cookie-content {
+    flex: 1;
+}
+
+.cookie-label {
+    color: #c5a875;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.cookie-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 400;
+    margin: 10px 0;
+}
+
+.cookie-content p {
+    color: #d5d0c5;
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.cookie-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #d7bd8b;
+    font-size: 10px;
+    border-bottom: 1px solid #b69a65;
+    padding-bottom: 4px;
+}
+
+.cookie-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 160px;
+}
+
+.cookie-actions button {
+    padding: 13px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.cookie-accept {
+    background: #b69a65;
+    border: 1px solid #b69a65;
+    color: white;
+}
+
+.cookie-accept:hover {
+    background: #927747;
+}
+
+.cookie-reject {
+    background: transparent;
+    border: 1px solid #8c816e;
+    color: white;
+}
+
+.cookie-reject:hover {
+    border-color: #d7bd8b;
+    color: #d7bd8b;
+}
+
+@keyframes cookieAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 25px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media(max-width: 650px) {
+    .cookie-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 23px;
+        bottom: 12px;
+        gap: 18px;
+    }
+
+    .cookie-actions {
+        flex-direction: row;
+    }
+
+    .cookie-actions button {
+        flex: 1;
+        font-size: 8px;
+    }
+}
+/* SIDEBAR BOTTOM LINKS */
+.sidebar-bottom > a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 16px 0;
+    line-height: 1.8;
+}
+
+.sidebar-bottom a span {
+    margin-left: 5px;
+}
+
+/* HAMBURGER NAVIGATION */
+
+
+.main-header {
+    position: relative;
+    z-index: 99999;
+    width: 100%;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 18px 35px;
+    position: relative;
+    z-index: 99999;
+}
+
+
+/* MENU ICON */
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 35px;
+    height: 35px;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: #c6a66b;
+    transition: 0.3s ease;
+}
+
+/* HIDDEN MENU */
+
+nav#horizontalMenu {
+    position: absolute;
+    top: 100%;
+    left: 35px;
+    width: 260px;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    padding: 0 25px;
+    background: #171717;
+    display: flex;
+    flex-direction: column;
+    transition: 0.4s ease;
+}
+
+/* OPEN MENU */
+
+nav#horizontalMenu.active {
+    max-height: 600px;
+    overflow-y: auto;
+    visibility: visible;
+    opacity: 1;
+    padding: 20px 25px;
+}
+
+nav#horizontalMenu a {
+    display: block;
+    padding: 16px 5px;
+    color: #f5f0e6;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(198,166,107,0.2);
+    transition: 0.3s ease;
+}
+
+nav#horizontalMenu a:hover,
+nav#horizontalMenu a.active {
+    color: #c6a66b;
+    padding-left: 12px;
+}
+
+/* AURELIA NOOR - IVORY HAMBURGER MENU */
+
+nav#horizontalMenu {
+    background: #f7f3ed !important;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* NAVIGATION LINKS */
+
+nav#horizontalMenu a {
+    color: #29251f !important;
+    text-align: left;
+    width: 100%;
+    border-bottom: 1px solid rgba(181, 145, 82, 0.25);
+    padding: 16px 10px;
+}
+
+/* HOVER EFFECT */
+
+nav#horizontalMenu a:hover,
+nav#horizontalMenu a.active {
+    color: #b89555 !important;
+    background: transparent;
+}
+
+/* MENU ICON */
+
+.menu-toggle span {
+    background: #b89555;
+}
+
+/* NECKLACES PAGE HAMBURGER MENU FIX */
+
+.main-header {
+    position: relative;
+    z-index: 99999;
+    overflow: visible;
+}
+
+.header-inner {
+    position: relative;
+    overflow: visible;
+}
+
+.horizontal-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 260px;
+    z-index: 99999;
+    background: #f5f1e9;
+
+    display: flex;
+    flex-direction: column;
+
+    max-height: 0;
+    padding: 0 25px;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+
+    transition: max-height 0.4s ease,
+                opacity 0.3s ease,
+                padding 0.4s ease;
+}
+
+.horizontal-menu.active {
+    max-height: 600px;
+    padding: 20px 25px;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* FIX: HAMBURGER MENU VISIBILITY */
+
+.main-header {
+    position: relative;
+    z-index: 99999;
+    overflow: visible;
+}
+
+.header-inner {
+    position: relative;
+    overflow: visible;
+}
+
+#horizontalMenu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    width: 260px !important;
+    background: #f5f1e9 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 25px !important;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 999999 !important;
+    border: 1px solid #d8cbb5;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease;
+}
+
+#horizontalMenu.active {
+    max-height: 600px !important;
+    padding: 20px 25px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#horizontalMenu a {
+    display: block !important;
+    padding: 13px 0 !important;
+    color: #29251f !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid #ded5c7;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+/* AURELIA NOOR COOKIE CONSENT */
+
+/* AURELIA NOOR - HAMBURGER MENU FIX */
+
+.main-header {
+    position: relative;
+    z-index: 99999;
+    overflow: visible;
+}
+
+.header-inner {
+    position: relative;
+    overflow: visible;
+}
+
+#horizontalMenu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    width: 260px !important;
+    background: #f5f1e9 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 25px !important;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 999999 !important;
+    border: 1px solid #d8cbb5;
+    transition: max-height 0.4s ease,
+                opacity 0.3s ease,
+                padding 0.3s ease;
+}
+
+#horizontalMenu.active {
+    max-height: 600px !important;
+    padding: 20px 25px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#horizontalMenu a {
+    display: block !important;
+    padding: 13px 0 !important;
+    color: #29251f !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid #ded5c7;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   AURELIA NOOR - FINAL HAMBURGER NAVIGATION
+========================================= */
+
+.main-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 99999;
+    overflow: visible;
+}
+
+.header-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: visible;
+}
+
+/* HAMBURGER BUTTON */
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: #29251f;
+    font-size: 21px;
+    cursor: pointer;
+    position: relative;
+    z-index: 100000;
+}
+
+/* VERTICAL MENU */
+
+#horizontalMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 260px;
+    max-height: 0;
+    padding: 0 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    background: #f5f1e9;
+    border: 1px solid #d8cbb5;
+    box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.12);
+    z-index: 100001;
+    transition:
+        max-height 0.4s ease,
+        opacity 0.3s ease,
+        padding 0.4s ease,
+        visibility 0.3s ease;
+}
+
+#horizontalMenu.active {
+    max-height: 600px;
+    padding: 20px 25px;
+    visibility: visible;
+    opacity: 1;
+    overflow-y: auto;
+}
+
+#horizontalMenu a {
+    display: block;
+    width: 100%;
+    padding: 13px 0;
+    color: #29251f;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid #ded5c7;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+#horizontalMenu a:hover {
+    color: #b89555;
+    padding-left: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    #horizontalMenu {
+        width: 260px;
+    }
+}
+
+/* DESKTOP */
+
+@media (min-width: 769px) {
+    .menu-toggle {
+        display: flex;
+    }
 }

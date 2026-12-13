@@ -807,36 +807,46 @@
 </head>
 
 <body data-collection="rings">
+    
+<!-- AURELIA NOOR VERTICAL SIDEBAR -->
+
+
+<!-- HIDDEN VERTICAL NAVIGATION MENU -->
+
+<header class="main-header">
+    <div class="header-inner">
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="index.html" class="navbar-logo">
+            AURELIA NOOR
+        </a>
+
+    </div>
+
+    <nav class="horizontal-menu" id="horizontalMenu">
+        <a href="index.html">Home</a>
+        <a href="jewellery.html">Jewellery</a>
+        <a href="rings.html" class="active">Rings</a>
+        <a href="necklaces.html">Necklaces</a>
+        <a href="earrings.html">Earrings</a>
+        <a href="bracelets.html">Bracelets</a>
+        <a href="exclusive.html">Exclusive</a>
+        <a href="signin.html">My Account</a>
+        <a href="cart.html">Shopping Bag</a>
+    </nav>
+</header>
+
 
     <!-- HEADER -->
 
-    <header class="jewellery-header">
-
-        <a href="index.html" class="jewellery-logo">
-            AURELIA <span>NOOR</span>
-        </a>
-
-        <nav class="jewellery-nav">
-            <a href="index.html">Home</a>
-            <a href="index.html#collections">Collections</a>
-            <a href="jewellery.html" class="active">Jewellery</a>
-            <a href="index.html#story">Our Story</a>
-            <a href="index.html#craftsmanship">Craftsmanship</a>
-            <a href="index.html#exclusives">Exclusives</a>
-        </nav>
-
-        <div class="jewellery-header-icons">
-            <a href="signin.html" aria-label="Sign in">
-                <i class="fa-regular fa-user"></i>
-            </a>
-
-            <a href="cart.html" aria-label="Shopping bag">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span id="bagCount">0</span>
-            </a>
-        </div>
-
-    </header>
+    
 
 
     <!-- COLLECTION HERO -->
@@ -1794,54 +1804,55 @@ if (pageCategory) {
 
 cards.forEach(card => {
 
-    function openProductPage() {
 
-        const name = card.dataset.name;
-        const price = Number(card.dataset.price) || 0;
-        const description = card.dataset.description || "";
-        const category = card.dataset.category || "";
+function openProductPage() {
 
-        let images = [];
+    const name = card.dataset.name;
+    const price = Number(card.dataset.price) || 0;
+    const description = card.dataset.description || "";
+    const category = card.dataset.category || "Rings";
 
-        try {
-            images = JSON.parse(card.dataset.images || "[]");
-        } catch (error) {
-            console.error("Invalid product images:", name, error);
-        }
+    let images = [];
 
-        // Get the main product image
-        const listingImage = card.querySelector(".product-image-box img");
-
-        if (listingImage && listingImage.src) {
-
-            const firstImage = listingImage.src;
-
-            images = [
-                firstImage,
-                ...images.filter(image => image !== firstImage)
-            ];
-
-        }
-
-        // Prepare complete product information
-        const product = {
-            name: name,
-            price: price,
-            description: description,
-            category: category,
-            images: images
-        };
-
-        // Save product information
-        sessionStorage.setItem(
-            "selectedProduct",
-            JSON.stringify(product)
-        );
-
-        // Open product details page
-        window.location.href = "product-details.html";
-
+    try {
+        images = JSON.parse(card.dataset.images || "[]");
+    } catch (error) {
+        console.error("Invalid product images:", name, error);
     }
+
+    // Get the main product image
+    const listingImage = card.querySelector(".product-image-box img");
+
+    if (listingImage && listingImage.src) {
+        const firstImage = listingImage.src;
+
+        images = [
+            firstImage,
+            ...images.filter(image => image !== firstImage)
+        ];
+    }
+
+    // Prepare complete product information
+    const product = {
+        name: name,
+        price: price,
+        description: description,
+        category: category,
+        image: images[0] || "",
+        images: images
+    };
+
+    // Save selected product
+    sessionStorage.setItem(
+        "selectedProduct",
+        JSON.stringify(product)
+    );
+
+    // Open product details page
+    window.location.href = "product-details.html";
+
+}
+
 
     const imageBox = card.querySelector(".product-image-box");
     const viewButton = card.querySelector(".quick-view");
@@ -2218,6 +2229,31 @@ cards.forEach(card => {
         });
 
     </script>
+
+/* HAMBURGER MENU FUNCTION */
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const horizontalMenu = document.getElementById("horizontalMenu");
+
+if (menuToggle && horizontalMenu) {
+    menuToggle.addEventListener("click", function () {
+
+        horizontalMenu.classList.toggle("active");
+
+        const isOpen = horizontalMenu.classList.contains("active");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        menuToggle.innerHTML = isOpen
+            ? '<span style="transform:translateY(8px) rotate(45deg)"></span><span style="opacity:0"></span><span style="transform:translateY(-8px) rotate(-45deg)"></span>'
+            : '<span></span><span></span><span></span>';
+    });
+}
+</script>
 
 </body>
 </html>

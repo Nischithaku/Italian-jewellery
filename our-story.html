@@ -864,47 +864,6 @@
            RESPONSIVE DESIGN
         ========================================== */
 
-        @media (max-width: 900px) {
-
-            .story-origin,
-            .design-section {
-
-                grid-template-columns: 1fr;
-
-            }
-
-            .origin-image {
-
-                min-height: 480px;
-
-            }
-
-            .design-image {
-
-                min-height: 480px;
-
-            }
-
-            .origin-content,
-            .design-content {
-
-                padding: 75px 9%;
-
-            }
-
-            .values-grid {
-
-                grid-template-columns: 1fr 1fr;
-
-            }
-
-            .footer-top {
-
-                grid-template-columns: repeat(2, 1fr);
-
-            }
-
-        }
 
 
         @media (max-width: 600px) {
@@ -1043,24 +1002,7 @@
     z-index: 1000;
 }
 
-.navbar {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-}
 
-.nav-links {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
 
 .nav-links li {
     list-style: none;
@@ -1079,9 +1021,7 @@
     gap: 22px;
 }
 
-.menu-toggle {
-    display: none;
-}
+
 
 /* TABLET AND MOBILE */
 
@@ -1114,77 +1054,141 @@
     }
 }
 
+/* OUR STORY NAVBAR VISIBILITY FIX */
+
+.main-header {
+    display: block;
+    width: 100%;
+    position: relative;
+    z-index: 1000;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-toggle {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: transparent;
+    border: none;
+    color: #171613;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.menu-toggle i {
+    display: inline-block !important;
+    visibility: visible !important;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block !important;
+    }
+}
+
+
     </style>
 
 </head>
 
 
 <body>
+    
 
 
     <!-- ==========================================
          HEADER
     ========================================== -->
 
-    <header class="header">
+    
 
-        <nav class="navbar">
+<header class="main-header" id="mainHeader">
 
-            <a href="index.html" class="logo">
-                AURELIA NOOR
-            </a>
+    <div class="header-inner">
 
-            <ul class="nav-links">
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-                <li>
-                    <a href="index.html">Home</a>
-                </li>
+        <a href="index.html" class="brand-logo">
+            <span class="logo-symbol">✧</span>
+            <span class="logo-text">
+                AURELIA <span>NOOR</span>
+                <small>ITALIAN FINE JEWELLERY</small>
+            </span>
+        </a>
 
-                <li>
-                    <a href="collections.html">Collections</a>
-                </li>
+        <div class="header-actions">
 
-                <li>
-                    <a href="jewellery.html">Jewellery</a>
-                </li>
+            <button class="header-icon search-toggle"
+                    id="searchToggle"
+                    aria-label="Search jewellery">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
 
-                <li>
-                    <a href="our-story.html" class="active">Our Story</a>
-                </li>
+            <a href="signin.html" class="header-account">Sign In</a>
 
-                <li>
-                    <a href="craftsmanship.html">Craftsmanship</a>
-                </li>
-
-                <li>
-                    <a href="exclusives.html">Exclusives</a>
-                </li>
-
-            </ul>
-
-
-            <div class="nav-icons">
-
-                <a href="signin.html" aria-label="Sign in">
-                    <i class="fa-regular fa-user"></i>
-                </a>
-
-                <a href="cart.html" aria-label="Shopping bag">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                </a>
-
+            <div class="customer-welcome" id="customerWelcome">
+                Welcome, Guest
             </div>
 
-
-            <button class="menu-toggle" aria-label="Open navigation menu">
-
-                <i class="fa-solid fa-bars"></i>
-
+            <button id="logoutBtn" class="logout-btn" style="display:none;">
+                Logout
             </button>
+
+            <a href="signup.html" class="header-account">Sign Up</a>
+
+            <a href="cart.html" class="header-icon bag-icon"
+               aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+        </div>
+
+        <nav class="horizontal-menu" id="horizontalMenu">
+
+            <a href="index.html">Home</a>
+            <a href="jewellery.html">Jewellery</a>
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+            <a href="exclusive.html">Exclusive</a>
 
         </nav>
 
-    </header>
+    </div>
+
+    <div class="search-panel" id="searchPanel">
+
+        <form action="jewellery.html" method="GET">
+
+            <input type="search"
+                   name="search"
+                   placeholder="Search your favourite jewellery..."
+                   aria-label="Search jewellery">
+
+            <button type="submit" aria-label="Submit search">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+
 
 
 
@@ -1670,55 +1674,75 @@
         // MOBILE NAVIGATION
         // ==========================================
 
-        const menuToggle =
-            document.querySelector(".menu-toggle");
+        
+// ==========================================
+// MOBILE NAVIGATION
+// ==========================================
 
-        const navLinks =
-            document.querySelector(".nav-links");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("horizontalMenu");
 
+if (menuToggle && mainNav) {
 
-        if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function (event) {
 
-            menuToggle.addEventListener("click", function () {
+        event.stopPropagation();
 
-                navLinks.classList.toggle("active");
+        mainNav.classList.toggle("active");
 
-                const isOpen =
-                    navLinks.classList.contains("active");
+        const icon = menuToggle.querySelector("i");
 
-                menuToggle.innerHTML = isOpen
-                    ? '<i class="fa-solid fa-xmark"></i>'
-                    : '<i class="fa-solid fa-bars"></i>';
+        const isOpen = mainNav.classList.contains("active");
 
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    String(isOpen)
-                );
+        if (icon) {
+            icon.classList.toggle("fa-bars", !isOpen);
+            icon.classList.toggle("fa-xmark", isOpen);
+        }
 
-            });
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
 
+    });
 
-            navLinks.querySelectorAll("a").forEach(link => {
+    mainNav.querySelectorAll("a").forEach(function (link) {
 
-                link.addEventListener("click", () => {
+        link.addEventListener("click", function () {
 
-                    navLinks.classList.remove("active");
+            mainNav.classList.remove("active");
 
-                    menuToggle.innerHTML =
-                        '<i class="fa-solid fa-bars"></i>';
+            const icon = menuToggle.querySelector("i");
 
-                    menuToggle.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
+            if (icon) {
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+            }
 
-                });
+            menuToggle.setAttribute("aria-expanded", "false");
 
-            });
+        });
+
+    });
+
+    document.addEventListener("click", function (event) {
+
+        if (!mainNav.contains(event.target) &&
+            !menuToggle.contains(event.target)) {
+
+            mainNav.classList.remove("active");
+
+            const icon = menuToggle.querySelector("i");
+
+            if (icon) {
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+            }
+
+            menuToggle.setAttribute("aria-expanded", "false");
 
         }
 
+    });
 
+}
 
         // ==========================================
         // SCROLL REVEAL ANIMATION

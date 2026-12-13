@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Account | Aurelia Noor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8f5ef;
+    color: #28241f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ANNOUNCEMENT */
+
+.account-announcement {
+    background: #191714;
+    color: #e5d2ae;
+    text-align: center;
+    padding: 11px;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* HEADER */
+
+.account-header {
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e4ddd1;
+}
+
+.account-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+}
+
+.account-header-links {
+    display: flex;
+    gap: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* HERO */
+
+.account-hero {
+    padding: 75px 8%;
+    background:
+    linear-gradient(rgba(30,25,20,.65),rgba(30,25,20,.65)),
+    url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=85')
+    center/cover no-repeat;
+    color: white;
+}
+
+.account-hero span {
+    color: #dfc49a;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.account-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 65px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.account-hero p {
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 2;
+}
+
+/* MAIN */
+
+.account-container {
+    max-width: 1250px;
+    margin: 65px auto;
+    padding: 0 35px;
+}
+
+.account-heading {
+    margin-bottom: 35px;
+}
+
+.account-heading span {
+    color: #a48658;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.account-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+/* DASHBOARD GRID */
+
+.account-grid {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 35px;
+}
+
+/* SIDEBAR */
+
+.account-sidebar {
+    background: #f0ebe2;
+    padding: 30px 25px;
+    height: fit-content;
+}
+
+.account-profile {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #d8cdbd;
+}
+
+.account-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #25221e;
+    color: #e7d2ac;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin: 0 auto 15px;
+}
+
+.account-profile h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.account-profile p {
+    font-size: 10px;
+    color: #81796e;
+    margin-top: 7px;
+    word-break: break-word;
+}
+
+.account-nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.account-nav a {
+    padding: 16px 5px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #ded5c8;
+    transition: .3s;
+}
+
+.account-nav a:hover,
+.account-nav a.active {
+    color: #a48658;
+    padding-left: 12px;
+}
+
+.account-nav button {
+    border: none;
+    background: none;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 16px 5px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #9b493d;
+}
+
+/* CONTENT */
+
+.account-content {
+    min-width: 0;
+}
+
+.welcome-card {
+    background: white;
+    padding: 35px;
+    border: 1px solid #eee7dc;
+    margin-bottom: 25px;
+}
+
+.welcome-card span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a48658;
+}
+
+.welcome-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.welcome-card p {
+    font-size: 11px;
+    color: #81796e;
+    line-height: 2;
+}
+
+/* QUICK LINKS */
+
+.account-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.account-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #eee7dc;
+    transition: .3s;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    border-color: #b49a70;
+}
+
+.account-card .card-icon {
+    font-size: 25px;
+    color: #a48658;
+    margin-bottom: 18px;
+}
+
+.account-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.account-card p {
+    font-size: 10px;
+    color: #81796e;
+    line-height: 1.8;
+}
+
+.account-card a {
+    display: inline-block;
+    font-size: 10px;
+    color: #9a7950;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    border-bottom: 1px solid #b49a70;
+    padding-bottom: 5px;
+}
+
+/* PERSONAL DETAILS */
+
+.details-section {
+    background: white;
+    border: 1px solid #eee7dc;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.details-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee7dc;
+    font-size: 11px;
+}
+
+.detail-row span:first-child {
+    color: #887d6e;
+    letter-spacing: 1px;
+}
+
+.detail-row span:last-child {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ORDERS */
+
+.empty-orders {
+    background: #f0ebe2;
+    padding: 35px;
+    text-align: center;
+}
+
+.empty-orders h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.empty-orders p {
+    font-size: 11px;
+    color: #81796e;
+    line-height: 2;
+}
+
+.shop-button {
+    display: inline-block;
+    margin-top: 20px;
+    background: #25221e;
+    color: white;
+    padding: 15px 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* FOOTER */
+
+.account-footer {
+    background: #191714;
+    color: #aaa195;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.account-footer p {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-sidebar {
+        width: 100%;
+    }
+
+    .account-hero h1 {
+        font-size: 48px;
+    }
+
+}
+
+@media(max-width:550px) {
+
+    .account-header {
+        height: 70px;
+        padding: 0 4%;
+    }
+
+    .account-logo {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .account-header-links {
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    .account-container {
+        padding: 0 18px;
+        margin: 40px auto;
+    }
+
+    .account-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .account-hero {
+        padding: 55px 25px;
+    }
+
+    .account-hero h1 {
+        font-size: 42px;
+    }
+
+    .welcome-card {
+        padding: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="account-announcement">
+AURELIA NOOR — THE ART OF TIMELESS ELEGANCE
+</div>
+
+<header class="account-header">
+
+    <a href="index.html" class="account-logo">
+        AURELIA NOOR
+    </a>
+
+    <div class="account-header-links">
+        <a href="index.html">HOME</a>
+        <a href="jewellery.html">COLLECTION</a>
+        <a href="cart.html">BAG</a>
+    </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="account-hero">
+
+    <span>YOUR PERSONAL SPACE</span>
+
+    <h1>My Account</h1>
+
+    <p>
+        A personal journey through the world of
+        Aurelia Noor. Discover elegance in every detail.
+    </p>
+
+</section>
+
+<!-- MAIN ACCOUNT -->
+
+<main class="account-container">
+
+    <div class="account-heading">
+
+        <span>EXCLUSIVE CUSTOMER EXPERIENCE</span>
+
+        <h2>Account Overview</h2>
+
+    </div>
+
+    <div class="account-grid">
+
+        <!-- SIDEBAR -->
+
+        <aside class="account-sidebar">
+
+            <div class="account-profile">
+
+                <div class="account-avatar" id="accountAvatar">
+                    A
+                </div>
+
+                <h3 id="sidebarName">Customer</h3>
+
+                <p id="sidebarEmail">customer@email.com</p>
+
+            </div>
+
+            <nav class="account-nav">
+
+                <a href="#overview" class="active">
+                    MY OVERVIEW
+                </a>
+
+                <a href="#personal">
+                    PERSONAL DETAILS
+                </a>
+
+                <a href="#orders">
+                    MY ORDERS
+                </a>
+
+                <a href="wishlist.html">
+                    MY WISHLIST
+                </a>
+
+                <a href="cart.html">
+                    SHOPPING BAG
+                </a>
+
+                <a href="shipping.html">
+                    SHIPPING INFORMATION
+                </a>
+
+                <button type="button" id="accountLogout">
+                    SIGN OUT ↗
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- DASHBOARD CONTENT -->
+
+        <section class="account-content">
+
+            <!-- OVERVIEW -->
+
+            <div id="overview" class="welcome-card">
+
+                <span>WELCOME TO AURELIA NOOR</span>
+
+                <h2>
+                    Welcome back,
+                    <span id="customerName">Customer</span>
+                </h2>
+
+                <p>
+                    Your journey with Aurelia Noor continues.
+                    Explore exquisite creations, discover your
+                    favourite pieces and enjoy a personal
+                    jewellery experience.
+                </p>
+
+            </div>
+
+            <!-- QUICK ACCESS -->
+
+            <div class="account-cards">
+
+                <div class="account-card">
+
+                    <div class="card-icon">◇</div>
+
+                    <h3>My Orders</h3>
+
+                    <p>
+                        Discover your purchases and
+                        keep track of your jewellery orders.
+                    </p>
+
+                    <a href="#orders">VIEW ORDERS →</a>
+
+                </div>
+
+                <div class="account-card">
+
+                    <div class="card-icon">♡</div>
+
+                    <h3>My Wishlist</h3>
+
+                    <p>
+                        Keep your favourite jewellery
+                        creations close to your heart.
+                    </p>
+
+                    <a href="wishlist.html">EXPLORE WISHLIST →</a>
+
+                </div>
+
+                <div class="account-card">
+
+                    <div class="card-icon">♧</div>
+
+                    <h3>Shopping Bag</h3>
+
+                    <p>
+                        Revisit the jewellery pieces
+                        waiting in your shopping bag.
+                    </p>
+
+                    <a href="cart.html">VIEW BAG →</a>
+
+                </div>
+
+                <div class="account-card">
+
+                    <div class="card-icon">✧</div>
+
+                    <h3>Discover Jewellery</h3>
+
+                    <p>
+                        Explore timeless designs
+                        created to celebrate individuality.
+                    </p>
+
+                    <a href="jewellery.html">SHOP COLLECTION →</a>
+
+                </div>
+
+            </div>
+
+            <!-- PERSONAL DETAILS -->
+
+            <div class="details-section" id="personal">
+
+                <h3>Personal Information</h3>
+
+                <div class="detail-row">
+
+                    <span>FULL NAME</span>
+
+                    <span id="detailName">Customer</span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>EMAIL ADDRESS</span>
+
+                    <span id="detailEmail">customer@email.com</span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>ACCOUNT STATUS</span>
+
+                    <span>Registered Customer</span>
+
+                </div>
+
+            </div>
+
+            <!-- ORDERS -->
+
+            <div class="details-section" id="orders">
+
+                <h3>My Orders</h3>
+
+                <div class="empty-orders">
+
+                    <h3>Your Journey Begins Here</h3>
+
+                    <p>
+                        Your order history will appear here
+                        once you complete your first purchase
+                        with Aurelia Noor.
+                    </p>
+
+                    <a href="jewellery.html" class="shop-button">
+                        DISCOVER JEWELLERY
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="account-footer">
+
+    <p>
+        © 2026 AURELIA NOOR. ALL RIGHTS RESERVED.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =================================
+   AURELIA NOOR CUSTOMER ACCOUNT
+================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    // GET CURRENT CUSTOMER
+
+    let currentUser = null;
+
+    try {
+
+        const localUser =
+            localStorage.getItem("aureliaCurrentUser");
+
+        const sessionUser =
+            sessionStorage.getItem("aureliaCurrentUser");
+
+        currentUser = JSON.parse(localUser || sessionUser);
+
+    } catch(error) {
+
+        currentUser = null;
+
+    }
+
+    // CHECK LOGIN STATUS
+
+    if (!currentUser || !currentUser.email) {
+
+        alert("Please sign in to access your account.");
+
+        window.location.href = "signin.html";
+
+        return;
+
+    }
+
+    // DISPLAY CUSTOMER DETAILS
+
+    const name = currentUser.name || "Customer";
+
+    const email = currentUser.email;
+
+    document.getElementById("customerName").textContent = name;
+
+    document.getElementById("sidebarName").textContent = name;
+
+    document.getElementById("sidebarEmail").textContent = email;
+
+    document.getElementById("detailName").textContent = name;
+
+    document.getElementById("detailEmail").textContent = email;
+
+    // CUSTOMER INITIAL
+
+    const initial = name.trim().charAt(0).toUpperCase();
+
+    document.getElementById("accountAvatar").textContent =
+        initial || "A";
+
+
+    // SIGN OUT
+
+    document.getElementById("accountLogout")
+    .addEventListener("click", function() {
+
+        const confirmLogout = confirm(
+            "Are you sure you want to sign out of Aurelia Noor?"
+        );
+
+        if (confirmLogout) {
+
+            localStorage.removeItem("aureliaCurrentUser");
+
+            sessionStorage.removeItem("aureliaCurrentUser");
+
+            window.location.href = "signin.html";
+
+        }
+
+    });
+
+
+    // ACTIVE SIDEBAR LINKS
+
+    document.querySelectorAll(".account-nav a").forEach(link => {
+
+        link.addEventListener("click", function() {
+
+            document.querySelectorAll(".account-nav a")
+            .forEach(item => item.classList.remove("active"));
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+```
