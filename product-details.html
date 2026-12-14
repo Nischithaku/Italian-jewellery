@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root {
@@ -732,53 +732,103 @@ button {
 </head>
 
 <body>
-    <aside class="luxury-sidebar">
+    <!-- ANNOUNCEMENT BAR -->
 
-    <a href="index.html" class="sidebar-logo">
-        AURELIA
-        <span>NOOR</span>
-        <small>ITALIAN FINE JEWELLERY</small>
-    </a>
-
-    <div class="sidebar-divider"></div>
-
-    <nav class="sidebar-nav">
-        <a href="index.html">Home</a>
-        <a href="jewellery.html">Jewellery</a>
-        <a href="rings.html">Rings</a>
-        <a href="necklaces.html">Necklaces</a>
-        <a href="earrings.html">Earrings</a>
-        <a href="bracelets.html">Bracelets</a>
-        <a href="exclusive.html">Exclusive</a>
-    </nav>
-
-    <div class="sidebar-bottom">
-        <div class="sidebar-divider"></div>
-        <a href="cart.html">Shopping Bag <span id="bagCount">0</span></a>
-        <p>CRAFTED WITH ELEGANCE</p>
-    </div>
-
-</aside>
+<div class="announcement-bar">
+    <p>THE ART OF ITALIAN FINE JEWELLERY</p>
+</div>
 
 <!-- HEADER -->
 
-<header class="pd-header">
+<header class="main-header" id="mainHeader">
 
-    <a href="index.html" class="pd-logo">
-        AURELIA <span>NOOR</span>
-    </a>
+    <div class="header-inner">
 
-    
+        <!-- Mobile Menu -->
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-    <div class="pd-header-icons">
-        <a href="signin.html" aria-label="Sign in">
-            <i class="fa-regular fa-user"></i>
+        <!-- Logo -->
+        <a href="index.html" class="brand-logo">
+
+            <span class="logo-symbol">✧</span>
+
+            <span class="logo-text">
+                AURELIA <span>NOOR</span>
+                <small>ITALIAN FINE JEWELLERY</small>
+            </span>
+
         </a>
 
-        <a href="cart.html" aria-label="Shopping bag">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span id="bagCount">0</span>
-        </a>
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <button class="header-icon search-toggle"
+                    id="searchToggle"
+                    aria-label="Search jewellery">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <a href="signin.html" class="header-account">
+                Sign In
+            </a>
+
+            <div class="customer-welcome" id="customerWelcome">
+                Welcome, Guest
+            </div>
+
+            <button id="logoutBtn" class="logout-btn"
+                    style="display:none;">
+                Logout
+            </button>
+
+            <a href="signup.html" class="header-account">
+                Sign Up
+            </a>
+
+            <a href="cart.html" class="header-icon bag-icon"
+               aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="horizontal-menu" id="horizontalMenu">
+
+            <a href="index.html">Home</a>
+            <a href="jewellery.html">Jewellery</a>
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+            <a href="exclusive.html">Exclusive</a>
+
+        </nav>
+
+    </div>
+
+    <!-- Search Panel -->
+    <div class="search-panel" id="searchPanel">
+
+        <form action="jewellery.html" method="GET">
+
+            <input type="search"
+                   name="search"
+                   placeholder="Search your favourite jewellery..."
+                   aria-label="Search jewellery">
+
+            <button type="submit" aria-label="Submit search">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
     </div>
 
 </header>
@@ -1102,6 +1152,54 @@ button {
 <div class="pd-toast" id="pdToast"></div>
 
 <script src="script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const welcomeElement =
+        document.getElementById("customerWelcome");
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
+
+    function updateCustomerWelcome() {
+
+        const currentUser =
+            JSON.parse(localStorage.getItem("aureliaCurrentUser")) ||
+            JSON.parse(sessionStorage.getItem("aureliaCurrentUser"));
+
+        if (currentUser && currentUser.name) {
+
+            welcomeElement.textContent =
+                "Welcome, " + currentUser.name;
+
+            logoutBtn.style.display = "inline-block";
+
+        } else {
+
+            welcomeElement.textContent = "Welcome, Guest";
+
+            logoutBtn.style.display = "none";
+        }
+    }
+
+    updateCustomerWelcome();
+
+    logoutBtn.addEventListener("click", function () {
+
+        const confirmLogout =
+            confirm("Are you sure you want to logout?");
+
+        if (confirmLogout) {
+
+            localStorage.removeItem("aureliaCurrentUser");
+            sessionStorage.removeItem("aureliaCurrentUser");
+
+            window.location.href = "index.html";
+        }
+    });
+
+});
+</script>
 
 <!-- PRODUCT DETAILS JAVASCRIPT -->
 
@@ -1213,7 +1311,35 @@ document.addEventListener("DOMContentLoaded", function () {
             category: "Bracelets",
             price: 21900,
             description: "A graceful bracelet inspired by Italian design, created to add a delicate finishing touch to your look."
-        }
+        },
+
+        "Aurelia Halo Ring":{
+            category:"Rings",
+            price:28500,
+            description:"A beautifully designed ring"
+
+        },
+        "Isabella Emerald Ring":{
+            category:"Rings",
+            price:36500,
+            description:"A beautifully designed ring matched with elegant style"
+
+        },
+        "Sophia Floral Ring":{
+            category:"Rings",
+            price:22500,
+            description:"A beautifully designed floral ring"
+
+        },
+        "Valentina Eternity Ring":{
+            category:"Rings",
+            price:31500,
+            description:"A beautifully designed ring for special occassion"
+
+        },
+
+
+
 
     };
 
@@ -1716,31 +1842,31 @@ if (activeProduct && activeProduct.name) {
 
     // BAG COUNT
 
-    function updateBagCount() {
 
-        let cart = [];
 
-        try {
+       function updateBagCount() {
 
-            cart = JSON.parse(
-                localStorage.getItem("aureliaCart")
-            ) || [];
+    let cart = [];
 
-        } catch (error) {
-
-            cart = [];
-
-        }
-
-        const count = cart.reduce((total, item) => {
-
-            return total + (Number(item.quantity) || 0);
-
-        }, 0);
-
-        document.getElementById("bagCount").textContent = count;
-
+    try {
+        cart = JSON.parse(
+            localStorage.getItem("aureliaCart")
+        ) || [];
+    } catch (error) {
+        cart = [];
     }
+
+    const count = cart.reduce((total, item) => {
+        return total + (Number(item.quantity) || 0);
+    }, 0);
+
+    const cartCount = document.getElementById("cartCount");
+
+    if (cartCount) {
+        cartCount.textContent = count;
+    }
+       }
+    
 
     updateBagCount();
 

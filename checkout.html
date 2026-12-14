@@ -15,7 +15,12 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
         rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+<!-- Main Website CSS -->
+<link rel="stylesheet" href="style.css">
     <style>
         * {
             margin: 0;
@@ -549,25 +554,118 @@
 </head>
 
 <body>
-<aside class="luxury-sidebar">
 
-    <a href="index.html" class="sidebar-logo">
-        AURELIA
-        <span>NOOR</span>
-        <small>ITALIAN FINE JEWELLERY</small>
-    </a>
+<!-- ================= ANNOUNCEMENT BAR ================= -->
 
-    <div class="sidebar-divider"></div>
+<div class="announcement-bar">
+    <p>THE ART OF ITALIAN FINE JEWELLERY</p>
+</div>
 
-    
+<!-- ================= HEADER ================= -->
 
-    <div class="sidebar-bottom">
-        <div class="sidebar-divider"></div>
-        <a href="cart.html">Shopping Bag <span id="bagCount">0</span></a>
-        <p>CRAFTED WITH ELEGANCE</p>
+<header class="main-header" id="mainHeader">
+
+    <div class="header-inner">
+
+        <!-- Mobile Menu -->
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="index.html" class="brand-logo">
+
+            <span class="logo-symbol">✧</span>
+
+            <span class="logo-text">
+                AURELIA <span>NOOR</span>
+                <small>ITALIAN FINE JEWELLERY</small>
+            </span>
+
+        </a>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <button class="header-icon search-toggle"
+                    id="searchToggle"
+                    aria-label="Search jewellery">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <a href="signin.html" class="header-account">
+                Sign In
+            </a>
+
+            <!-- CUSTOMER WELCOME -->
+            <div class="customer-welcome" id="customerWelcome">
+                Welcome, Guest
+            </div>
+
+            <button id="logoutBtn" class="logout-btn"
+                    style="display:none;">
+                Logout
+            </button>
+
+            <a href="signup.html" class="header-account">
+                Sign Up
+            </a>
+
+            <a href="cart.html" class="header-icon bag-icon"
+               aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+        </div>
+
+        <!-- NAVIGATION MENU -->
+        <nav class="horizontal-menu" id="horizontalMenu">
+
+            <a href="index.html">Home</a>
+
+            <a href="jewellery.html">Jewellery</a>
+
+            <a href="rings.html">Rings</a>
+
+            <a href="necklaces.html">Necklaces</a>
+
+            <a href="earrings.html">Earrings</a>
+
+            <a href="bracelets.html">Bracelets</a>
+
+            <a href="our-story.html">Our Story</a>
+
+            <a href="craftsmanship.html">Craftsmanship</a>
+
+            <a href="exclusive.html">Exclusive</a>
+
+        </nav>
+
     </div>
 
-</aside>
+    <!-- SEARCH PANEL -->
+    <div class="search-panel" id="searchPanel">
+
+        <form action="jewellery.html" method="GET">
+
+            <input type="search"
+                   name="search"
+                   placeholder="Search your favourite jewellery..."
+                   aria-label="Search jewellery">
+
+            <button type="submit" aria-label="Submit search">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+
     <!-- HEADER -->
 
     <header class="checkout-header">
@@ -1095,7 +1193,7 @@
 
         
 
-            event.preventDefault();
+            
 
             
 checkoutForm.addEventListener("submit", function(event) {
@@ -1172,4 +1270,5 @@ checkoutForm.addEventListener("submit", function(event) {
     </script>
 
 </body>
+<script src="script.js"></script>
 </html>

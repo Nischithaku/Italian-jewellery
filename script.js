@@ -2,75 +2,78 @@
 
 
 
+
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* =====================================================
-       1. VERTICAL HAMBURGER MENU
-    ===================================================== */
-
     
-    /* =====================================================
-       1. VERTICAL HAMBURGER MENU
-    ===================================================== */
 
-    const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.getElementById("horizontalMenu");
+        
+/* =====================================================
+   2. HAMBURGER MENU
+===================================================== */
 
-    if (menuToggle && mainNav) {
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("horizontalMenu");
 
-        menuToggle.addEventListener("click", function (event) {
+if (menuToggle && mainNav) {
 
-            event.preventDefault();
-            event.stopPropagation();
+    menuToggle.addEventListener("click", function (event) {
 
-            const isOpen = mainNav.classList.toggle("active");
+        event.stopPropagation();
 
-            menuToggle.innerHTML = isOpen
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
+        mainNav.classList.toggle("active");
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
+        const isOpen = mainNav.classList.contains("active");
 
-        });
+        menuToggle.setAttribute("aria-expanded", isOpen);
 
-        mainNav.querySelectorAll("a").forEach(function (link) {
+        menuToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
 
-            link.addEventListener("click", function () {
+    });
 
-                mainNav.classList.remove("active");
+    // Close menu after clicking a navigation link
+    mainNav.querySelectorAll("a").forEach(function (link) {
 
-                menuToggle.innerHTML =
-                    '<i class="fa-solid fa-bars"></i>';
+        link.addEventListener("click", function () {
 
-                menuToggle.setAttribute("aria-expanded", "false");
+            mainNav.classList.remove("active");
 
-            });
+            menuToggle.innerHTML =
+                '<i class="fa-solid fa-bars"></i>';
 
-        });
-
-        document.addEventListener("click", function (event) {
-
-            if (
-                !mainNav.contains(event.target) &&
-                !menuToggle.contains(event.target)
-            ) {
-
-                mainNav.classList.remove("active");
-
-                menuToggle.innerHTML =
-                    '<i class="fa-solid fa-bars"></i>';
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-            }
+            menuToggle.setAttribute("aria-expanded", "false");
 
         });
 
-    } else {
+    });
 
-        console.error("Hamburger menu elements not found!");
+    // Close menu when clicking outside
+    document.addEventListener("click", function (event) {
 
-    }
+        if (
+            !mainNav.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+
+            mainNav.classList.remove("active");
+
+            menuToggle.innerHTML =
+                '<i class="fa-solid fa-bars"></i>';
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+} else {
+
+    console.error("Hamburger menu elements not found!");
+
+}
 
 
 
